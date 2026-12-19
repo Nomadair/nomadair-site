@@ -1,0 +1,1946 @@
+[
+  {
+    "slug": "blanc-mesnil",
+    "ville": {
+      "fr": "Le Blanc-Mesnil",
+      "en": "Le Blanc-Mesnil"
+    },
+    "pays": "FR",
+    "quartier": {
+      "fr": "Seine-Saint-Denis, près du Bourget",
+      "en": "Seine-Saint-Denis, near Le Bourget"
+    },
+    "titre": {
+      "fr": "Appartement avec parking gratuit au Blanc-Mesnil",
+      "en": "Flat with free parking in Le Blanc-Mesnil, near Paris"
+    },
+    "description": {
+      "fr": "Pour 4, avec parking privé gratuit, terrasse et barbecue. Stade de France à 15 min, Le Bourget à 10 min, Villepinte à 20 min en voiture.",
+      "en": "Sleeps 4, with free private parking, a terrace and a barbecue. Stade de France 15 min, Le Bourget 10 min, Villepinte 20 min by car."
+    },
+    "h1": {
+      "fr": "Un appartement pour 4 avec parking gratuit, au Blanc-Mesnil",
+      "en": "A flat for 4 with free parking, in Le Blanc-Mesnil"
+    },
+    "angle": {
+      "fr": "Venez en voiture : une place privée et gratuite vous attend au sous-sol. Le Stade de France est à 15 minutes, les salons du Bourget à 10, Paris Nord Villepinte à 20. Idéal en famille ou entre amis.",
+      "en": "Come by car: a free private parking space is waiting for you downstairs. Stade de France is 15 minutes away, the Le Bourget trade shows 10, Paris Nord Villepinte 20. Ideal for a family or a group of friends."
+    },
+    "intro": {
+      "fr": "Le Blanc-Mesnil est une ville calme de Seine-Saint-Denis, entre Le Bourget et l'aéroport Charles de Gaulle. Un hypermarché ouvert 7 jours sur 7 est à 2 minutes à pied, avec des restaurants et une pharmacie. En voiture, hors bouchons, le centre de Paris est à 25 minutes par l'A1 et l'aéroport à 20. Sans voiture, la gare de Drancy et son RER B sont à 17 minutes à pied : Gare du Nord est ensuite à 13 minutes de train.",
+      "en": "Le Blanc-Mesnil is a quiet town in Seine-Saint-Denis, between Le Bourget and Charles de Gaulle airport. A hypermarket open 7 days a week is a 2 minute walk away, with restaurants and a pharmacy. By car, outside rush hour, central Paris is 25 minutes away via the A1 and the airport 20. Without a car, Drancy station and its RER B are a 17 minute walk: Gare du Nord is then 13 minutes by train."
+    },
+    "airbnbUrl": "https://www.airbnb.fr/rooms/1665087588292045763",
+    "capacite": {
+      "voyageurs": 4,
+      "chambres": 2,
+      "lits": 3,
+      "sdb": 1
+    },
+    "equipements": [
+      {
+        "fr": "Parking privé gratuit au sous-sol",
+        "en": "Free private underground parking"
+      },
+      {
+        "fr": "Terrasse et jardin avec table et barbecue",
+        "en": "Terrace and garden with a table and a barbecue"
+      },
+      {
+        "fr": "Deux chambres : un lit king size, deux lits simples",
+        "en": "Two bedrooms: one king size bed, two single beds"
+      },
+      {
+        "fr": "Stores occultants dans les deux chambres",
+        "en": "Blackout blinds in both bedrooms"
+      },
+      {
+        "fr": "Fibre, prise Ethernet et coin bureau à deux postes",
+        "en": "Fibre internet, an Ethernet socket and a two-desk workspace"
+      },
+      {
+        "fr": "Cuisine équipée : four, plaques, micro-ondes, lave-vaisselle, cuiseur à riz",
+        "en": "Equipped kitchen: oven, hob, microwave, dishwasher, rice cooker"
+      },
+      {
+        "fr": "Machine à café, capsules fournies",
+        "en": "Coffee machine, capsules provided"
+      },
+      {
+        "fr": "Salle de bain avec baignoire, lave-linge et lessive",
+        "en": "Bathroom with a bathtub, washing machine and detergent"
+      },
+      {
+        "fr": "Télévision avec Netflix, Canal+ et YouTube",
+        "en": "TV with Netflix, Canal+ and YouTube"
+      },
+      {
+        "fr": "Chauffage dans chaque pièce, climatiseur mobile en été",
+        "en": "Heating in every room, a portable air conditioner in summer"
+      },
+      {
+        "fr": "Draps et serviettes fournis",
+        "en": "Sheets and towels provided"
+      },
+      {
+        "fr": "Logement de plain-pied, aire de jeux à côté de la résidence",
+        "en": "Single-storey flat, playground next to the residence"
+      },
+      {
+        "fr": "Arrivée autonome",
+        "en": "Self check-in"
+      }
+    ],
+    "photos": [
+      {
+        "src": "/sejourner/blanc-mesnil/01.jpg",
+        "alt": {
+          "fr": "Le salon sous la verrière d'atelier",
+          "en": "The living room under the workshop glass roof"
+        }
+      },
+      {
+        "src": "/sejourner/blanc-mesnil/02.jpg",
+        "alt": {
+          "fr": "La chambre 1, lit king size",
+          "en": "Bedroom 1, king size bed"
+        }
+      },
+      {
+        "src": "/sejourner/blanc-mesnil/03.jpg",
+        "alt": {
+          "fr": "Le coin bureau à deux postes, côté jardin",
+          "en": "The two-desk workspace, garden side"
+        }
+      },
+      {
+        "src": "/sejourner/blanc-mesnil/04.jpg",
+        "alt": {
+          "fr": "La cuisine équipée",
+          "en": "The equipped kitchen"
+        }
+      },
+      {
+        "src": "/sejourner/blanc-mesnil/05.jpg",
+        "alt": {
+          "fr": "La terrasse et son barbecue",
+          "en": "The terrace and its barbecue"
+        }
+      },
+      {
+        "src": "/sejourner/blanc-mesnil/06.jpg",
+        "alt": {
+          "fr": "La salle de bain avec baignoire",
+          "en": "The bathroom with bathtub"
+        }
+      }
+    ],
+    "restos": [
+      {
+        "nom": "Clam Burger",
+        "type": {
+          "fr": "Sur le pouce",
+          "en": "Quick bites"
+        },
+        "texte": {
+          "fr": "Burgers halal, wraps et menus enfants, sur place ou à emporter, tous les jours jusqu'à 23 h.",
+          "en": "Halal burgers, wraps and kids' meals, eat in or take away, every day until 11 pm."
+        },
+        "carte": "https://www.google.com/maps/search/?api=1&query=Clam%20Burger%2C%20Le%20Blanc-Mesnil"
+      },
+      {
+        "nom": "Saf-et",
+        "type": {
+          "fr": "Sur le pouce",
+          "en": "Quick bites"
+        },
+        "texte": {
+          "fr": "Grill turc halal : brochettes Adana, assiettes de grillades, iskender et lahmacun, tous les jours.",
+          "en": "Halal Turkish grill: Adana skewers, mixed grill plates, iskender and lahmacun, open every day."
+        },
+        "carte": "https://www.google.com/maps/search/?api=1&query=Saf-et%2C%20Le%20Blanc-Mesnil"
+      },
+      {
+        "nom": "Pizza Time",
+        "type": {
+          "fr": "Sur le pouce",
+          "en": "Quick bites"
+        },
+        "texte": {
+          "fr": "Pizzas, paninis et salades halal, pratique en sortant d'un salon au Parc des expositions.",
+          "en": "Halal pizzas, paninis and salads, handy on the way back from a trade show at the exhibition centre."
+        },
+        "carte": "https://www.google.com/maps/search/?api=1&query=Pizza%20Time%2C%20Le%20Bourget"
+      },
+      {
+        "nom": "ELSA",
+        "type": {
+          "fr": "Petit déjeuner et brunch",
+          "en": "Breakfast and brunch"
+        },
+        "texte": {
+          "fr": "Petit déjeuner turc et brunch jusqu'à 16 h, puis grillades, pide et künefe maison le soir, fermé le lundi.",
+          "en": "Turkish breakfast and brunch until 4 pm, then grills, pide and homemade künefe in the evening, closed Mondays."
+        },
+        "carte": "https://www.google.com/maps/search/?api=1&query=ELSA%20restaurant%2C%20Drancy"
+      },
+      {
+        "nom": "Uncle Bumpy",
+        "type": {
+          "fr": "Sur le pouce",
+          "en": "Quick bites"
+        },
+        "texte": {
+          "fr": "Poulet frit, burgers en pain gaufre, tenders et frites de patate douce, ouvert jusqu'à 1 h.",
+          "en": "Fried chicken, waffle-bun burgers, tenders and sweet potato fries, open until 1 am."
+        },
+        "carte": "https://www.google.com/maps/search/?api=1&query=Uncle%20Bumpy%2C%20Drancy"
+      },
+      {
+        "nom": "Mac'xime",
+        "type": {
+          "fr": "Douceurs",
+          "en": "Sweets"
+        },
+        "texte": {
+          "fr": "Bar à desserts : gaufres, crêpes, cheesecake et pain perdu faits minute, avec milkshakes et boissons fraîches, tous les soirs de 18 h à 3 h.",
+          "en": "Dessert bar: waffles, crêpes, cheesecake and French toast made to order, with milkshakes and cold drinks, every night from 6 pm to 3 am."
+        },
+        "carte": "https://www.google.com/maps/search/?api=1&query=Mac%27xime%20bar%20%C3%A0%20dessert%2C%20Bobigny"
+      },
+      {
+        "nom": "Gamaus",
+        "type": {
+          "fr": "Sur le pouce",
+          "en": "Quick bites"
+        },
+        "texte": {
+          "fr": "Cuisine africaine halal : poulet braisé, yassa, mafé, thieb, alloco et jus de bissap, fermé le dimanche.",
+          "en": "Halal African cooking: braised chicken, yassa, mafé, thieb, fried plantain and bissap juice, closed Sundays."
+        },
+        "carte": "https://www.google.com/maps/search/?api=1&query=Gamaus%2C%20Aulnay-sous-Bois"
+      },
+      {
+        "nom": "Asian Food by Baze",
+        "type": {
+          "fr": "À table",
+          "en": "Sit-down"
+        },
+        "texte": {
+          "fr": "Wok, nems et plats thaïs halal au centre commercial O'Parinor, servis vite, idéal avec les enfants.",
+          "en": "Halal wok dishes, spring rolls and Thai plates at the O'Parinor shopping centre, served fast, easy with children."
+        },
+        "carte": "https://www.google.com/maps/search/?api=1&query=Asian%20Food%20by%20Baze%2C%20Aulnay-sous-Bois"
+      },
+      {
+        "nom": "La Factoria",
+        "type": {
+          "fr": "À table",
+          "en": "Sit-down"
+        },
+        "texte": {
+          "fr": "Italien halal à O'Parinor : pizzas, pâtes carbonara, escalope saltimbocca et tiramisu à la pistache, tous les jours.",
+          "en": "Halal Italian at O'Parinor: pizzas, carbonara, veal saltimbocca and pistachio tiramisu, open every day."
+        },
+        "carte": "https://www.google.com/maps/search/?api=1&query=La%20Factoria%20O%27Parinor%2C%20Aulnay-sous-Bois"
+      },
+      {
+        "nom": "Refresh",
+        "type": {
+          "fr": "À table",
+          "en": "Sit-down"
+        },
+        "texte": {
+          "fr": "Cuisine française halal soignée : selle d'agneau, filet de bœuf, mille-feuille à la mangue et mocktails, du mardi au samedi.",
+          "en": "Refined halal French cooking: saddle of lamb, beef fillet, mango mille-feuille and mocktails, Tuesday to Saturday."
+        },
+        "carte": "https://www.google.com/maps/search/?api=1&query=Refresh%20restaurant%2C%20Aulnay-sous-Bois"
+      },
+      {
+        "nom": "Drima Grill",
+        "type": {
+          "fr": "Sur le pouce",
+          "en": "Quick bites"
+        },
+        "texte": {
+          "fr": "Grillades, burgers, tacos et sandwichs halal, avec crêpes et gaufres en dessert, ouvert tard tous les soirs.",
+          "en": "Halal grills, burgers, tacos and sandwiches, with crêpes and waffles for dessert, open late every night."
+        },
+        "carte": "https://www.google.com/maps/search/?api=1&query=Drima%20Grill%2C%20Bobigny"
+      }
+    ],
+    "balades": [
+      {
+        "nom": {
+          "fr": "Musée de l'Air et de l'Espace",
+          "en": "Air and Space Museum"
+        },
+        "texte": {
+          "fr": "Des halls entiers d'avions sur l'ancien aéroport du Bourget : deux Concorde, un Boeing 747, des fusées Ariane et des avions de la Grande Guerre.",
+          "en": "Whole halls of aircraft on the old Le Bourget airfield: two Concordes, a Boeing 747, Ariane rockets and First World War planes."
+        },
+        "temps": {
+          "fr": "5 min en voiture",
+          "en": "5 min drive"
+        },
+        "carte": "https://www.google.com/maps/search/?api=1&query=Mus%C3%A9e%20de%20l%27Air%20et%20de%20l%27Espace%2C%20Le%20Bourget"
+      },
+      {
+        "nom": {
+          "fr": "Le parc Georges-Valbon",
+          "en": "Georges-Valbon Park"
+        },
+        "texte": {
+          "fr": "Plus de 400 hectares de collines, de lacs et de bois à La Courneuve, avec des aires de jeux et de grandes pelouses.",
+          "en": "Over 400 hectares of hills, lakes and woods in La Courneuve, with playgrounds and wide lawns."
+        },
+        "temps": {
+          "fr": "10 min en voiture",
+          "en": "10 min drive"
+        },
+        "carte": "https://www.google.com/maps/search/?api=1&query=Parc%20Georges-Valbon%2C%20La%20Courneuve"
+      },
+      {
+        "nom": {
+          "fr": "Le Stade de France",
+          "en": "Stade de France"
+        },
+        "texte": {
+          "fr": "Le plus grand stade du pays. Hors jours de match, une visite guidée d'environ 1 h 30 ouvre les vestiaires, le couloir des joueurs et la pelouse.",
+          "en": "The country's largest stadium. On non-event days, a guided tour of about 1 hour 30 takes you through the changing rooms, the players' tunnel and down to the pitch."
+        },
+        "temps": {
+          "fr": "15 min en voiture",
+          "en": "15 min drive"
+        },
+        "carte": "https://www.google.com/maps/search/?api=1&query=Stade%20de%20France%2C%20Saint-Denis"
+      },
+      {
+        "nom": {
+          "fr": "La basilique de Saint-Denis",
+          "en": "Saint-Denis Basilica"
+        },
+        "texte": {
+          "fr": "La première grande église gothique, où reposent les rois et les reines de France, avec le chantier de reconstruction de sa flèche.",
+          "en": "The first great Gothic church, resting place of the kings and queens of France, with the workshop rebuilding its spire."
+        },
+        "temps": {
+          "fr": "20 min en voiture",
+          "en": "20 min drive"
+        },
+        "carte": "https://www.google.com/maps/search/?api=1&query=Basilique%20de%20Saint-Denis%2C%20Saint-Denis"
+      },
+      {
+        "nom": {
+          "fr": "Gare du Nord et Montmartre",
+          "en": "Gare du Nord and Montmartre"
+        },
+        "texte": {
+          "fr": "Votre porte d'entrée dans Paris. De la gare, montez au Sacré-Cœur et dans les petites rues de Montmartre, à 25 minutes à pied.",
+          "en": "Your gateway into Paris. From the station, walk up to the Sacré-Cœur and the little streets of Montmartre, about 25 minutes on foot."
+        },
+        "temps": {
+          "fr": "17 min à pied jusqu'au RER B, puis 13 min de train",
+          "en": "17 min walk to the RER B, then 13 min by train"
+        },
+        "carte": "https://www.google.com/maps/search/?api=1&query=Gare%20du%20Nord%2C%20Paris"
+      },
+      {
+        "nom": {
+          "fr": "Châtelet et le Louvre",
+          "en": "Châtelet and the Louvre"
+        },
+        "texte": {
+          "fr": "Le cœur de Paris : le Forum des Halles, la rue de Rivoli, puis le Louvre et les quais de Seine à 10 minutes à pied.",
+          "en": "The heart of Paris: the Forum des Halles, rue de Rivoli, then the Louvre and the Seine riverbanks a 10 minute walk away."
+        },
+        "temps": {
+          "fr": "17 min à pied, puis 17 min de RER B",
+          "en": "17 min walk, then 17 min by RER B"
+        },
+        "carte": "https://www.google.com/maps/search/?api=1&query=Ch%C3%A2telet%20Les%20Halles%2C%20Paris"
+      },
+      {
+        "nom": {
+          "fr": "Notre-Dame de Paris",
+          "en": "Notre-Dame de Paris"
+        },
+        "texte": {
+          "fr": "La cathédrale rouverte après l'incendie, blanche et lumineuse. L'entrée est gratuite, et l'île de la Cité se découvre à pied.",
+          "en": "The cathedral reopened after the fire, white and full of light. Entry is free, and the Île de la Cité is best explored on foot."
+        },
+        "temps": {
+          "fr": "17 min à pied, puis 20 min de RER B",
+          "en": "17 min walk, then 20 min by RER B"
+        },
+        "carte": "https://www.google.com/maps/search/?api=1&query=Cath%C3%A9drale%20Notre-Dame%20de%20Paris"
+      },
+      {
+        "nom": {
+          "fr": "Le jardin du Luxembourg",
+          "en": "Luxembourg Gardens"
+        },
+        "texte": {
+          "fr": "Le jardin du Sénat : allées, fontaine Médicis, bassin et aires de jeux, avec le Panthéon et Saint-Germain tout près.",
+          "en": "The Senate's garden: tree-lined paths, the Medici Fountain, the pond and playgrounds, with the Panthéon and Saint-Germain close by."
+        },
+        "temps": {
+          "fr": "17 min à pied, puis 22 min de RER B",
+          "en": "17 min walk, then 22 min by RER B"
+        },
+        "carte": "https://www.google.com/maps/search/?api=1&query=Jardin%20du%20Luxembourg%2C%20Paris"
+      }
+    ],
+    "faq": [
+      {
+        "q": {
+          "fr": "Y a-t-il un parking ?",
+          "en": "Is there parking?"
+        },
+        "r": {
+          "fr": "Oui. Une place privée et gratuite vous attend au sous-sol de la résidence, pour tout le séjour. Vous arrivez en voiture et vous n'y pensez plus.",
+          "en": "Yes. A free private space is waiting for you in the residence's underground car park, for your whole stay. Arrive by car and stop worrying about it."
+        }
+      },
+      {
+        "q": {
+          "fr": "Comment aller à Paris et au Stade de France ?",
+          "en": "How do I get to Paris and the Stade de France?"
+        },
+        "r": {
+          "fr": "En voiture, hors bouchons, comptez 15 minutes jusqu'au Stade de France et 25 minutes jusqu'au centre de Paris. Sans voiture, des bus mènent à la gare de Drancy, et le RER B rejoint Gare du Nord en 13 minutes.",
+          "en": "By car, outside rush hour, allow 15 minutes to the Stade de France and 25 minutes to central Paris. Without a car, buses take you to Drancy station, and the RER B reaches Gare du Nord in 13 minutes."
+        }
+      },
+      {
+        "q": {
+          "fr": "Comment se passe l'arrivée ?",
+          "en": "How does check-in work?"
+        },
+        "r": {
+          "fr": "L'arrivée est autonome, de 15 h à minuit, sans attendre personne. Les informations d'accès arrivent dans la messagerie Airbnb avant votre séjour. Le départ se fait avant 11 h.",
+          "en": "You check in on your own, from 3 pm to midnight, with no one to wait for. Access details arrive in your Airbnb messages before your stay. Check-out is before 11 am."
+        }
+      },
+      {
+        "q": {
+          "fr": "Les fêtes et les animaux sont-ils acceptés ?",
+          "en": "Are parties and pets allowed?"
+        },
+        "r": {
+          "fr": "Ni fête ni soirée : la résidence est calme. Le logement accueille 4 voyageurs au plus, ceux inscrits sur la réservation. Pour venir avec un animal, regardez la règle indiquée sur l'annonce Airbnb ou écrivez-nous avant de réserver.",
+          "en": "No parties: the residence is quiet. The flat welcomes 4 guests at most, those on the booking. If you would like to bring a pet, check the rule on the Airbnb listing or message us before you book."
+        }
+      },
+      {
+        "q": {
+          "fr": "Y a-t-il des restaurants halal à proximité ?",
+          "en": "Are there halal restaurants nearby?"
+        },
+        "r": {
+          "fr": "Oui, la plupart de nos adresses autour sont halal. Clam Burger est à 3 minutes en voiture, le grill turc Saf-et à 5 minutes, Uncle Bumpy à 8 minutes.",
+          "en": "Yes, most of our nearby picks are halal. Clam Burger is a 3 minute drive, the Turkish grill Saf-et 5 minutes, Uncle Bumpy 8 minutes."
+        }
+      },
+      {
+        "q": {
+          "fr": "Comment réserver ?",
+          "en": "How do I book?"
+        },
+        "r": {
+          "fr": "Sur Airbnb uniquement. Le bouton de cette page ouvre l'annonce, avec le calendrier et le prix du jour. Le paiement se fait sur Airbnb.",
+          "en": "On Airbnb only. The button on this page opens the listing, with the calendar and today's price. Payment is made on Airbnb."
+        }
+      }
+    ],
+    "geo": {
+      "lat": 48.94,
+      "lng": 2.45
+    }
+  },
+  {
+    "slug": "la-casita-saint-ouen",
+    "ville": {
+      "fr": "Saint-Ouen-sur-Seine",
+      "en": "Saint-Ouen-sur-Seine"
+    },
+    "pays": "FR",
+    "quartier": {
+      "fr": "Quartier des Puces, aux portes de Paris",
+      "en": "Flea market district, on the edge of Paris"
+    },
+    "titre": {
+      "fr": "La Casita, appartement à Saint-Ouen, Paris à 5 min",
+      "en": "La Casita, Saint-Ouen flat a 5 min walk from Paris"
+    },
+    "description": {
+      "fr": "65 m² rénovés pour 4, à 5 minutes à pied de Paris et des Puces de Saint-Ouen. Métro 4 direct vers Châtelet, parking gratuit au sous-sol.",
+      "en": "A renovated 65 m² flat for 4, a 5 minute walk from Paris and the Saint-Ouen flea market. Metro 4 straight to Châtelet, free parking."
+    },
+    "h1": {
+      "fr": "La Casita, à Saint-Ouen, à 5 minutes à pied de Paris",
+      "en": "La Casita, in Saint-Ouen, a 5 minute walk from Paris"
+    },
+    "angle": {
+      "fr": "Paris à 5 minutes à pied, les Puces de Saint-Ouen au coin de la rue, et le métro pour rejoindre le centre. 65 m² pour 4, avec des arches de marbre éclairées et un balcon sur l'avenue.",
+      "en": "Paris a 5 minute walk away, the Saint-Ouen flea market round the corner, and the metro to the city centre. 65 m² for 4, with lit marble arches and a balcony over the avenue."
+    },
+    "intro": {
+      "fr": "Vous êtes aux portes de Paris, dans un quartier qui vit toute la semaine, avec ses commerces, ses cafés et ses boulangeries. Les Puces de Saint-Ouen, le plus grand marché d'antiquités au monde, sont à 5 minutes à pied, ouvertes le samedi, le dimanche et le lundi. Le métro 4 à Porte de Clignancourt mène à Châtelet en 20 minutes, et les lignes 13 et 14 passent à Mairie de Saint-Ouen.",
+      "en": "You are on the edge of Paris, in a neighbourhood that is busy all week, with its shops, cafés and bakeries. The Saint-Ouen flea market, the largest antiques market in the world, is a 5 minute walk away, open Saturday, Sunday and Monday. Metro line 4 at Porte de Clignancourt reaches Châtelet in 20 minutes, and lines 13 and 14 stop at Mairie de Saint-Ouen."
+    },
+    "airbnbUrl": "https://www.airbnb.fr/rooms/1699064180176532481",
+    "capacite": {
+      "voyageurs": 4,
+      "chambres": 1,
+      "lits": 2,
+      "sdb": 1
+    },
+    "equipements": [
+      {
+        "fr": "Parking gratuit au sous-sol et ascenseur",
+        "en": "Free underground parking and a lift"
+      },
+      {
+        "fr": "Balcon sur une avenue arborée",
+        "en": "Balcony over a tree-lined avenue"
+      },
+      {
+        "fr": "Une chambre avec lit double, canapé convertible pour deux au salon",
+        "en": "One bedroom with a double bed, a sofa bed for two in the living room"
+      },
+      {
+        "fr": "Rideaux occultants dans la chambre",
+        "en": "Blackout curtains in the bedroom"
+      },
+      {
+        "fr": "Cuisine ouverte : four, plaques, micro-ondes, lave-vaisselle",
+        "en": "Open kitchen: oven, hob, microwave, dishwasher"
+      },
+      {
+        "fr": "Machine à café, capsules fournies",
+        "en": "Coffee machine, capsules provided"
+      },
+      {
+        "fr": "Lave-linge séchant, lessive fournie",
+        "en": "Washer dryer, detergent provided"
+      },
+      {
+        "fr": "Salle de bain avec baignoire et sèche-cheveux, WC séparés",
+        "en": "Bathroom with a bathtub and hair dryer, separate toilet"
+      },
+      {
+        "fr": "Télévision connectée avec Netflix",
+        "en": "Smart TV with Netflix"
+      },
+      {
+        "fr": "Fibre",
+        "en": "Fibre internet"
+      },
+      {
+        "fr": "Draps, 5 serviettes et fer à repasser fournis",
+        "en": "Sheets, 5 towels and an iron provided"
+      },
+      {
+        "fr": "Arrivée autonome",
+        "en": "Self check-in"
+      }
+    ],
+    "photos": [
+      {
+        "src": "/sejourner/la-casita-saint-ouen/01.jpg",
+        "alt": {
+          "fr": "Le salon et ses arches de marbre éclairées",
+          "en": "The living room and its lit marble arches"
+        }
+      },
+      {
+        "src": "/sejourner/la-casita-saint-ouen/02.jpg",
+        "alt": {
+          "fr": "Le salon de 27 m²",
+          "en": "The 27 m² living room"
+        }
+      },
+      {
+        "src": "/sejourner/la-casita-saint-ouen/03.jpg",
+        "alt": {
+          "fr": "La chambre et son lit double",
+          "en": "The bedroom and its double bed"
+        }
+      },
+      {
+        "src": "/sejourner/la-casita-saint-ouen/04.jpg",
+        "alt": {
+          "fr": "La cuisine ouverte",
+          "en": "The open kitchen"
+        }
+      },
+      {
+        "src": "/sejourner/la-casita-saint-ouen/05.jpg",
+        "alt": {
+          "fr": "La salle de bain avec baignoire",
+          "en": "The bathroom with bathtub"
+        }
+      },
+      {
+        "src": "/sejourner/la-casita-saint-ouen/06.jpg",
+        "alt": {
+          "fr": "Le balcon sur l'avenue",
+          "en": "The balcony over the avenue"
+        }
+      }
+    ],
+    "restos": [
+      {
+        "nom": "Uncle Bumpy",
+        "type": {
+          "fr": "Sur le pouce",
+          "en": "Quick bites"
+        },
+        "texte": {
+          "fr": "Smash burgers et poulet frit façon soul food américaine, en version halal. Ouvert jusqu'à minuit, 1 h le week-end.",
+          "en": "Smash burgers and fried chicken, American soul food style, all halal. Open until midnight, 1 am at weekends."
+        },
+        "carte": "https://www.google.com/maps/search/?api=1&query=Uncle%20Bumpy%2C%20Saint-Ouen-sur-Seine"
+      },
+      {
+        "nom": "O'Papa",
+        "type": {
+          "fr": "À table",
+          "en": "Sit-down"
+        },
+        "texte": {
+          "fr": "La grande table familiale du quartier : pizzas, pâtes, grillades et bar à sushis, viande halal et jus maison. Tous les jours, midi et soir.",
+          "en": "The neighbourhood’s big family restaurant: pizza, pasta, grills and a sushi bar, halal meat and fresh house juices. Lunch and dinner, every day."
+        },
+        "carte": "https://www.google.com/maps/search/?api=1&query=O%27Papa%2C%20Saint-Ouen-sur-Seine"
+      },
+      {
+        "nom": "Boulangerie M.D.M",
+        "type": {
+          "fr": "Boulangeries et douceurs",
+          "en": "Bakeries and sweets"
+        },
+        "texte": {
+          "fr": "Pain artisanal, pâtisseries fines, quiches et sandwichs frais. Ouvert dès 6 h en semaine, et le dimanche matin.",
+          "en": "Craft bread, fine pastries, quiches and fresh sandwiches. Open from 6 am on weekdays, and on Sunday mornings."
+        },
+        "carte": "https://www.google.com/maps/search/?api=1&query=Boulangerie%20M.D.M%2C%20Saint-Ouen-sur-Seine"
+      },
+      {
+        "nom": "Burger Square",
+        "type": {
+          "fr": "Sur le pouce",
+          "en": "Quick bites"
+        },
+        "texte": {
+          "fr": "Burgers généreux et sandwichs, côté Paris de la porte. Ouvert jusqu'à 2 h du matin.",
+          "en": "Generous burgers and sandwiches, on the Paris side of the gate. Open until 2 am."
+        },
+        "carte": "https://www.google.com/maps/search/?api=1&query=Burger%20Square%2C%20Paris"
+      },
+      {
+        "nom": "Master Poulet",
+        "type": {
+          "fr": "À table",
+          "en": "Sit-down"
+        },
+        "texte": {
+          "fr": "Rôtisserie halal : poulet rôti à la broche et accompagnements, à table ou à emporter. Ouvert tous les jours, tard.",
+          "en": "Halal rotisserie: spit-roasted chicken and sides, eat in or take away. Open every day, until late."
+        },
+        "carte": "https://www.google.com/maps/search/?api=1&query=Master%20Poulet%20Porte%20de%20Clignancourt%2C%20Paris"
+      },
+      {
+        "nom": "Le Fournil de Saint-Ouen",
+        "type": {
+          "fr": "Boulangeries et douceurs",
+          "en": "Bakeries and sweets"
+        },
+        "texte": {
+          "fr": "Boulangerie de quartier ouverte le dimanche : baguettes, viennoiseries et pâtisseries, avec un accueil chaleureux.",
+          "en": "Local bakery open on Sundays: baguettes, croissants and pastries, with a warm welcome."
+        },
+        "carte": "https://www.google.com/maps/search/?api=1&query=Le%20Fournil%20de%20Saint-Ouen%2C%20Saint-Ouen-sur-Seine"
+      },
+      {
+        "nom": "Chez Walida",
+        "type": {
+          "fr": "Sur le pouce",
+          "en": "Quick bites"
+        },
+        "texte": {
+          "fr": "Smash burgers halal et sandwichs, adorés des habitants. Le soir uniquement, à partir de 18 h et tard dans la nuit.",
+          "en": "Halal smash burgers and sandwiches, loved by locals. Evenings only, from 6 pm until late at night."
+        },
+        "carte": "https://www.google.com/maps/search/?api=1&query=Chez%20Walida%2C%20Saint-Ouen-sur-Seine"
+      },
+      {
+        "nom": "Clem & Gwen",
+        "type": {
+          "fr": "Boulangeries et douceurs",
+          "en": "Bakeries and sweets"
+        },
+        "texte": {
+          "fr": "Boulangerie-pâtisserie de passionnés : viennoiseries, focaccias, et un flan très réputé. Un peu plus chère, souvent citée comme la meilleure du coin.",
+          "en": "A bakery run by enthusiasts: pastries, focaccia, and a much-praised flan. A little pricier, often called the best in the area."
+        },
+        "carte": "https://www.google.com/maps/search/?api=1&query=Clem%20%26%20Gwen%2C%20Saint-Ouen-sur-Seine"
+      },
+      {
+        "nom": "Sista Place",
+        "type": {
+          "fr": "Cafés et brunch",
+          "en": "Cafés and brunch"
+        },
+        "texte": {
+          "fr": "Brunch halal tous les jours de 10 h à 18 h : pancakes, œufs Bénédicte, French toast et smoothies. Réservez le week-end.",
+          "en": "Halal brunch every day from 10 am to 6 pm: pancakes, eggs Benedict, French toast and smoothies. Book at weekends."
+        },
+        "carte": "https://www.google.com/maps/search/?api=1&query=Sista%20Place%2C%20Saint-Ouen-sur-Seine"
+      },
+      {
+        "nom": "Bloom Café",
+        "type": {
+          "fr": "Cafés et brunch",
+          "en": "Cafés and brunch"
+        },
+        "texte": {
+          "fr": "Le café des familles près du parc des Docks : brunch, menu enfant, et le chocolat chaud servi dans une viennoiserie roulée.",
+          "en": "The family café by the Docks park: brunch, a kids’ menu, and hot chocolate served in a rolled pastry."
+        },
+        "carte": "https://www.google.com/maps/search/?api=1&query=Bloom%20Caf%C3%A9%2C%20Saint-Ouen-sur-Seine"
+      },
+      {
+        "nom": "PB Poulet Braisé",
+        "type": {
+          "fr": "À table",
+          "en": "Sit-down"
+        },
+        "texte": {
+          "fr": "Poulet braisé à l'africaine, grillades et accompagnements copieux, viande halal. Une adresse très courue du 18e.",
+          "en": "African-style braised chicken, grills and generous sides, halal meat. A very popular spot in the 18th."
+        },
+        "carte": "https://www.google.com/maps/search/?api=1&query=PB%20Poulet%20Brais%C3%A9%2C%20Paris"
+      }
+    ],
+    "balades": [
+      {
+        "nom": {
+          "fr": "Les Puces de Saint-Ouen",
+          "en": "The Saint-Ouen flea market"
+        },
+        "texte": {
+          "fr": "Le plus grand marché d'antiquités au monde : des allées couvertes de meubles anciens, vinyles, mode vintage et objets de curiosité.",
+          "en": "The world’s largest antiques market: covered lanes full of old furniture, vinyl, vintage fashion and curiosities."
+        },
+        "temps": {
+          "fr": "5 à 10 min à pied",
+          "en": "5 to 10 min walk"
+        },
+        "carte": "https://www.google.com/maps/search/?api=1&query=March%C3%A9%20aux%20Puces%20de%20Saint-Ouen%2C%20Saint-Ouen-sur-Seine"
+      },
+      {
+        "nom": {
+          "fr": "Le Grand Parc des Docks",
+          "en": "Grand Parc des Docks"
+        },
+        "texte": {
+          "fr": "Un grand parc au bord de la Seine : pelouses, aires de jeux, bassins et jardins partagés, dans le nouveau quartier des Docks.",
+          "en": "A large park on the banks of the Seine: lawns, playgrounds, ponds and community gardens, in the new Docks district."
+        },
+        "temps": {
+          "fr": "25 min à pied",
+          "en": "25 min walk"
+        },
+        "carte": "https://www.google.com/maps/search/?api=1&query=Grand%20Parc%20des%20Docks%2C%20Saint-Ouen-sur-Seine"
+      },
+      {
+        "nom": {
+          "fr": "La basilique de Saint-Denis",
+          "en": "Saint-Denis Basilica"
+        },
+        "texte": {
+          "fr": "La nécropole des rois de France : plus de soixante-dix gisants sous les premières voûtes gothiques de l'histoire.",
+          "en": "The burial place of the kings of France: over seventy royal tombs under the very first Gothic vaults."
+        },
+        "temps": {
+          "fr": "25 min en métro",
+          "en": "25 min by metro"
+        },
+        "carte": "https://www.google.com/maps/search/?api=1&query=Basilique%20de%20Saint-Denis%2C%20Saint-Denis"
+      },
+      {
+        "nom": {
+          "fr": "Le Louvre et les Tuileries",
+          "en": "The Louvre and the Tuileries"
+        },
+        "texte": {
+          "fr": "La Joconde, la Victoire de Samothrace et les antiquités égyptiennes, puis le jardin des Tuileries jusqu'à la Concorde.",
+          "en": "The Mona Lisa, the Winged Victory and the Egyptian antiquities, then the Tuileries Garden down to Place de la Concorde."
+        },
+        "temps": {
+          "fr": "30 min en métro",
+          "en": "30 min by metro"
+        },
+        "carte": "https://www.google.com/maps/search/?api=1&query=Mus%C3%A9e%20du%20Louvre%2C%20Paris"
+      },
+      {
+        "nom": {
+          "fr": "Les Champs-Élysées et l'Arc de Triomphe",
+          "en": "The Champs-Élysées and the Arc de Triomphe"
+        },
+        "texte": {
+          "fr": "La grande avenue, de la Concorde à l'Arc de Triomphe : vitrines, grands magasins et vue sur tout l'axe.",
+          "en": "The grand avenue, from Concorde to the Arc de Triomphe: shop windows, flagship stores and views down the whole axis."
+        },
+        "temps": {
+          "fr": "30 min en métro",
+          "en": "30 min by metro"
+        },
+        "carte": "https://www.google.com/maps/search/?api=1&query=Arc%20de%20Triomphe%2C%20Paris"
+      },
+      {
+        "nom": {
+          "fr": "Le canal Saint-Martin",
+          "en": "Canal Saint-Martin"
+        },
+        "texte": {
+          "fr": "Les écluses, les passerelles en fer et les platanes : le Paris des promenades au fil de l'eau.",
+          "en": "Locks, iron footbridges and plane trees: Paris at its most relaxed, along the water."
+        },
+        "temps": {
+          "fr": "30 min en métro",
+          "en": "30 min by metro"
+        },
+        "carte": "https://www.google.com/maps/search/?api=1&query=Canal%20Saint-Martin%2C%20Paris"
+      },
+      {
+        "nom": {
+          "fr": "Montmartre et le Sacré-Cœur",
+          "en": "Montmartre and the Sacré-Cœur"
+        },
+        "texte": {
+          "fr": "Le village de Paris : ruelles pavées, place du Tertre et ses peintres, et la vue sur toute la ville depuis le parvis.",
+          "en": "The village of Paris: cobbled lanes, the painters of Place du Tertre, and a view over the whole city from the steps."
+        },
+        "temps": {
+          "fr": "35 min en métro",
+          "en": "35 min by metro"
+        },
+        "carte": "https://www.google.com/maps/search/?api=1&query=Basilique%20du%20Sacr%C3%A9-C%C5%93ur%2C%20Paris"
+      },
+      {
+        "nom": {
+          "fr": "Notre-Dame et l'île de la Cité",
+          "en": "Notre-Dame and the Île de la Cité"
+        },
+        "texte": {
+          "fr": "La cathédrale rouverte en décembre 2024 après l'incendie : une nef restaurée, toute claire, et les quais de Seine autour.",
+          "en": "The cathedral reopened in December 2024 after the fire: a restored nave, bright and pale, with the Seine embankments all around."
+        },
+        "temps": {
+          "fr": "40 min en métro",
+          "en": "40 min by metro"
+        },
+        "carte": "https://www.google.com/maps/search/?api=1&query=Cath%C3%A9drale%20Notre-Dame%20de%20Paris%2C%20Paris"
+      },
+      {
+        "nom": {
+          "fr": "La tour Eiffel",
+          "en": "The Eiffel Tower"
+        },
+        "texte": {
+          "fr": "La dame de fer, le Champ-de-Mars à ses pieds, et le Trocadéro en face pour la plus belle vue.",
+          "en": "The Iron Lady, the Champ de Mars at her feet, and the Trocadéro opposite for the best view."
+        },
+        "temps": {
+          "fr": "45 min en transports",
+          "en": "45 min by public transport"
+        },
+        "carte": "https://www.google.com/maps/search/?api=1&query=Tour%20Eiffel%2C%20Paris"
+      }
+    ],
+    "faq": [
+      {
+        "q": {
+          "fr": "Y a-t-il un parking ?",
+          "en": "Is there parking?"
+        },
+        "r": {
+          "fr": "Oui, gratuit, au sous-sol de l'immeuble. Pratique si vous venez en voiture, et rare aussi près de Paris.",
+          "en": "Yes, free, in the building's underground car park. Handy if you come by car, and rare this close to Paris."
+        }
+      },
+      {
+        "q": {
+          "fr": "Comment rejoindre le centre de Paris ?",
+          "en": "How do I get to central Paris?"
+        },
+        "r": {
+          "fr": "Paris commence à 5 minutes à pied, par la Porte de Clignancourt. Le métro 4, à 12 minutes à pied, va direct à Châtelet en 20 minutes, et Montmartre est à 2 stations. Le métro 13 à Garibaldi rejoint Saint-Lazare.",
+          "en": "Paris starts a 5 minute walk away, through Porte de Clignancourt. Metro line 4, a 12 minute walk, goes straight to Châtelet in 20 minutes, and Montmartre is 2 stops away. Line 13 at Garibaldi runs to Saint-Lazare."
+        }
+      },
+      {
+        "q": {
+          "fr": "Comment se passe l'arrivée ?",
+          "en": "How does check-in work?"
+        },
+        "r": {
+          "fr": "L'arrivée est autonome, à partir de 15 h. Les informations d'accès arrivent dans la messagerie Airbnb avant votre séjour. Le départ se fait avant 11 h.",
+          "en": "You check in on your own, from 3 pm. Access details arrive in your Airbnb messages before your stay. Check-out is before 11 am."
+        }
+      },
+      {
+        "q": {
+          "fr": "Les fêtes et les animaux sont-ils acceptés ?",
+          "en": "Are parties and pets allowed?"
+        },
+        "r": {
+          "fr": "Ni fête ni soirée : l'immeuble est calme, et le logement est non fumeur. 4 voyageurs au plus, ceux inscrits sur la réservation. Pour venir avec un animal, regardez la règle indiquée sur l'annonce Airbnb ou écrivez-nous avant de réserver.",
+          "en": "No parties: the building is quiet, and the flat is non-smoking. 4 guests at most, those on the booking. If you would like to bring a pet, check the rule on the Airbnb listing or message us before you book."
+        }
+      },
+      {
+        "q": {
+          "fr": "Y a-t-il des restaurants halal à proximité ?",
+          "en": "Are there halal restaurants nearby?"
+        },
+        "r": {
+          "fr": "Oui, plusieurs. Uncle Bumpy et O'Papa sont à 10 minutes à pied, Master Poulet et Chez Walida à 15 minutes, et Sista Place sert un brunch halal tous les jours.",
+          "en": "Yes, several. Uncle Bumpy and O'Papa are a 10 minute walk, Master Poulet and Chez Walida 15 minutes, and Sista Place serves a halal brunch every day."
+        }
+      },
+      {
+        "q": {
+          "fr": "Comment réserver ?",
+          "en": "How do I book?"
+        },
+        "r": {
+          "fr": "Sur Airbnb uniquement. Le bouton de cette page ouvre l'annonce, avec le calendrier et le prix du jour. Le paiement se fait sur Airbnb.",
+          "en": "On Airbnb only. The button on this page opens the listing, with the calendar and today's price. Payment is made on Airbnb."
+        }
+      }
+    ],
+    "geo": {
+      "lat": 48.91,
+      "lng": 2.34
+    }
+  },
+  {
+    "slug": "menara-garden-marrakech",
+    "ville": {
+      "fr": "Marrakech",
+      "en": "Marrakech"
+    },
+    "pays": "MA",
+    "quartier": {
+      "fr": "Ménara, près de M Avenue",
+      "en": "Menara, near M Avenue"
+    },
+    "titre": {
+      "fr": "Appartement familial avec piscine et parking, Marrakech",
+      "en": "Family flat with pool and free parking in Marrakech"
+    },
+    "description": {
+      "fr": "2 chambres et 2 salles de bains pour 4. Résidence sécurisée avec piscine et parking gratuit, près des jardins de la Ménara et de la gare.",
+      "en": "2 bedrooms and 2 bathrooms for 4. A gated residence with a pool and free parking, near the Menara Gardens and the train station."
+    },
+    "h1": {
+      "fr": "Un appartement familial à Menara Garden, Marrakech",
+      "en": "A family flat at Menara Garden, Marrakech"
+    },
+    "angle": {
+      "fr": "Une résidence sécurisée, un parking gratuit et la piscine sous vos fenêtres. Les jardins de la Ménara sont à 20 minutes à pied, la gare à 5 minutes en taxi. Deux chambres et deux salles de bains : en famille, personne n'attend son tour.",
+      "en": "A gated residence, free parking and the pool right below your windows. The Menara Gardens are a 20 minute walk, the train station 5 minutes by taxi. Two bedrooms and two bathrooms: as a family, nobody waits their turn."
+    },
+    "intro": {
+      "fr": "Menara Garden est une résidence habitée et sécurisée, entre l'aéroport et le centre. M Avenue, ses boutiques et ses cafés sont à 15 minutes à pied, les jardins de la Ménara à 20 minutes. Les petits taxis beiges se prennent à l'entrée de la résidence : la gare est à 5 minutes, Guéliz et la médina à 12 minutes. L'aéroport Marrakech Ménara est à 10 minutes en voiture.",
+      "en": "Menara Garden is a lived-in, gated residence between the airport and the city centre. M Avenue, with its shops and cafés, is a 15 minute walk, the Menara Gardens 20 minutes. Small beige taxis wait at the residence entrance: the train station is 5 minutes away, Gueliz and the medina 12 minutes. Marrakech Menara airport is 10 minutes by car."
+    },
+    "airbnbUrl": "https://www.airbnb.fr/rooms/1814758787267880430",
+    "capacite": {
+      "voyageurs": 4,
+      "chambres": 2,
+      "lits": 3,
+      "sdb": 2
+    },
+    "equipements": [
+      {
+        "fr": "Piscine de la résidence, visible depuis l'appartement",
+        "en": "Residence pool, visible from the flat"
+      },
+      {
+        "fr": "Parking souterrain gratuit",
+        "en": "Free underground parking"
+      },
+      {
+        "fr": "Résidence sécurisée",
+        "en": "Gated residence"
+      },
+      {
+        "fr": "Deux chambres : un lit double, deux lits simples",
+        "en": "Two bedrooms: one double bed, two single beds"
+      },
+      {
+        "fr": "Deux salles de bains avec douche à l'italienne",
+        "en": "Two bathrooms with walk-in showers"
+      },
+      {
+        "fr": "Climatisation et chauffage dans le séjour et les deux chambres",
+        "en": "Air conditioning and heating in the living room and both bedrooms"
+      },
+      {
+        "fr": "Cuisine équipée : plaques au gaz, four, micro-ondes, bouilloire",
+        "en": "Equipped kitchen: gas hob, oven, microwave, kettle"
+      },
+      {
+        "fr": "Machine à café à capsules",
+        "en": "Capsule coffee machine"
+      },
+      {
+        "fr": "Lave-linge et étendoir",
+        "en": "Washing machine and drying rack"
+      },
+      {
+        "fr": "Télévision avec Netflix",
+        "en": "TV with Netflix"
+      },
+      {
+        "fr": "Wifi par la fibre",
+        "en": "Fibre wifi"
+      },
+      {
+        "fr": "Draps, serviettes, sèche-cheveux et fer à repasser fournis",
+        "en": "Sheets, towels, hair dryer and iron provided"
+      },
+      {
+        "fr": "Arrivée autonome",
+        "en": "Self check-in"
+      }
+    ],
+    "photos": [
+      {
+        "src": "/sejourner/menara-garden-marrakech/01.jpg",
+        "alt": {
+          "fr": "Le séjour lumineux et son grand canapé",
+          "en": "The bright living room and its large sofa"
+        }
+      },
+      {
+        "src": "/sejourner/menara-garden-marrakech/02.jpg",
+        "alt": {
+          "fr": "Le séjour, de la télévision à la table",
+          "en": "The living room, from the TV to the table"
+        }
+      },
+      {
+        "src": "/sejourner/menara-garden-marrakech/03.jpg",
+        "alt": {
+          "fr": "La chambre 1 et sa salle de bains",
+          "en": "Bedroom 1 and its bathroom"
+        }
+      },
+      {
+        "src": "/sejourner/menara-garden-marrakech/04.jpg",
+        "alt": {
+          "fr": "La chambre 2, deux lits simples",
+          "en": "Bedroom 2, two single beds"
+        }
+      },
+      {
+        "src": "/sejourner/menara-garden-marrakech/05.jpg",
+        "alt": {
+          "fr": "La cuisine équipée",
+          "en": "The equipped kitchen"
+        }
+      },
+      {
+        "src": "/sejourner/menara-garden-marrakech/06.jpg",
+        "alt": {
+          "fr": "La piscine de la résidence, vue du balcon",
+          "en": "The residence pool, seen from the balcony"
+        }
+      }
+    ],
+    "restos": [
+      {
+        "nom": "Gontran Cherrier",
+        "type": {
+          "fr": "Cafés et brunch",
+          "en": "Cafés and brunch"
+        },
+        "texte": {
+          "fr": "Boulangerie française sur M Avenue : croissant pistache chocolat, petit déjeuner marocain, salades et jus frais. Une terrasse.",
+          "en": "French bakery on M Avenue: pistachio and chocolate croissant, Moroccan breakfast, salads and fresh juices. With a terrace."
+        },
+        "carte": "https://www.google.com/maps/search/?api=1&query=Gontran%20Cherrier%2C%20M%20Avenue%2C%20Marrakech"
+      },
+      {
+        "nom": "% Arabica",
+        "type": {
+          "fr": "Cafés et brunch",
+          "en": "Cafés and brunch"
+        },
+        "texte": {
+          "fr": "Le café de spécialité de M Avenue : cafés torréfiés sur place, Kyoto latte, laits végétaux. Ouvert jusqu'à tard le soir.",
+          "en": "M Avenue’s specialty coffee: beans roasted on site, Kyoto latte, plant milks. Open until late."
+        },
+        "carte": "https://www.google.com/maps/search/?api=1&query=Arabica%20M%20Avenue%2C%20Marrakech"
+      },
+      {
+        "nom": "Starbucks Gare de Marrakech",
+        "type": {
+          "fr": "Cafés et brunch",
+          "en": "Cafés and brunch"
+        },
+        "texte": {
+          "fr": "Dans la gare, ouvert tous les jours dès 6 h 30 : un café et une viennoiserie avant un train ou une journée qui commence tôt.",
+          "en": "Inside the train station, open daily from 6:30 am: coffee and a pastry before a train or an early start."
+        },
+        "carte": "https://www.google.com/maps/search/?api=1&query=Starbucks%20Gare%20de%20Marrakech"
+      },
+      {
+        "nom": "Lily Billy",
+        "type": {
+          "fr": "Cafés et brunch",
+          "en": "Cafés and brunch"
+        },
+        "texte": {
+          "fr": "Le brunch toute la journée : œufs Bénédicte en six versions, pancakes, petit déjeuner marocain.",
+          "en": "All-day brunch: eggs Benedict six ways, pancakes, Moroccan breakfast."
+        },
+        "carte": "https://www.google.com/maps/search/?api=1&query=Lily%20Billy%2C%20Marrakech"
+      },
+      {
+        "nom": "Pâtisserie Amandine",
+        "type": {
+          "fr": "Douceurs",
+          "en": "Sweets"
+        },
+        "texte": {
+          "fr": "Le salon de thé de Guéliz : macarons, mille-feuille et pâtisseries marocaines aux amandes.",
+          "en": "Guéliz’s tea room: macarons, mille-feuille and Moroccan almond pastries."
+        },
+        "carte": "https://www.google.com/maps/search/?api=1&query=P%C3%A2tisserie%20Amandine%2C%20Marrakech"
+      },
+      {
+        "nom": "Pâtisserie Al Jawda",
+        "type": {
+          "fr": "Douceurs",
+          "en": "Sweets"
+        },
+        "texte": {
+          "fr": "Près de deux cents pâtisseries marocaines au poids, dont les cornes de gazelle. La boîte à rapporter.",
+          "en": "Around two hundred Moroccan pastries sold by weight, gazelle horns included. The box to take home."
+        },
+        "carte": "https://www.google.com/maps/search/?api=1&query=P%C3%A2tisserie%20Al%20Jawda%2C%20Marrakech"
+      },
+      {
+        "nom": "Al Bahriya",
+        "type": {
+          "fr": "Sur le pouce",
+          "en": "Street food"
+        },
+        "texte": {
+          "fr": "Cantine populaire de poisson : friture, calamars et poisson grillé au choix. Paiement en espèces.",
+          "en": "Busy local fish canteen: fried fish, squid and grilled fish of your choice. Cash only."
+        },
+        "carte": "https://www.google.com/maps/search/?api=1&query=Al%20Bahriya%2C%20Marrakech"
+      },
+      {
+        "nom": "Amal",
+        "type": {
+          "fr": "À table",
+          "en": "Sit-down"
+        },
+        "texte": {
+          "fr": "Une association qui forme des femmes à la cuisine : tajines du jour, et le couscous du vendredi (réservez). Le midi, du lundi au samedi.",
+          "en": "A charity training women as cooks: daily tagines, and Friday couscous (book ahead). Lunch, Monday to Saturday."
+        },
+        "carte": "https://www.google.com/maps/search/?api=1&query=Amal%20Gueliz%20Center%2C%20Marrakech"
+      },
+      {
+        "nom": "Bacha Coffee",
+        "type": {
+          "fr": "Cafés et brunch",
+          "en": "Cafés and brunch"
+        },
+        "texte": {
+          "fr": "Plus de deux cents cafés dans un palais, le Dar el Bacha. La file est longue : venez à l'ouverture.",
+          "en": "Over two hundred coffees inside a palace, Dar el Bacha. The queue is long: come at opening time."
+        },
+        "carte": "https://www.google.com/maps/search/?api=1&query=Bacha%20Coffee%2C%20Marrakech"
+      },
+      {
+        "nom": "Café Majorelle",
+        "type": {
+          "fr": "Cafés et brunch",
+          "en": "Cafés and brunch"
+        },
+        "texte": {
+          "fr": "Dans le Jardin Majorelle, avec le billet du jardin : jus de saison, salades et thé à la menthe à l'ombre des bambous.",
+          "en": "Inside the Majorelle Garden, with your garden ticket: seasonal juices, salads and mint tea under the bamboo."
+        },
+        "carte": "https://www.google.com/maps/search/?api=1&query=Caf%C3%A9%20Majorelle%2C%20Marrakech"
+      },
+      {
+        "nom": "Café des Épices",
+        "type": {
+          "fr": "Cafés et brunch",
+          "en": "Cafés and brunch"
+        },
+        "texte": {
+          "fr": "Une terrasse sur la place aux épices, au cœur des souks : thé à la menthe, café aux épices, sandwichs.",
+          "en": "A terrace over the spice square, in the heart of the souks: mint tea, spiced coffee, sandwiches."
+        },
+        "carte": "https://www.google.com/maps/search/?api=1&query=Caf%C3%A9%20des%20%C3%89pices%2C%20Marrakech"
+      },
+      {
+        "nom": "Naranj",
+        "type": {
+          "fr": "À table",
+          "en": "Sit-down"
+        },
+        "texte": {
+          "fr": "Cuisine libanaise sur un toit vers la Bahia : mezze, houmous, épaule d'agneau. Réservez le soir.",
+          "en": "Lebanese food on a rooftop near the Bahia: mezze, hummus, lamb shoulder. Book for dinner."
+        },
+        "carte": "https://www.google.com/maps/search/?api=1&query=Naranj%20Libanese%2C%20Marrakech"
+      },
+      {
+        "nom": "La Famille",
+        "type": {
+          "fr": "À table",
+          "en": "Sit-down"
+        },
+        "texte": {
+          "fr": "Végétarien dans un jardin caché : salades du jour, focaccias, limonade à la fleur d'oranger. Le midi.",
+          "en": "Vegetarian in a hidden garden: daily salads, focaccia, orange-blossom lemonade. Lunchtime."
+        },
+        "carte": "https://www.google.com/maps/search/?api=1&query=La%20Famille%2C%20Marrakech"
+      }
+    ],
+    "balades": [
+      {
+        "nom": {
+          "fr": "Jardins de la Ménara",
+          "en": "Menara Gardens"
+        },
+        "texte": {
+          "fr": "Un grand bassin et son pavillon au milieu des oliviers, avec l'Atlas enneigé en fond par temps clair.",
+          "en": "A large pool and pavilion among olive trees, with the snowy Atlas behind on a clear day."
+        },
+        "temps": {
+          "fr": "20 min à pied, ou 5 min en taxi",
+          "en": "20 min walk, or 5 min by taxi"
+        },
+        "carte": "https://www.google.com/maps/search/?api=1&query=Jardins%20de%20la%20M%C3%A9nara%2C%20Marrakech"
+      },
+      {
+        "nom": {
+          "fr": "M Avenue et l'Hivernage",
+          "en": "M Avenue and Hivernage"
+        },
+        "texte": {
+          "fr": "Une grande allée piétonne plantée entre le Palais des Congrès et les jardins de la Ménara : boutiques, cafés et le centre culturel Meydene.",
+          "en": "A long landscaped pedestrian avenue between the Palais des Congrès and the Menara Gardens: shops, cafés and the Meydene cultural centre."
+        },
+        "temps": {
+          "fr": "15 min à pied",
+          "en": "15 min walk"
+        },
+        "carte": "https://www.google.com/maps/search/?api=1&query=M%20Avenue%2C%20Marrakech"
+      },
+      {
+        "nom": {
+          "fr": "Jardin Majorelle",
+          "en": "Majorelle Garden"
+        },
+        "texte": {
+          "fr": "Le jardin bleu sauvé par Yves Saint Laurent et Pierre Bergé : bambous, cactus, bassins, et un petit musée berbère dans la villa.",
+          "en": "The blue garden saved by Yves Saint Laurent and Pierre Bergé: bamboo, cacti, pools, and a small Berber museum in the villa."
+        },
+        "temps": {
+          "fr": "15 min en petit taxi",
+          "en": "15 min by petit taxi"
+        },
+        "carte": "https://www.google.com/maps/search/?api=1&query=Jardin%20Majorelle%2C%20Marrakech"
+      },
+      {
+        "nom": {
+          "fr": "Musée Yves Saint Laurent",
+          "en": "Yves Saint Laurent Museum"
+        },
+        "texte": {
+          "fr": "L'œuvre du couturier, des expositions temporaires et une belle librairie, à deux pas de Majorelle.",
+          "en": "The designer’s work, temporary exhibitions and a lovely bookshop, next door to Majorelle."
+        },
+        "temps": {
+          "fr": "15 min en petit taxi",
+          "en": "15 min by petit taxi"
+        },
+        "carte": "https://www.google.com/maps/search/?api=1&query=Mus%C3%A9e%20Yves%20Saint%20Laurent%20Marrakech"
+      },
+      {
+        "nom": {
+          "fr": "Cyber Parc Arsat Moulay Abdeslam",
+          "en": "Cyber Parc Arsat Moulay Abdeslam"
+        },
+        "texte": {
+          "fr": "Un jardin du 18e siècle rénové, oliviers et orangers, allées à l'ombre. Entrée gratuite.",
+          "en": "A restored 18th-century garden of olive and orange trees with shady paths. Free entry."
+        },
+        "temps": {
+          "fr": "10 min en petit taxi",
+          "en": "10 min by petit taxi"
+        },
+        "carte": "https://www.google.com/maps/search/?api=1&query=Cyber%20Parc%20Arsat%20Moulay%20Abdeslam%2C%20Marrakech"
+      },
+      {
+        "nom": {
+          "fr": "La Koutoubia et ses jardins",
+          "en": "The Koutoubia and its gardens"
+        },
+        "texte": {
+          "fr": "Le minaret du 12e siècle, repère de toute la ville, et les roseraies au pied de la mosquée.",
+          "en": "The 12th-century minaret that guides the whole city, and the rose gardens at the foot of the mosque."
+        },
+        "temps": {
+          "fr": "12 min en petit taxi",
+          "en": "12 min by petit taxi"
+        },
+        "carte": "https://www.google.com/maps/search/?api=1&query=Koutoubia%2C%20Marrakech"
+      },
+      {
+        "nom": {
+          "fr": "Jemaa el-Fna et les souks",
+          "en": "Jemaa el-Fna and the souks"
+        },
+        "texte": {
+          "fr": "La grande place classée par l'UNESCO, ses conteurs et ses stands du soir, puis les souks qui partent vers le nord.",
+          "en": "The UNESCO-listed square with its storytellers and evening stalls, and the souks stretching north."
+        },
+        "temps": {
+          "fr": "15 min en petit taxi",
+          "en": "15 min by petit taxi"
+        },
+        "carte": "https://www.google.com/maps/search/?api=1&query=Jemaa%20el-Fna%2C%20Marrakech"
+      },
+      {
+        "nom": {
+          "fr": "Le Jardin Secret",
+          "en": "Le Jardin Secret"
+        },
+        "texte": {
+          "fr": "Un riad et son jardin restaurés au cœur de la médina, avec une tour qui regarde la ville et l'Atlas.",
+          "en": "A restored riad and garden in the heart of the medina, with a tower looking over the city and the Atlas."
+        },
+        "temps": {
+          "fr": "15 min en taxi, puis 10 min à pied",
+          "en": "15 min by taxi, then 10 min walk"
+        },
+        "carte": "https://www.google.com/maps/search/?api=1&query=Le%20Jardin%20Secret%2C%20Marrakech"
+      },
+      {
+        "nom": {
+          "fr": "Palais de la Bahia et le Mellah",
+          "en": "Bahia Palace and the Mellah"
+        },
+        "texte": {
+          "fr": "Le palais du 19e siècle aux plafonds de cèdre peints, puis l'ancien quartier juif voisin, sa synagogue et son marché aux épices.",
+          "en": "The 19th-century palace with painted cedar ceilings, then the old Jewish quarter next door, its synagogue and spice market."
+        },
+        "temps": {
+          "fr": "15 min en petit taxi",
+          "en": "15 min by petit taxi"
+        },
+        "carte": "https://www.google.com/maps/search/?api=1&query=Palais%20de%20la%20Bahia%2C%20Marrakech"
+      },
+      {
+        "nom": {
+          "fr": "Medersa Ben Youssef",
+          "en": "Ben Youssef Madrasa"
+        },
+        "texte": {
+          "fr": "L'ancienne école coranique du 16e siècle, sa cour à bassin et ses stucs, ouverte à tous les visiteurs.",
+          "en": "The 16th-century Quranic school with its courtyard pool and carved stucco, open to all visitors."
+        },
+        "temps": {
+          "fr": "15 min en taxi, puis 15 min à pied",
+          "en": "15 min by taxi, then 15 min walk"
+        },
+        "carte": "https://www.google.com/maps/search/?api=1&query=Medersa%20Ben%20Youssef%2C%20Marrakech"
+      }
+    ],
+    "faq": [
+      {
+        "q": {
+          "fr": "Y a-t-il un parking ?",
+          "en": "Is there parking?"
+        },
+        "r": {
+          "fr": "Oui. Le parking souterrain de la résidence est gratuit, sur une place libre. La résidence est sécurisée.",
+          "en": "Yes. The residence's underground car park is free, on any available space. The residence is gated."
+        }
+      },
+      {
+        "q": {
+          "fr": "Comment aller dans le centre et à la médina ?",
+          "en": "How do I get to the city centre and the medina?"
+        },
+        "r": {
+          "fr": "Les petits taxis beiges se prennent à l'entrée de la résidence ou dans la rue. Guéliz et la médina sont à 12 minutes, la gare à 5 minutes. M Avenue se rejoint à pied en 15 minutes.",
+          "en": "Small beige taxis can be hailed at the residence entrance or in the street. Gueliz and the medina are 12 minutes away, the train station 5 minutes. M Avenue is a 15 minute walk."
+        }
+      },
+      {
+        "q": {
+          "fr": "Comment se passe l'arrivée ?",
+          "en": "How does check-in work?"
+        },
+        "r": {
+          "fr": "L'arrivée est autonome, à partir de 15 h. Les informations d'accès arrivent dans la messagerie Airbnb avant votre séjour. Au Maroc, chaque voyageur y envoie aussi sa pièce d'identité ou son passeport avant l'arrivée. Le départ se fait à 11 h.",
+          "en": "You check in on your own, from 3 pm. Access details arrive in your Airbnb messages before your stay. In Morocco, each guest also sends their ID card or passport there before arrival. Check-out is at 11 am."
+        }
+      },
+      {
+        "q": {
+          "fr": "Les fêtes et les animaux sont-ils acceptés ?",
+          "en": "Are parties and pets allowed?"
+        },
+        "r": {
+          "fr": "Ni fête, ni événement, ni animaux. La résidence est habitée : calme de 23 h à 7 h. Seuls les voyageurs inscrits sur la réservation entrent dans le logement, 4 au plus.",
+          "en": "No parties, no events, no pets. People live in the residence: quiet hours are from 11 pm to 7 am. Only the guests on the booking may enter the flat, 4 at most."
+        }
+      },
+      {
+        "q": {
+          "fr": "Y a-t-il des restaurants halal à proximité ?",
+          "en": "Are there halal restaurants nearby?"
+        },
+        "r": {
+          "fr": "Au Maroc, la viande servie dans les restaurants est halal. Amal sert ses tajines du jour et le couscous du vendredi à 10 minutes en petit taxi, et Al Bahriya son poisson grillé, à 10 minutes aussi.",
+          "en": "In Morocco, the meat served in restaurants is halal. Amal serves its daily tagines and Friday couscous 10 minutes away by petit taxi, and Al Bahriya its grilled fish, also 10 minutes away."
+        }
+      },
+      {
+        "q": {
+          "fr": "Comment réserver ?",
+          "en": "How do I book?"
+        },
+        "r": {
+          "fr": "Sur Airbnb uniquement. Le bouton de cette page ouvre l'annonce, avec le calendrier et le prix du jour. Le paiement se fait sur Airbnb.",
+          "en": "On Airbnb only. The button on this page opens the listing, with the calendar and today's price. Payment is made on Airbnb."
+        }
+      }
+    ],
+    "geo": {
+      "lat": 31.62,
+      "lng": -8.03
+    }
+  },
+  {
+    "slug": "studio-gueliz-marrakech",
+    "ville": {
+      "fr": "Marrakech",
+      "en": "Marrakech"
+    },
+    "pays": "MA",
+    "quartier": {
+      "fr": "Guéliz, centre moderne",
+      "en": "Gueliz, the modern centre"
+    },
+    "titre": {
+      "fr": "Studio à Guéliz, Marrakech, pour un couple",
+      "en": "Studio in Gueliz, Marrakech, for a couple"
+    },
+    "description": {
+      "fr": "Studio climatisé avec balcon au cœur de Guéliz. Cafés et Carré Eden à pied, Jardin Majorelle à 15 minutes. Pour un couple ou un voyageur seul.",
+      "en": "Air-conditioned studio with a balcony in central Gueliz. Cafés and Carré Eden on foot, Majorelle Garden 15 min away. For a couple or solo trip."
+    },
+    "h1": {
+      "fr": "Un studio au cœur de Guéliz, à Marrakech",
+      "en": "A studio in the heart of Gueliz, Marrakech"
+    },
+    "angle": {
+      "fr": "Le centre moderne de Marrakech à vos pieds : cafés, pâtisseries et Carré Eden à quelques minutes, le Jardin Majorelle à 15 minutes à pied. Pensé pour un couple ou un voyageur seul, avec un balcon pour le café du matin.",
+      "en": "Modern Marrakech on your doorstep: cafés, pastry shops and Carré Eden a few minutes away, Majorelle Garden a 15 minute walk. Made for a couple or a solo traveller, with a balcony for your morning coffee."
+    },
+    "intro": {
+      "fr": "Guéliz est le quartier moderne de Marrakech, avec ses cafés, ses boutiques et ses galeries. Carré Eden et son Carrefour Market sont à 5 minutes à pied, la gare à 15 minutes. Le Jardin Majorelle, le musée Yves Saint Laurent et le Cyber Parc se rejoignent à pied en 15 minutes. Pour la médina et Jemaa el-Fna, comptez 10 minutes en petit taxi.",
+      "en": "Gueliz is the modern heart of Marrakech, with its cafés, shops and galleries. Carré Eden and its Carrefour Market are a 5 minute walk, the train station 15 minutes. Majorelle Garden, the Yves Saint Laurent Museum and the Cyber Parc are all a 15 minute walk. For the medina and Jemaa el-Fna, allow 10 minutes by petit taxi."
+    },
+    "airbnbUrl": "https://www.airbnb.fr/rooms/1763110562056679873",
+    "capacite": {
+      "voyageurs": 3,
+      "chambres": 1,
+      "lits": 1,
+      "sdb": 1
+    },
+    "equipements": [
+      {
+        "fr": "Balcon privé avec deux fauteuils et une table basse",
+        "en": "Private balcony with two armchairs and a coffee table"
+      },
+      {
+        "fr": "Climatisation et chauffage",
+        "en": "Air conditioning and heating"
+      },
+      {
+        "fr": "Une chambre avec lit double",
+        "en": "One bedroom with a double bed"
+      },
+      {
+        "fr": "Canapé au salon pour un troisième voyageur",
+        "en": "Sofa in the living room for a third guest"
+      },
+      {
+        "fr": "Cuisine équipée : plaques, four, réfrigérateur, cafetière",
+        "en": "Equipped kitchen: hob, oven, fridge, coffee maker"
+      },
+      {
+        "fr": "Lave-linge",
+        "en": "Washing machine"
+      },
+      {
+        "fr": "Salle de bain avec douche à l'italienne",
+        "en": "Bathroom with a walk-in shower"
+      },
+      {
+        "fr": "Télévision et coin repas",
+        "en": "TV and dining corner"
+      },
+      {
+        "fr": "Wifi",
+        "en": "Wifi"
+      },
+      {
+        "fr": "Draps et serviettes fournis",
+        "en": "Sheets and towels provided"
+      },
+      {
+        "fr": "Arrivée autonome",
+        "en": "Self check-in"
+      }
+    ],
+    "photos": [
+      {
+        "src": "/sejourner/studio-gueliz-marrakech/01.jpg",
+        "alt": {
+          "fr": "Le séjour et son coin repas",
+          "en": "Living room and dining corner"
+        }
+      },
+      {
+        "src": "/sejourner/studio-gueliz-marrakech/02.jpg",
+        "alt": {
+          "fr": "La chambre, lit double",
+          "en": "The bedroom, double bed"
+        }
+      },
+      {
+        "src": "/sejourner/studio-gueliz-marrakech/03.jpg",
+        "alt": {
+          "fr": "La cuisine ouverte",
+          "en": "The open kitchen"
+        }
+      },
+      {
+        "src": "/sejourner/studio-gueliz-marrakech/04.jpg",
+        "alt": {
+          "fr": "Le balcon privé",
+          "en": "The private balcony"
+        }
+      },
+      {
+        "src": "/sejourner/studio-gueliz-marrakech/05.jpg",
+        "alt": {
+          "fr": "La douche à l'italienne",
+          "en": "The walk-in shower"
+        }
+      },
+      {
+        "src": "/sejourner/studio-gueliz-marrakech/06.jpg",
+        "alt": {
+          "fr": "Le salon et son canapé",
+          "en": "The living room and its sofa"
+        }
+      }
+    ],
+    "restos": [
+      {
+        "nom": "Lily Billy",
+        "type": {
+          "fr": "Cafés et brunch",
+          "en": "Cafés and brunch"
+        },
+        "texte": {
+          "fr": "Le brunch toute la journée : œufs Bénédicte en six versions, pancakes, petit déjeuner marocain.",
+          "en": "All-day brunch: eggs Benedict six ways, pancakes, Moroccan breakfast."
+        },
+        "carte": "https://www.google.com/maps/search/?api=1&query=Lily%20Billy%2C%20Marrakech"
+      },
+      {
+        "nom": "Blue Ribbon",
+        "type": {
+          "fr": "Cafés et brunch",
+          "en": "Cafés and brunch"
+        },
+        "texte": {
+          "fr": "Boulangerie au levain : babka, scones et brunch avec les produits d'une ferme bio. Le matin et le midi.",
+          "en": "Sourdough bakery: babka, scones and brunch with produce from an organic farm. Mornings and lunch."
+        },
+        "carte": "https://www.google.com/maps/search/?api=1&query=Blue%20Ribbon%20Marrakech"
+      },
+      {
+        "nom": "Pâtisserie Amandine",
+        "type": {
+          "fr": "Douceurs",
+          "en": "Sweets"
+        },
+        "texte": {
+          "fr": "Le salon de thé de Guéliz : macarons, mille-feuille et pâtisseries marocaines aux amandes.",
+          "en": "Guéliz’s tea room: macarons, mille-feuille and Moroccan almond pastries."
+        },
+        "carte": "https://www.google.com/maps/search/?api=1&query=P%C3%A2tisserie%20Amandine%2C%20Marrakech"
+      },
+      {
+        "nom": "Pâtisserie Al Jawda",
+        "type": {
+          "fr": "Douceurs",
+          "en": "Sweets"
+        },
+        "texte": {
+          "fr": "Près de deux cents pâtisseries marocaines au poids, dont les cornes de gazelle. La boîte à rapporter.",
+          "en": "Around two hundred Moroccan pastries sold by weight, gazelle horns included. The box to take home."
+        },
+        "carte": "https://www.google.com/maps/search/?api=1&query=P%C3%A2tisserie%20Al%20Jawda%2C%20Marrakech"
+      },
+      {
+        "nom": "Al Bahriya",
+        "type": {
+          "fr": "Sur le pouce",
+          "en": "Street food"
+        },
+        "texte": {
+          "fr": "Cantine populaire de poisson : friture, calamars et poisson grillé au choix. Paiement en espèces.",
+          "en": "Busy local fish canteen: fried fish, squid and grilled fish of your choice. Cash only."
+        },
+        "carte": "https://www.google.com/maps/search/?api=1&query=Al%20Bahriya%2C%20Marrakech"
+      },
+      {
+        "nom": "Thirty5ive",
+        "type": {
+          "fr": "Cafés et brunch",
+          "en": "Cafés and brunch"
+        },
+        "texte": {
+          "fr": "Café de spécialité et galerie : filtres V60, matcha latte, limonades maison.",
+          "en": "Specialty coffee and gallery: V60 pour-overs, matcha latte, homemade lemonades."
+        },
+        "carte": "https://www.google.com/maps/search/?api=1&query=Thirty5ive%2C%20Marrakech"
+      },
+      {
+        "nom": "Amal",
+        "type": {
+          "fr": "À table",
+          "en": "Sit-down"
+        },
+        "texte": {
+          "fr": "Une association qui forme des femmes à la cuisine : tajines du jour, et le couscous du vendredi (réservez). Le midi, du lundi au samedi.",
+          "en": "A charity training women as cooks: daily tagines, and Friday couscous (book ahead). Lunch, Monday to Saturday."
+        },
+        "carte": "https://www.google.com/maps/search/?api=1&query=Amal%20Gueliz%20Center%2C%20Marrakech"
+      },
+      {
+        "nom": "HeiBai Specialty Coffee",
+        "type": {
+          "fr": "Cafés et brunch",
+          "en": "Cafés and brunch"
+        },
+        "texte": {
+          "fr": "Le matcha à la fraise que tout Marrakech commande. Petite salle, vite pleine le matin, fermé le lundi.",
+          "en": "The strawberry matcha all of Marrakech orders. Small room, busy in the morning, closed on Mondays."
+        },
+        "carte": "https://www.google.com/maps/search/?api=1&query=HeiBai%20Specialty%20Coffee%2C%20Marrakech"
+      },
+      {
+        "nom": "Café Majorelle",
+        "type": {
+          "fr": "Cafés et brunch",
+          "en": "Cafés and brunch"
+        },
+        "texte": {
+          "fr": "Dans le Jardin Majorelle, avec le billet du jardin : jus de saison, salades et thé à la menthe à l'ombre des bambous.",
+          "en": "Inside the Majorelle Garden, with your garden ticket: seasonal juices, salads and mint tea under the bamboo."
+        },
+        "carte": "https://www.google.com/maps/search/?api=1&query=Caf%C3%A9%20Majorelle%2C%20Marrakech"
+      },
+      {
+        "nom": "Chez Lamine Hadj Mustapha",
+        "type": {
+          "fr": "Sur le pouce",
+          "en": "Street food"
+        },
+        "texte": {
+          "fr": "La ruelle du méchoui, à côté de Jemaa el-Fna : agneau cuit au four enterré, servi au poids, et tanjia. Avant 14 h, en espèces.",
+          "en": "The méchoui alley next to Jemaa el-Fna: lamb slow-roasted in an underground oven, sold by weight, and tanjia. Before 2 pm, cash."
+        },
+        "carte": "https://www.google.com/maps/search/?api=1&query=Chez%20Lamine%20Hadj%20Mustapha%2C%20Marrakech"
+      },
+      {
+        "nom": "Café des Épices",
+        "type": {
+          "fr": "Cafés et brunch",
+          "en": "Cafés and brunch"
+        },
+        "texte": {
+          "fr": "Une terrasse sur la place aux épices, au cœur des souks : thé à la menthe, café aux épices, sandwichs.",
+          "en": "A terrace over the spice square, in the heart of the souks: mint tea, spiced coffee, sandwiches."
+        },
+        "carte": "https://www.google.com/maps/search/?api=1&query=Caf%C3%A9%20des%20%C3%89pices%2C%20Marrakech"
+      },
+      {
+        "nom": "Bacha Coffee",
+        "type": {
+          "fr": "Cafés et brunch",
+          "en": "Cafés and brunch"
+        },
+        "texte": {
+          "fr": "Plus de deux cents cafés dans un palais, le Dar el Bacha. La file est longue : venez à l'ouverture.",
+          "en": "Over two hundred coffees inside a palace, Dar el Bacha. The queue is long: come at opening time."
+        },
+        "carte": "https://www.google.com/maps/search/?api=1&query=Bacha%20Coffee%2C%20Marrakech"
+      },
+      {
+        "nom": "Naranj",
+        "type": {
+          "fr": "À table",
+          "en": "Sit-down"
+        },
+        "texte": {
+          "fr": "Cuisine libanaise sur un toit vers la Bahia : mezze, houmous, épaule d'agneau. Réservez le soir.",
+          "en": "Lebanese food on a rooftop near the Bahia: mezze, hummus, lamb shoulder. Book for dinner."
+        },
+        "carte": "https://www.google.com/maps/search/?api=1&query=Naranj%20Libanese%2C%20Marrakech"
+      },
+      {
+        "nom": "La Famille",
+        "type": {
+          "fr": "À table",
+          "en": "Sit-down"
+        },
+        "texte": {
+          "fr": "Végétarien dans un jardin caché : salades du jour, focaccias, limonade à la fleur d'oranger. Le midi.",
+          "en": "Vegetarian in a hidden garden: daily salads, focaccia, orange-blossom lemonade. Lunchtime."
+        },
+        "carte": "https://www.google.com/maps/search/?api=1&query=La%20Famille%2C%20Marrakech"
+      }
+    ],
+    "balades": [
+      {
+        "nom": {
+          "fr": "Jardin Majorelle",
+          "en": "Majorelle Garden"
+        },
+        "texte": {
+          "fr": "Le jardin bleu sauvé par Yves Saint Laurent et Pierre Bergé : bambous, cactus, bassins, et un petit musée berbère dans la villa.",
+          "en": "The blue garden saved by Yves Saint Laurent and Pierre Bergé: bamboo, cacti, pools, and a small Berber museum in the villa."
+        },
+        "temps": {
+          "fr": "15 min à pied",
+          "en": "15 min walk"
+        },
+        "carte": "https://www.google.com/maps/search/?api=1&query=Jardin%20Majorelle%2C%20Marrakech"
+      },
+      {
+        "nom": {
+          "fr": "Musée Yves Saint Laurent",
+          "en": "Yves Saint Laurent Museum"
+        },
+        "texte": {
+          "fr": "L'œuvre du couturier, des expositions temporaires et une belle librairie, à deux pas de Majorelle.",
+          "en": "The designer’s work, temporary exhibitions and a lovely bookshop, next door to Majorelle."
+        },
+        "temps": {
+          "fr": "15 min à pied",
+          "en": "15 min walk"
+        },
+        "carte": "https://www.google.com/maps/search/?api=1&query=Mus%C3%A9e%20Yves%20Saint%20Laurent%20Marrakech"
+      },
+      {
+        "nom": {
+          "fr": "Cyber Parc Arsat Moulay Abdeslam",
+          "en": "Cyber Parc Arsat Moulay Abdeslam"
+        },
+        "texte": {
+          "fr": "Un jardin du 18e siècle rénové, oliviers et orangers, allées à l'ombre. Entrée gratuite.",
+          "en": "A restored 18th-century garden of olive and orange trees with shady paths. Free entry."
+        },
+        "temps": {
+          "fr": "15 min à pied",
+          "en": "15 min walk"
+        },
+        "carte": "https://www.google.com/maps/search/?api=1&query=Cyber%20Parc%20Arsat%20Moulay%20Abdeslam%2C%20Marrakech"
+      },
+      {
+        "nom": {
+          "fr": "La Koutoubia et ses jardins",
+          "en": "The Koutoubia and its gardens"
+        },
+        "texte": {
+          "fr": "Le minaret du 12e siècle, repère de toute la ville, et les roseraies au pied de la mosquée.",
+          "en": "The 12th-century minaret that guides the whole city, and the rose gardens at the foot of the mosque."
+        },
+        "temps": {
+          "fr": "8 min en petit taxi",
+          "en": "8 min by petit taxi"
+        },
+        "carte": "https://www.google.com/maps/search/?api=1&query=Koutoubia%2C%20Marrakech"
+      },
+      {
+        "nom": {
+          "fr": "Jemaa el-Fna et les souks",
+          "en": "Jemaa el-Fna and the souks"
+        },
+        "texte": {
+          "fr": "La grande place classée par l'UNESCO, ses conteurs et ses stands du soir, puis les souks qui partent vers le nord.",
+          "en": "The UNESCO-listed square with its storytellers and evening stalls, and the souks stretching north."
+        },
+        "temps": {
+          "fr": "10 min en petit taxi",
+          "en": "10 min by petit taxi"
+        },
+        "carte": "https://www.google.com/maps/search/?api=1&query=Jemaa%20el-Fna%2C%20Marrakech"
+      },
+      {
+        "nom": {
+          "fr": "Le Jardin Secret",
+          "en": "Le Jardin Secret"
+        },
+        "texte": {
+          "fr": "Un riad et son jardin restaurés au cœur de la médina, avec une tour qui regarde la ville et l'Atlas.",
+          "en": "A restored riad and garden in the heart of the medina, with a tower looking over the city and the Atlas."
+        },
+        "temps": {
+          "fr": "10 min en taxi, puis 10 min à pied",
+          "en": "10 min by taxi, then 10 min walk"
+        },
+        "carte": "https://www.google.com/maps/search/?api=1&query=Le%20Jardin%20Secret%2C%20Marrakech"
+      },
+      {
+        "nom": {
+          "fr": "Palais de la Bahia et le Mellah",
+          "en": "Bahia Palace and the Mellah"
+        },
+        "texte": {
+          "fr": "Le palais du 19e siècle aux plafonds de cèdre peints, puis l'ancien quartier juif voisin, sa synagogue et son marché aux épices.",
+          "en": "The 19th-century palace with painted cedar ceilings, then the old Jewish quarter next door, its synagogue and spice market."
+        },
+        "temps": {
+          "fr": "12 min en petit taxi",
+          "en": "12 min by petit taxi"
+        },
+        "carte": "https://www.google.com/maps/search/?api=1&query=Palais%20de%20la%20Bahia%2C%20Marrakech"
+      },
+      {
+        "nom": {
+          "fr": "Medersa Ben Youssef",
+          "en": "Ben Youssef Madrasa"
+        },
+        "texte": {
+          "fr": "L'ancienne école coranique du 16e siècle, sa cour à bassin et ses stucs, ouverte à tous les visiteurs.",
+          "en": "The 16th-century Quranic school with its courtyard pool and carved stucco, open to all visitors."
+        },
+        "temps": {
+          "fr": "10 min en taxi, puis 15 min à pied",
+          "en": "10 min by taxi, then 15 min walk"
+        },
+        "carte": "https://www.google.com/maps/search/?api=1&query=Medersa%20Ben%20Youssef%2C%20Marrakech"
+      },
+      {
+        "nom": {
+          "fr": "Jardins de la Ménara",
+          "en": "Menara Gardens"
+        },
+        "texte": {
+          "fr": "Un grand bassin et son pavillon au milieu des oliviers, avec l'Atlas enneigé en fond par temps clair.",
+          "en": "A large pool and pavilion among olive trees, with the snowy Atlas behind on a clear day."
+        },
+        "temps": {
+          "fr": "10 min en petit taxi",
+          "en": "10 min by petit taxi"
+        },
+        "carte": "https://www.google.com/maps/search/?api=1&query=Jardins%20de%20la%20M%C3%A9nara%2C%20Marrakech"
+      }
+    ],
+    "faq": [
+      {
+        "q": {
+          "fr": "Y a-t-il un parking ?",
+          "en": "Is there parking?"
+        },
+        "r": {
+          "fr": "Le studio n'a pas de place privée. Deux parkings publics payants se trouvent à Carré Eden, à 5 minutes à pied.",
+          "en": "The studio has no private space. Two paid public car parks are at Carré Eden, a 5 minute walk away."
+        }
+      },
+      {
+        "q": {
+          "fr": "Comment aller à la médina et à la gare ?",
+          "en": "How do I get to the medina and the train station?"
+        },
+        "r": {
+          "fr": "La gare est à 15 minutes à pied. Pour la médina et Jemaa el-Fna, les petits taxis beiges se prennent dans la rue, à quelques pas de l'immeuble : comptez 10 minutes. L'aéroport est à 15 minutes en voiture.",
+          "en": "The train station is a 15 minute walk. For the medina and Jemaa el-Fna, small beige taxis can be hailed in the street, a few steps from the building: allow 10 minutes. The airport is 15 minutes by car."
+        }
+      },
+      {
+        "q": {
+          "fr": "Comment se passe l'arrivée ?",
+          "en": "How does check-in work?"
+        },
+        "r": {
+          "fr": "L'arrivée est autonome, à partir de 16 h. Les informations d'accès arrivent dans la messagerie Airbnb avant votre séjour. Au Maroc, chaque voyageur y envoie aussi sa pièce d'identité ou son passeport avant l'arrivée. Le départ se fait avant 11 h.",
+          "en": "You check in on your own, from 4 pm. Access details arrive in your Airbnb messages before your stay. In Morocco, each guest also sends their ID card or passport there before arrival. Check-out is before 11 am."
+        }
+      },
+      {
+        "q": {
+          "fr": "Les fêtes et les animaux sont-ils acceptés ?",
+          "en": "Are parties and pets allowed?"
+        },
+        "r": {
+          "fr": "Ni fête, ni événement, ni animaux. L'immeuble est habité : calme à partir de 23 h. Seuls les voyageurs inscrits sur la réservation entrent dans le logement, 3 au plus.",
+          "en": "No parties, no events, no pets. People live in the building: quiet from 11 pm. Only the guests on the booking may enter the flat, 3 at most."
+        }
+      },
+      {
+        "q": {
+          "fr": "Y a-t-il des restaurants halal à proximité ?",
+          "en": "Are there halal restaurants nearby?"
+        },
+        "r": {
+          "fr": "Au Maroc, la viande servie dans les restaurants est halal. À Guéliz, Amal sert ses tajines du jour et le couscous du vendredi, et Al Bahriya son poisson grillé, tous deux à pied depuis le studio.",
+          "en": "In Morocco, the meat served in restaurants is halal. In Gueliz, Amal serves its daily tagines and Friday couscous, and Al Bahriya its grilled fish, both within walking distance of the studio."
+        }
+      },
+      {
+        "q": {
+          "fr": "Comment réserver ?",
+          "en": "How do I book?"
+        },
+        "r": {
+          "fr": "Sur Airbnb uniquement. Le bouton de cette page ouvre l'annonce, avec le calendrier et le prix du jour. Le paiement se fait sur Airbnb.",
+          "en": "On Airbnb only. The button on this page opens the listing, with the calendar and today's price. Payment is made on Airbnb."
+        }
+      }
+    ],
+    "geo": {
+      "lat": 31.63,
+      "lng": -8.0
+    }
+  }
+]
