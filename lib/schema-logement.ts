@@ -56,6 +56,7 @@ export function jsonLdLogement(
     name: l.titre[lang],
     description: l.description[lang],
     url: url(l.slug, lang),
+    identifier: l.airbnbUrl.match(/\/rooms\/(\d+)/)?.[1],
     image: l.photos.map((p) => `${SITE}${p.src}`),
     address: {
       "@type": "PostalAddress",
@@ -77,11 +78,10 @@ export function jsonLdLogement(
       })),
     },
     brand: MARQUE,
-    provider: MARQUE,
   };
 
   if (prix) {
-    location.offers = {
+    location.makesOffer = {
       "@type": "Offer",
       url: l.airbnbUrl,
       priceSpecification: {

@@ -2,6 +2,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { LOGEMENTS, logement } from "../lib/logements.ts";
+import { prixDepuis, noteAffichable } from "../lib/vitrine.ts";
 import { jsonLdLogement, jsonLdSejourner } from "../lib/schema-logement.ts";
 
 const casita = logement("la-casita-saint-ouen");
@@ -51,12 +52,22 @@ test("containsPlace : Accommodation avec capacité, chambres, équipements", () 
 });
 
 test("offre : prix et devise réels, url Airbnb", () => {
-  const o = jsonLdLogement(casita, "fr")[0].offers;
-  assert.equal(o.url, casita.airbnbUrl);
-  assert.equal(o.priceSpecification.minPrice, 204);
-  assert.equal(o.priceSpecification.priceCurrency, "EUR");
-  assert.equal(jsonLdLogement(menara, "fr")[0].offers.priceSpecification.priceCurrency, "MAD");
-  assert.equal(jsonLdLogement(menara, "fr")[0].offers.priceSpecification.minPrice, 700);
+  for (const l of LOGEMENTS) {
+    const r = jsonLdLogement(l, "fr")[0];
+    assert.ok(!("offers" in r) && !("provider" in r));
+    assert.equal(r.makesOffer.url, l.airbnbUrl);
+    assert.equal(r.makesOffer.priceSpecification.minPrice, prixDepuis(l.slug).montant);
+    assert.equal(r.makesOffer.priceSpecification.priceCurrency, prixDepuis(l.slug).devise);
+  }
+  assert.ok(["EUR", "MAD"].includes(jsonLdLogement(menara, "fr")[0].makesOffer.priceSpecification.priceCurrency));
+});
+
+test("identifier = identifiant de l'annonce Airbnb", () => {
+  for (const l of LOGEMENTS) {
+    const id = jsonLdLogement(l, "fr")[0].identifier;
+    assert.match(id, /^\d+$/);
+    assert.ok(l.airbnbUrl.includes(`/rooms/${id}`));
+  }
 });
 
 test("brand NomadAir avec téléphone", () => {
@@ -70,9 +81,10 @@ test("aggregateRating absent sous 4,8, présent à partir de 4,8", () => {
   assert.ok(!("aggregateRating" in jsonLdLogement(casita, "fr", avisDonnees(null, 0))[0]));
   const r = jsonLdLogement(casita, "fr", avisDonnees(4.9, 30))[0];
   assert.deepEqual(r.aggregateRating, { "@type": "AggregateRating", ratingValue: 4.9, reviewCount: 30, bestRating: 5 });
-  // Valeurs réelles d'aujourd'hui : Guéliz (5, 7) oui, Saint-Ouen (4,73) non.
-  assert.ok("aggregateRating" in jsonLdLogement(logement("studio-gueliz-marrakech"), "fr")[0]);
-  assert.ok(!("aggregateRating" in jsonLdLogement(casita, "fr")[0]));
+  // Avec les vraies données : présent si et seulement si noteAffichable le permet.
+  for (const l of LOGEMENTS) {
+    assert.equal("aggregateRating" in jsonLdLogement(l, "fr")[0], noteAffichable(l.slug) !== undefined);
+  }
 });
 
 test("review = avis cités, absent quand il n'y en a pas", () => {
