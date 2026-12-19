@@ -23,12 +23,13 @@ export default function PageLogement({ l, lang }: { l: Logement; lang: Lang }) {
   // Sous 4,8 : le nombre d'avis seul, jamais la note.
   const nbAvis = note ? undefined : nombreAvis(l.slug);
   const avis = avisCites(l.slug);
+  const autreLangue = logementChemin(l.slug, lang === "fr" ? "en" : "fr");
   const autres = LOGEMENTS.filter((x) => x.slug !== l.slug);
 
   return (
     <div className="min-h-svh bg-white">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdSur(jsonLdLogement(l, lang)) }} />
-      <Navbar lienAudit="/#simulateur" />
+      <Navbar lienAudit="/#simulateur" lang={lang} autreLangue={autreLangue} />
       <main lang={lang}>
         <section className="bg-nomad-black text-white pt-[140px] pb-16 md:pb-24">
           <div className="container mx-auto px-6">
@@ -213,8 +214,8 @@ export default function PageLogement({ l, lang }: { l: Logement; lang: Lang }) {
           </div>
         </section>
       </main>
-      <Footer lienAudit="/#simulateur" />
-      <WhatsAppButton />
+      <Footer lienAudit="/#simulateur" lang={lang} />
+      <WhatsAppButton lang={lang} />
     </div>
   );
 }

@@ -5,17 +5,18 @@ import WhatsAppButton from "../WhatsAppButton";
 import { LOGEMENTS } from "@/lib/logements";
 import { prixDepuis, prixAJour, noteAffichable, nombreAvis } from "@/lib/vitrine";
 import { jsonLdSejourner } from "@/lib/schema-logement";
-import { TEXTES, logementChemin, jsonLdSur, type Lang } from "./textes";
+import { TEXTES, hubChemin, logementChemin, jsonLdSur, type Lang } from "./textes";
 
 // Accueil voyageurs : les 4 logements en cartes, chacune mène à sa page.
 export default function AccueilSejour({ lang }: { lang: Lang }) {
   const t = TEXTES[lang];
   const maintenant = new Date();
+  const autreLangue = hubChemin(lang === "fr" ? "en" : "fr");
 
   return (
     <div className="min-h-svh bg-white">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdSur(jsonLdSejourner(lang)) }} />
-      <Navbar lienAudit="/#simulateur" />
+      <Navbar lienAudit="/#simulateur" lang={lang} autreLangue={autreLangue} />
       <main lang={lang}>
         <section className="bg-nomad-black text-white pt-[140px] pb-20 md:pb-28">
           <div className="container mx-auto px-6">
@@ -86,8 +87,8 @@ export default function AccueilSejour({ lang }: { lang: Lang }) {
           </div>
         </section>
       </main>
-      <Footer lienAudit="/#simulateur" />
-      <WhatsAppButton />
+      <Footer lienAudit="/#simulateur" lang={lang} />
+      <WhatsAppButton lang={lang} />
     </div>
   );
 }

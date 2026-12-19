@@ -455,3 +455,86 @@ test("« Audit gratuit » : ancre locale là où la page a son formulaire, accue
     assert.ok(!html.includes('href="#simulateur"'), `${chemin} : ancre morte`);
   }
 });
+
+// ---- Séjourner : pages anglaises (/en/stay) ----
+const hreflangs = (html) => html.replace(/hrefLang=/g, "hreflang=");
+
+test("Stay (EN) : le hub et les 4 pages logement sont publiés", () => {
+  assert.ok(existsSync(join(OUT, "en", "stay.html")), "en/stay.html manquant");
+  for (const l of LOGEMENTS) assert.ok(existsSync(join(OUT, "en", "stay", `${l.slug}.html`)), `${l.slug} EN manquant`);
+});
+
+test("Stay (EN) : contenu anglais, <main lang=\"en\">, canonical, hreflang fr/en/x-default et un seul h1", () => {
+  for (const l of LOGEMENTS) {
+    const chemin = `en/stay/${l.slug}`;
+    const html = pageDe(chemin);
+    const h = hreflangs(html);
+    const texte = texteVisible(html);
+    assert.ok(html.includes('<main lang="en"'), `${chemin} : <main lang="en"> absent`);
+    assert.match(texte, /From (€\d+|\d+ MAD)/, `${chemin} : « From » absent`);
+    assert.match(texte, /a night/, `${chemin} : « night » absent`);
+    assert.ok(html.includes(`<link rel="canonical" href="https://nomadair.co/${chemin}"`), `${chemin} : canonical`);
+    assert.ok(h.includes(`hreflang="fr" href="https://nomadair.co/sejourner/${l.slug}"`), `${chemin} : hreflang fr`);
+    assert.ok(h.includes(`hreflang="en" href="https://nomadair.co/${chemin}"`), `${chemin} : hreflang en`);
+    assert.ok(h.includes(`hreflang="x-default" href="https://nomadair.co/sejourner/${l.slug}"`), `${chemin} : x-default`);
+    assert.ok(html.includes('property="og:locale" content="en_GB"'), `${chemin} : og:locale en_GB`);
+    assert.ok(html.includes('property="og:locale:alternate" content="fr_FR"'), `${chemin} : og:locale:alternate`);
+    assert.equal(html.split("<h1").length - 1, 1, `${chemin} : pas exactement un h1`);
+    assert.ok(html.includes('"@type":"VacationRental"'), `${chemin} : VacationRental absent`);
+    assert.ok(html.includes(`https://nomadair.co/en/stay/${l.slug}`), `${chemin} : URL EN dans le JSON-LD`);
+    assert.ok(html.includes(`href="${l.airbnbUrl}"`), `${chemin} : lien Airbnb absent`);
+    assert.ok(titreDe(html).length <= 60, `${chemin} : titre trop long`);
+  }
+});
+
+test("Stay (EN) : le hub est en anglais, lié aux 4 logements, avec canonical et hreflang", () => {
+  const html = pageDe("en/stay");
+  const h = hreflangs(html);
+  assert.ok(html.includes('<main lang="en"'), "hub : <main lang=\"en\"> absent");
+  assert.ok(html.includes('<link rel="canonical" href="https://nomadair.co/en/stay"'), "hub : canonical");
+  assert.ok(h.includes('hreflang="fr" href="https://nomadair.co/sejourner"'), "hub : hreflang fr");
+  assert.ok(h.includes('hreflang="en" href="https://nomadair.co/en/stay"'), "hub : hreflang en");
+  assert.ok(h.includes('hreflang="x-default" href="https://nomadair.co/sejourner"'), "hub : x-default");
+  assert.equal(html.split("<h1").length - 1, 1, "hub : pas exactement un h1");
+  assert.match(texteVisible(html), /Stay with NomadAir/);
+  for (const l of LOGEMENTS) assert.ok(html.includes(`href="/en/stay/${l.slug}"`), `hub : lien ${l.slug}`);
+  assert.ok(html.includes("https://nomadair.co/en/stay"), "hub : JSON-LD EN");
+});
+
+test("Stay (EN) : menu et pied de page en anglais, lien vers le français, aucun lien propriétaire", () => {
+  for (const chemin of ["en/stay", ...LOGEMENTS.map((l) => `en/stay/${l.slug}`)]) {
+    const html = pageDe(chemin);
+    const texte = texteVisible(html);
+    assert.ok(/<a [^>]*href="\/en\/stay"[^>]*>\s*(<[^>]*>)*\s*Stay/.test(html) || texte.includes("Stay"), `${chemin} : menu Stay`);
+    assert.ok(/hrefLang="fr"|hreflang="fr"/i.test(html.match(/<a [^>]*>[^<]*Français/)?.[0] ?? ""), `${chemin} : lien Français avec hreflang`);
+    assert.ok(html.includes('href="tel:+33756914143"'), `${chemin} : téléphone`);
+    for (const l of LOGEMENTS) assert.ok(html.includes(`href="/en/stay/${l.slug}"`), `${chemin} : pied de page ${l.slug}`);
+    for (const absent of ["Audit gratuit", 'href="#simulateur"', 'href="/#simulateur"', "/tarifs", "/blog", "/conciergerie-airbnb"]) {
+      assert.ok(!html.includes(absent), `${chemin} : « ${absent} » ne doit pas apparaître en anglais`);
+    }
+  }
+});
+
+test("Stay (EN) : textes sans tiret long, sans point d'exclamation ni mot interdit", () => {
+  for (const chemin of ["en/stay", ...LOGEMENTS.map((l) => `en/stay/${l.slug}`)]) {
+    const texte = texteVisible(pageDe(chemin));
+    for (const interdit of ["—", "–", "!", "problem", "alcohol", "Superhost", "GuestLucky", "Superhôte"]) {
+      assert.ok(!texte.toLowerCase().includes(interdit.toLowerCase()), `${chemin} : « ${interdit} » publié`);
+    }
+  }
+});
+
+test("Séjourner : lien « English » entre les pages françaises et anglaises, et pas dans le menu de l'accueil du site", () => {
+  const accueil = page();
+  assert.ok(!accueil.includes('href="/en/stay'), "l'accueil du site ne doit pas lier /en/stay");
+  assert.ok(!/>Stay</.test(accueil), "l'accueil du site ne doit pas montrer « Stay »");
+  const hub = pageDe("sejourner");
+  assert.ok(/<a [^>]*href="\/en\/stay"[^>]*>English<\/a>/.test(hub), "hub FR : lien English absent");
+  for (const l of LOGEMENTS) {
+    const html = pageDe(`sejourner/${l.slug}`);
+    assert.ok(new RegExp(`<a [^>]*href="/en/stay/${l.slug}"[^>]*>English</a>`).test(html), `${l.slug} : lien English absent`);
+    assert.ok(/<a [^>]*>English<\/a>/.test(html) && /hrefLang="en"|hreflang="en"/i.test(html.match(/<a [^>]*>English<\/a>/)[0]), `${l.slug} : hreflang du lien`);
+  }
+  const en = pageDe("en/stay/la-casita-saint-ouen");
+  assert.ok(/<a [^>]*href="\/sejourner\/la-casita-saint-ouen"[^>]*>Français<\/a>/.test(en), "EN : lien Français vers la page jumelle");
+});
