@@ -1,6 +1,8 @@
 import Logo from "./Logo";
 import GererCookies from "./GererCookies";
 import { PAGES_LOCALES } from "@/lib/villes";
+import { LOGEMENTS } from "@/lib/logements";
+import { nomCourt } from "./sejour/textes";
 
 const liens = [
   { href: "/#pourquoi", label: "Pourquoi nous" },
@@ -18,10 +20,12 @@ const conciergeries = PAGES_LOCALES.map((p) => ({
   label: p.type === "departement" ? "Seine-Saint-Denis (93)" : p.nom,
 }));
 
+const logements = LOGEMENTS.map((l) => ({ href: `/sejourner/${l.slug}`, label: nomCourt(l, "fr") }));
+
 const Footer = () => {
   return (
     <footer id="footer" className="bg-nomad-black text-white">
-      <div className="container mx-auto px-6 pt-24 pb-16 grid md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr] gap-12">
+      <div className="container mx-auto px-6 pt-24 pb-16 grid md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr_1fr] gap-12">
         <div>
           <Logo couleur="blanc" />
           <p className="mt-6 text-2xl font-light leading-snug max-w-sm">
@@ -50,6 +54,21 @@ const Footer = () => {
           <h2 className="text-sm text-white/60 mb-4">Conciergerie Airbnb</h2>
           <ul className="space-y-3">
             {conciergeries.map((l) => (
+              <li key={l.href}>
+                <a href={l.href} className="text-white/75 hover:text-white transition-colors">
+                  {l.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+
+        <nav aria-label="Nos logements">
+          <h2 className="text-sm text-white/60 mb-4">
+            <a href="/sejourner" className="hover:text-white transition-colors">Séjourner</a>
+          </h2>
+          <ul className="space-y-3">
+            {logements.map((l) => (
               <li key={l.href}>
                 <a href={l.href} className="text-white/75 hover:text-white transition-colors">
                   {l.label}

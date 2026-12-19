@@ -5,6 +5,7 @@ import { Menu, X } from "lucide-react";
 import Logo from "./Logo";
 
 const navLinks = [
+  { href: "/sejourner", label: "Séjourner" },
   { href: "/#annonces", label: "Nos annonces" },
   { href: "/#qg", label: "Le QG" },
   { href: "/#avis", label: "Avis" },

@@ -255,3 +255,131 @@ test("le blog liste ses articles et le pied de page y mène", () => {
   assert.ok(pageDe("blog").includes('href="/blog/prix-conciergerie-airbnb"'));
   assert.ok(page().includes('href="/blog"'), "lien blog absent du pied de page");
 });
+
+// ---- Espace « Séjourner » (pages françaises) ----
+import { LOGEMENTS } from "../lib/logements.ts";
+
+const texteVisible = (html) =>
+  html
+    .replace(/<script[\s\S]*?<\/script>/g, " ")
+    .replace(/<style[\s\S]*?<\/style>/g, " ")
+    .replace(/<!--[\s\S]*?-->/g, " ")
+    .replace(/<[^>]+>/g, " ")
+    .replace(/&#x27;|&#39;/g, "'")
+    .replace(/&quot;/g, '"')
+    .replace(/&amp;/g, "&")
+    .replace(/\s+/g, " ");
+const attribut = (html, motif) => html.match(motif)?.[1]?.replace(/&#x27;/g, "'").replace(/&amp;/g, "&");
+
+test("Séjourner : l'accueil voyageurs et les 4 pages logement sont publiés", () => {
+  assert.ok(existsSync(join(OUT, "sejourner.html")), "sejourner.html manquant");
+  for (const l of LOGEMENTS) assert.ok(existsSync(join(OUT, "sejourner", `${l.slug}.html`)), `${l.slug} manquant`);
+});
+
+test("Séjourner : chaque page logement a ses données Google, son lien Airbnb, son prix, son hreflang et un seul h1", () => {
+  for (const l of LOGEMENTS) {
+    const html = pageDe(`sejourner/${l.slug}`);
+    assert.ok(html.includes('"@type":"VacationRental"'), `${l.slug} : VacationRental absent`);
+    assert.ok(html.includes(`href="${l.airbnbUrl}"`), `${l.slug} : lien Airbnb absent`);
+    assert.match(texteVisible(html), /à partir de/i, `${l.slug} : « à partir de » absent`);
+    // Next écrit « hrefLang » : les noms d'attributs HTML ne tiennent pas compte de la casse.
+    assert.match(html, /<link rel="alternate" hreflang="en"/i, `${l.slug} : hreflang en absent`);
+    assert.equal(html.split("<h1").length - 1, 1, `${l.slug} : pas exactement un h1`);
+  }
+});
+
+test("Séjourner : canonical, hreflang fr et x-default, titre et description aux bonnes longueurs", () => {
+  const titres = [];
+  for (const chemin of ["sejourner", ...LOGEMENTS.map((l) => `sejourner/${l.slug}`)]) {
+    const html = pageDe(chemin);
+    assert.ok(html.includes(`<link rel="canonical" href="https://nomadair.co/${chemin}"`), `${chemin} : canonical`);
+    if (chemin !== "sejourner") {
+      const slug = chemin.split("/")[1];
+      const h = html.replace(/hrefLang=/g, "hreflang=");
+      assert.ok(h.includes(`hreflang="en" href="https://nomadair.co/en/stay/${slug}"`), `${chemin} : hreflang en`);
+      assert.ok(h.includes(`hreflang="fr" href="https://nomadair.co/${chemin}"`), `${chemin} : hreflang fr`);
+      assert.ok(h.includes(`hreflang="x-default" href="https://nomadair.co/${chemin}"`), `${chemin} : x-default`);
+      assert.ok(html.includes(`property="og:image" content="https://nomadair.co/sejourner/${slug}/01.jpg"`), `${chemin} : og:image`);
+    }
+    const titre = titreDe(html);
+    const desc = attribut(html, /<meta name="description" content="([^"]*)"/);
+    assert.ok(titre.length <= 60, `${chemin} : titre trop long (${titre.length})`);
+    assert.ok(desc && desc.length <= 155, `${chemin} : description absente ou trop longue`);
+    titres.push(titre);
+  }
+  titres.push(...pagesPubliees().map((p) => titreDe(pageDe(p))));
+  assert.equal(new Set(titres).size, titres.length, "titres en double");
+});
+
+test("Séjourner : prix en euros, en dirhams avec l'équivalent, date du relevé et bouton Airbnb", () => {
+  const prix = JSON.parse(readFileSync(new URL("../lib/prix.json", import.meta.url), "utf8"));
+  for (const l of LOGEMENTS) {
+    const html = pageDe(`sejourner/${l.slug}`);
+    const texte = texteVisible(html);
+    const p = prix[l.slug];
+    const [a, m, j] = p.releveLe.split("-");
+    if (p.devise === "EUR") assert.ok(texte.includes(`À partir de ${p.montant} € la nuit, frais compris`), `${l.slug} : prix EUR`);
+    else assert.ok(texte.includes(`À partir de ${p.montant} DH la nuit (environ ${p.euros} €), frais compris`), `${l.slug} : prix MAD`);
+    assert.ok(texte.includes(`Prix relevé sur Airbnb le ${j}/${m}/${a}`), `${l.slug} : date du relevé`);
+    assert.ok(texte.includes("Voir les disponibilités sur Airbnb"), `${l.slug} : bouton`);
+    assert.match(html, new RegExp(`href="${l.airbnbUrl}" target="_blank" rel="noopener`), `${l.slug} : bouton sans nouvel onglet`);
+  }
+});
+
+test("Séjourner : la note n'apparaît qu'à 4,8 ou plus, la section avis est masquée sans avis cités", () => {
+  const avis = JSON.parse(readFileSync(new URL("../lib/avis.json", import.meta.url), "utf8"));
+  for (const l of LOGEMENTS) {
+    const texte = texteVisible(pageDe(`sejourner/${l.slug}`));
+    const a = avis[l.slug];
+    if (a.note !== null && a.note >= 4.8 && a.nbAvis > 0) {
+      assert.ok(texte.includes(`★ ${a.note.toFixed(1).replace(".", ",")} · ${a.nbAvis} avis`), `${l.slug} : note absente`);
+    } else {
+      assert.ok(!texte.includes("★"), `${l.slug} : note affichée sous 4,8`);
+      if (a.note !== null) assert.ok(!texte.includes(String(a.note).replace(".", ",")), `${l.slug} : ${a.note} publié`);
+    }
+    if (a.cites.length === 0) assert.ok(!texte.includes("Ce que disent les voyageurs"), `${l.slug} : section avis vide affichée`);
+  }
+});
+
+test("Séjourner : les images ont un texte alternatif et seule la première se charge tout de suite", () => {
+  for (const l of LOGEMENTS) {
+    const html = pageDe(`sejourner/${l.slug}`);
+    const imgs = [...html.matchAll(/<img [^>]*>/g)].map((m) => m[0]).filter((i) => i.includes(`/sejourner/${l.slug}/`));
+    assert.equal(imgs.length, l.photos.length, `${l.slug} : ${imgs.length} photos`);
+    imgs.forEach((img, i) => {
+      assert.match(img, /alt="[^"]+"/, `${l.slug} : photo ${i + 1} sans alt`);
+      assert.equal(img.includes('loading="lazy"'), i > 0, `${l.slug} : photo ${i + 1} chargement`);
+    });
+  }
+});
+
+test("Séjourner : l'accueil voyageurs liste les 4 logements avec ses données Google", () => {
+  const html = pageDe("sejourner");
+  assert.equal(html.split("<h1").length - 1, 1, "pas exactement un h1");
+  assert.ok(html.includes('"@type":"ItemList"'), "ItemList absent");
+  for (const l of LOGEMENTS) assert.ok(html.includes(`href="/sejourner/${l.slug}"`), `lien ${l.slug} absent`);
+});
+
+test("Séjourner : chaque page logement mène aux trois autres", () => {
+  for (const l of LOGEMENTS) {
+    const html = pageDe(`sejourner/${l.slug}`);
+    for (const autre of LOGEMENTS.filter((x) => x.slug !== l.slug)) {
+      assert.ok(html.includes(`href="/sejourner/${autre.slug}"`), `${l.slug} → ${autre.slug} absent`);
+    }
+  }
+});
+
+test("Séjourner : le menu mène à l'espace voyageurs et le pied de page aux 4 logements", () => {
+  const html = page();
+  assert.ok(html.includes('href="/sejourner"'), "lien Séjourner absent du menu");
+  for (const l of LOGEMENTS) assert.ok(html.includes(`href="/sejourner/${l.slug}"`), `pied de page : ${l.slug} absent`);
+});
+
+test("Séjourner : textes publiés sans tiret long, sans point d'exclamation ni mot interdit", () => {
+  for (const chemin of ["sejourner", ...LOGEMENTS.map((l) => `sejourner/${l.slug}`)]) {
+    const texte = texteVisible(pageDe(chemin));
+    for (const interdit of ["—", "–", "!", "problème", "alcool", "Superhôte", "GuestLucky"]) {
+      assert.ok(!texte.toLowerCase().includes(interdit.toLowerCase()), `${chemin} : « ${interdit} » publié`);
+    }
+  }
+});
