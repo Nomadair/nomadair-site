@@ -39,18 +39,35 @@ export function nombreAvis(slug: string, donnees: Record<string, AvisLogement> =
   return n && n > 0 ? n : undefined;
 }
 
+// Un prénom : des mots de lettres (accents compris, même décomposés), reliés par un trait d'union ou
+// une apostrophe (' ou ’), avec au plus une espace intérieure (« Anne Marie », pas « Jean Pierre Paul »).
+const MOT = "\\p{L}[\\p{L}\\p{M}]*";
+const PARTIE = `${MOT}(?:[-'’]${MOT})*`;
+const PRENOM = new RegExp(`^${PARTIE}(?: ${PARTIE})?$`, "u");
+
+/** Prénom nettoyé (NFC, sans espaces autour) s'il est acceptable, sinon undefined. */
+export function prenomPropre(brut: string): string | undefined {
+  const p = brut.normalize("NFC").trim();
+  const lettres = p.match(/\p{L}/gu)?.length ?? 0;
+  return PRENOM.test(p) && lettres >= 2 ? p : undefined;
+}
+
 export function avisCites(slug: string, donnees: Record<string, AvisLogement> = AVIS): AvisCite[] {
   const a = donnees[slug];
   if (!a) return [];
-  return a.cites.filter(
-    (c): c is AvisCite => c.note === 5 && /^\p{L}+(?:-\p{L}+)?$/u.test(c.prenom.trim()),
-  );
+  const gardes: AvisCite[] = [];
+  for (const c of a.cites) {
+    const prenom = prenomPropre(c.prenom);
+    if (c.note === 5 && prenom) gardes.push({ ...c, prenom, note: 5 });
+  }
+  return gardes;
 }
 
-/** Vrai si le relevé date d'au plus 21 jours calendaires (UTC) : le 21e jour compte en entier. */
+/** Vrai si le relevé date d'au plus 21 jours calendaires (UTC) : le 21e jour compte en entier.
+ * Un relevé daté dans le futur (erreur de saisie) n'est jamais à jour. */
 export function prixAJour(releveLe: string, aujourdHui: Date): boolean {
   const releve = new Date(`${releveLe}T00:00:00Z`).getTime();
   const jour = Date.UTC(aujourdHui.getUTCFullYear(), aujourdHui.getUTCMonth(), aujourdHui.getUTCDate());
   const jours = Math.round((jour - releve) / 86_400_000);
-  return Number.isFinite(jours) && jours <= PRIX_VALIDE_JOURS;
+  return Number.isFinite(jours) && jours >= 0 && jours <= PRIX_VALIDE_JOURS;
 }

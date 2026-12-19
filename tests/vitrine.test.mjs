@@ -32,6 +32,12 @@ test("prixAJour : relevé de 21 jours au plus", () => {
   assert.equal(prixAJour("2026-12-02", new Date("invalide")), false);
 });
 
+test("prixAJour : un relevé daté dans le futur n'est jamais à jour", () => {
+  assert.equal(prixAJour("2026-12-23", new Date("2026-12-23T08:00:00Z")), true, "relevé du jour");
+  assert.equal(prixAJour("2026-12-24", new Date("2026-12-23T23:59:59Z")), false);
+  assert.equal(prixAJour("2027-06-01", new Date("2026-12-23")), false);
+});
+
 test("chaque logement a un prix « à partir de » cohérent et une note relevée", () => {
   for (const l of LOGEMENTS) {
     const p = prixDepuis(l.slug);
@@ -60,7 +66,7 @@ test("avisCites : seulement les avis à 5 signés d'un prénom seul", () => {
   const m = { fr: "novembre 2026", en: "November 2026" };
   const donnees = avis(4.9, 10, [
     { prenom: "Sarah", mois: m, texte: t, note: 5 },
-    { prenom: "Jean Dupont", mois: m, texte: t, note: 5 },
+    { prenom: "Jean Pierre Paul", mois: m, texte: t, note: 5 },
     { prenom: "Leïla", mois: m, texte: t, note: 4 },
     { prenom: "Anne-Sophie", mois: m, texte: t, note: 5 },
     { prenom: "", mois: m, texte: t, note: 5 },
@@ -69,8 +75,31 @@ test("avisCites : seulement les avis à 5 signés d'un prénom seul", () => {
   assert.deepEqual(avisCites("inconnu", donnees), []);
 });
 
-test("les citations restent vides tant que Kenny ne les a pas validées", () => {
-  for (const l of LOGEMENTS) assert.deepEqual(avisCites(l.slug), [], l.slug);
+// Ruling 21 : un prénom = des lettres (accents compris, même décomposés), reliées par un trait d'union,
+// une apostrophe ou une seule espace intérieure. Rendu nettoyé (NFC, sans espaces autour).
+test("avisCites : prénoms composés, accentués (NFC et NFD) ou à apostrophe acceptés, nom rendu propre", () => {
+  const t = { fr: "Super", en: "Great" };
+  const m = { fr: "novembre 2026", en: "November 2026" };
+  const garde = (prenom) => avisCites("x", avis(5, 3, [{ prenom, mois: m, texte: t, note: 5 }])).map((a) => a.prenom);
+  assert.deepEqual(garde("Chris-Ann"), ["Chris-Ann"]);
+  assert.deepEqual(garde("Valérie"), ["Valérie"]);
+  assert.deepEqual(garde("Vale\u0301rie"), ["Valérie"], "NFD : rendu en NFC");
+  assert.equal(garde("Vale\u0301rie")[0], "Val\u00e9rie");
+  assert.deepEqual(garde("Anne Marie"), ["Anne Marie"]);
+  assert.deepEqual(garde("  Zoé  "), ["Zoé"], "espaces autour retirés");
+  assert.deepEqual(garde("D'Arcy"), ["D'Arcy"]);
+  assert.deepEqual(garde("N’Golo"), ["N’Golo"]);
+  for (const refuse of ["", "   ", "J.", "J", "Jean Pierre Paul", "Anne  Marie", "Anne--Marie", "-Anne", "Anne-", "Sarah1", "Sarah 🙂"]) {
+    assert.deepEqual(garde(refuse), [], `« ${refuse} » aurait dû être refusé`);
+  }
+});
+
+test("aucune citation de lib/avis.json n'est perdue en route", () => {
+  for (const l of LOGEMENTS) assert.equal(avisCites(l.slug).length, AVIS[l.slug].cites.length, l.slug);
+});
+
+test("les citations restent vides dans lib/avis.json tant que Kenny ne les a pas validées", () => {
+  for (const l of LOGEMENTS) assert.deepEqual(AVIS[l.slug].cites, [], l.slug);
 });
 
 test("nombreAvis : le nombre de commentaires quand il y en a, sinon rien", () => {
