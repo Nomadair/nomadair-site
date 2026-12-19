@@ -3,3 +3,4 @@ Allow: /
 Sitemap: https://nomadair.co/sitemap.xml
 User-agent: *
 Disallow: /ig/
+Disallow: /livret/
