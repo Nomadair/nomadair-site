@@ -1,7 +1,7 @@
 // Test de fumée sur le site exporté (dossier out/) : la page publiée contient l'essentiel.
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync, existsSync, readdirSync } from "node:fs";
+import { readFileSync, existsSync, readdirSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -599,4 +599,105 @@ test("Tarifs : fil d'Ariane structuré Accueil puis Tarifs", () => {
   assert.ok(html.includes('"@type":"BreadcrumbList"'), "BreadcrumbList absent");
   assert.ok(html.includes('"name":"Accueil","item":"https://nomadair.co/"'));
   assert.ok(html.includes('"name":"Tarifs","item":"https://nomadair.co/tarifs"'));
+});
+
+// ---- Garde-fous de publication : livrets voyageurs (Séjourner) ----
+const BIENS_LIVRET = ["blanc-mesnil", "la-casita", "menara-garden", "studio-gueliz"];
+const LIVRET = (bien, dossier = OUT) => join(dossier, "livret", bien, "index.html");
+
+function listerFichiers(dossier) {
+  if (!existsSync(dossier)) return [];
+  return readdirSync(dossier, { recursive: true }).map((f) => join(dossier, String(f)));
+}
+
+// Verdict noindex d'une page (balise robots) : fonction pure, testable sur une fixture.
+function porteNoindex(html) {
+  return /<meta[^>]+name="robots"[^>]+content="[^"]*noindex/i.test(html);
+}
+
+// Verdict « coffre chiffré, aucun mot de passe wifi en clair » : fonction pure.
+// Renvoie la liste des problèmes (jamais de valeur).
+function problemesCoffre(html) {
+  const problemes = [];
+  const m = html.match(/<script type="application\/json" id="coffre">([\s\S]*?)<\/script>/);
+  if (!m) problemes.push("bloc coffre chiffré absent");
+  else {
+    try {
+      const j = JSON.parse(m[1]);
+      if (typeof j.iv !== "string" || typeof j.ct !== "string" || !j.iv || !j.ct) problemes.push("coffre sans iv/ct");
+    } catch {
+      problemes.push("coffre illisible");
+    }
+  }
+  const mdp = html.match(/<div class="mdp">([\s\S]*?)<\/div>/);
+  if (!mdp) problemes.push("emplacement du mot de passe absent");
+  else if (!/^<span class="verrou">(<span class="l-(fr|en)">[^<]*<\/span>)+<\/span>$/.test(mdp[1].trim())) {
+    problemes.push("l'emplacement du mot de passe contient autre chose que le cadenas");
+  }
+  if (!/class="carte wifi" data-copie=""/.test(html)) problemes.push("carte wifi : data-copie pré-rempli ou carte absente");
+  return problemes;
+}
+
+test("livrets : les 4 pages existent et portent noindex", () => {
+  for (const bien of BIENS_LIVRET) {
+    const f = LIVRET(bien);
+    assert.ok(existsSync(f), `livret/${bien}/index.html manquant`);
+    assert.ok(porteNoindex(readFileSync(f, "utf8")), `livret/${bien} sans noindex`);
+  }
+});
+
+test("garde-fou noindex : une page sans noindex est détectée", () => {
+  assert.equal(porteNoindex('<meta name="robots" content="index, follow">'), false);
+  assert.equal(porteNoindex('<meta name="robots" content="noindex, nofollow">'), true);
+});
+
+test("livrets : aucun .mp4 publié sous out/livret", () => {
+  const mp4 = listerFichiers(join(OUT, "livret")).filter((f) => /\.mp4$/i.test(f));
+  assert.deepEqual(mp4, [], "mp4 sous out/livret");
+});
+
+test("livrets : coffre chiffré présent et aucun mot de passe wifi en clair (CI)", () => {
+  for (const bien of BIENS_LIVRET) {
+    const p = problemesCoffre(readFileSync(LIVRET(bien), "utf8"));
+    assert.deepEqual(p, [], `livret/${bien} : ${p.join(" ; ")}`);
+  }
+});
+
+test("garde-fou coffre : un mot de passe en clair est détecté", () => {
+  const faux =
+    '<script type="application/json" id="coffre">{"iv":"a","ct":"b"}</script>' +
+    '<button class="carte wifi" data-copie=""><div class="mdp">motdepasse</div></button>';
+  assert.ok(problemesCoffre(faux).length > 0);
+});
+
+test("livrets : les vidéos d'accès chiffrées sont publiées, sans menara-garden", () => {
+  for (const bien of ["blanc-mesnil", "la-casita", "studio-gueliz"]) {
+    assert.ok(existsSync(join(OUT, "livret", bien, "video-acces.bin")), `${bien} : video-acces.bin manquant`);
+  }
+  assert.ok(!existsSync(join(OUT, "livret", "menara-garden", "video-acces.bin")));
+});
+
+test("aucun HTML hors livret/ ne contient un mot de passe wifi des livrets (local, LIVRETS_SOURCES)", (t) => {
+  const src = process.env.LIVRETS_SOURCES;
+  if (!src) {
+    t.skip("LIVRETS_SOURCES absente (CI) : vérification locale des mots de passe wifi ignorée");
+    return;
+  }
+  const secrets = [];
+  for (const dossier of ["blanc-mesnil", "saint-ouen", "marrakech-menara-garden-2", "marrakech-studio-gueliz-zellaqa"]) {
+    const f = join(src, dossier, "livret", "livret.json");
+    assert.ok(existsSync(f), `source livret introuvable pour ${dossier}`);
+    const mdp = JSON.parse(readFileSync(f, "utf8"))?.essentiel?.wifi_mdp;
+    if (typeof mdp === "string" && mdp.trim().length >= 4) secrets.push({ dossier, mdp: mdp.trim() });
+  }
+  assert.ok(secrets.length > 0, "aucun mot de passe wifi lu dans LIVRETS_SOURCES (chemin erroné ?)");
+  const horsLivret = listerFichiers(OUT).filter(
+    (f) => /\.(html|txt|xml|json|js|css)$/i.test(f) && !f.startsWith(join(OUT, "livret") + "/") && statSync(f).isFile(),
+  );
+  const touches = [];
+  for (const f of horsLivret) {
+    const contenu = readFileSync(f, "utf8");
+    for (const s of secrets) if (contenu.includes(s.mdp)) touches.push(`${f.replace(OUT, "out/")} (bien ${s.dossier})`);
+  }
+  assert.deepEqual(touches, [], "mot de passe wifi présent hors livret/ (valeur non affichée)");
 });
