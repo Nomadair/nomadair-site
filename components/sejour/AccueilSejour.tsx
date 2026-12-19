@@ -15,7 +15,7 @@ export default function AccueilSejour({ lang }: { lang: Lang }) {
   return (
     <div className="min-h-svh bg-white">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdSur(jsonLdSejourner(lang)) }} />
-      <Navbar />
+      <Navbar lienAudit="/#simulateur" />
       <main lang={lang}>
         <section className="bg-nomad-black text-white pt-[140px] pb-20 md:pb-28">
           <div className="container mx-auto px-6">
@@ -86,7 +86,7 @@ export default function AccueilSejour({ lang }: { lang: Lang }) {
           </div>
         </section>
       </main>
-      <Footer />
+      <Footer lienAudit="/#simulateur" />
       <WhatsAppButton />
     </div>
   );

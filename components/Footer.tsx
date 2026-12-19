@@ -4,7 +4,7 @@ import { PAGES_LOCALES } from "@/lib/villes";
 import { LOGEMENTS } from "@/lib/logements";
 import { nomCourt } from "./sejour/textes";
 
-const liens = [
+const liens = (lienAudit: string) => [
   { href: "/#pourquoi", label: "Pourquoi nous" },
   { href: "/#services", label: "L'offre" },
   { href: "/#qg", label: "Le QG" },
@@ -12,7 +12,7 @@ const liens = [
   { href: "/#questions", label: "Questions" },
   { href: "/tarifs", label: "Tarifs" },
   { href: "/blog", label: "Blog" },
-  { href: "/#simulateur", label: "Audit gratuit" },
+  { href: lienAudit, label: "Audit gratuit" },
 ];
 
 const conciergeries = PAGES_LOCALES.map((p) => ({
@@ -22,7 +22,8 @@ const conciergeries = PAGES_LOCALES.map((p) => ({
 
 const logements = LOGEMENTS.map((l) => ({ href: `/sejourner/${l.slug}`, label: nomCourt(l, "fr") }));
 
-const Footer = () => {
+// lienAudit : « #simulateur » quand la page a son formulaire, « /#simulateur » sinon.
+const Footer = ({ lienAudit = "#simulateur" }: { lienAudit?: string }) => {
   return (
     <footer id="footer" className="bg-nomad-black text-white">
       <div className="container mx-auto px-6 pt-24 pb-16 grid md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr_1fr] gap-12">
@@ -40,7 +41,7 @@ const Footer = () => {
         <nav aria-label="Pied de page">
           <h2 className="text-sm text-white/60 mb-4">Le site</h2>
           <ul className="space-y-3">
-            {liens.map((l) => (
+            {liens(lienAudit).map((l) => (
               <li key={l.href}>
                 <a href={l.href} className="text-white/75 hover:text-white transition-colors">
                   {l.label}
@@ -97,7 +98,7 @@ const Footer = () => {
               </a>
             </li>
             <li>
-              <a href="/#simulateur" className="text-nomad-blue hover:text-white transition-colors">
+              <a href={lienAudit} className="text-nomad-blue hover:text-white transition-colors">
                 Demander l'audit gratuit
               </a>
             </li>

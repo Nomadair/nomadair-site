@@ -440,3 +440,18 @@ test("Séjourner : listes défilantes nommées, données JSON-LD sans « < » br
     assert.ok(!html.includes("snap-mandatory"), `${l.slug} : défilement encore forcé`);
   }
 });
+
+test("« Audit gratuit » : ancre locale là où la page a son formulaire, accueil sinon", () => {
+  for (const chemin of ["index", "tarifs", "blog/prix-conciergerie-airbnb", ...LOCALES.map((s) => `conciergerie-airbnb/${s}`)]) {
+    const html = pageDe(chemin);
+    assert.ok(html.includes('id="simulateur"'), `${chemin} : formulaire absent`);
+    assert.ok(html.includes('href="#simulateur"'), `${chemin} : ancre locale absente`);
+    assert.ok(!html.includes('href="/#simulateur"'), `${chemin} : renvoie vers l'accueil au lieu du formulaire de la page`);
+  }
+  for (const chemin of ["sejourner", "blog", ...LOGEMENTS.map((l) => `sejourner/${l.slug}`)]) {
+    const html = pageDe(chemin);
+    assert.ok(!html.includes('id="simulateur"'), `${chemin} : a un formulaire, revoir la règle`);
+    assert.ok(html.includes('href="/#simulateur"'), `${chemin} : lien vers l'accueil absent`);
+    assert.ok(!html.includes('href="#simulateur"'), `${chemin} : ancre morte`);
+  }
+});

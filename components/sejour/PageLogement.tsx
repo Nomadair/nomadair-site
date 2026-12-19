@@ -28,7 +28,7 @@ export default function PageLogement({ l, lang }: { l: Logement; lang: Lang }) {
   return (
     <div className="min-h-svh bg-white">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdSur(jsonLdLogement(l, lang)) }} />
-      <Navbar />
+      <Navbar lienAudit="/#simulateur" />
       <main lang={lang}>
         <section className="bg-nomad-black text-white pt-[140px] pb-16 md:pb-24">
           <div className="container mx-auto px-6">
@@ -213,7 +213,7 @@ export default function PageLogement({ l, lang }: { l: Logement; lang: Lang }) {
           </div>
         </section>
       </main>
-      <Footer />
+      <Footer lienAudit="/#simulateur" />
       <WhatsAppButton />
     </div>
   );

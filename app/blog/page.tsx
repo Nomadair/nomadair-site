@@ -21,7 +21,7 @@ const date = (iso: string) => new Date(iso).toLocaleDateString("fr-FR", { day: "
 export default function Blog() {
   return (
     <div className="min-h-svh bg-white">
-      <Navbar />
+      <Navbar lienAudit="/#simulateur" />
       <main>
         <section className="bg-nomad-black text-white pt-[140px] pb-20">
           <div className="container mx-auto px-6">
@@ -52,7 +52,7 @@ export default function Blog() {
           </div>
         </section>
       </main>
-      <Footer />
+      <Footer lienAudit="/#simulateur" />
       <WhatsAppButton />
     </div>
   );

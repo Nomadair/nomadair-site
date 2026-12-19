@@ -13,7 +13,8 @@ const navLinks = [
   { href: "/#questions", label: "Questions" },
 ];
 
-const Navbar = () => {
+// lienAudit : « #simulateur » quand la page a son formulaire, « /#simulateur » sinon.
+const Navbar = ({ lienAudit = "#simulateur" }: { lienAudit?: string }) => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileOpen, setIsMobileOpen] = useState(false);
 
@@ -45,7 +46,7 @@ const Navbar = () => {
             </a>
           ))}
           <a
-            href="/#simulateur"
+            href={lienAudit}
             className="px-5 py-2.5 bg-nomad-blue text-nomad-black text-[15px] font-medium rounded-full hover:bg-white hover:text-nomad-black transition-colors"
           >
             Audit gratuit
@@ -76,7 +77,7 @@ const Navbar = () => {
               </a>
             ))}
             <a
-              href="/#simulateur"
+              href={lienAudit}
               onClick={() => setIsMobileOpen(false)}
               className="mt-3 px-6 py-3.5 bg-nomad-blue text-nomad-black text-center font-medium rounded-full"
             >
