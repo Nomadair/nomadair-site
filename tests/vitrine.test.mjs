@@ -23,6 +23,13 @@ test("prixAJour : relevé de 21 jours au plus", () => {
   assert.equal(prixAJour("2026-12-01", new Date("2026-12-23")), false);
   assert.equal(prixAJour("2026-12-10", new Date("2026-12-23")), true);
   assert.equal(prixAJour("2026-12-02", new Date("2026-12-23")), true);
+  // Jours calendaires : le 21e jour reste à jour toute la journée, le 22e non.
+  assert.equal(prixAJour("2026-12-02", new Date("2026-12-23T15:00:00Z")), true);
+  assert.equal(prixAJour("2026-12-02", new Date("2026-12-23T23:59:59Z")), true);
+  assert.equal(prixAJour("2026-12-02", new Date("2026-12-24T00:00:01Z")), false);
+  // Date de relevé illisible : jamais à jour.
+  assert.equal(prixAJour("pas-une-date", new Date("2026-12-23")), false);
+  assert.equal(prixAJour("2026-12-02", new Date("invalide")), false);
 });
 
 test("chaque logement a un prix « à partir de » cohérent et une note relevée", () => {
@@ -32,11 +39,11 @@ test("chaque logement a un prix « à partir de » cohérent et une note relevé
     assert.ok(Number.isInteger(p.montant) && p.montant > 0, `montant : ${l.slug}`);
     assert.ok(Number.isInteger(p.euros) && p.euros > 0, `euros : ${l.slug}`);
     assert.match(p.releveLe, /^\d{4}-\d{2}-\d{2}$/);
-    if (l.pays === "FR") {
-      assert.equal(p.devise, "EUR", l.slug);
-      assert.equal(p.euros, p.montant, l.slug);
-    } else assert.ok(["EUR", "MAD"].includes(p.devise), l.slug);
-    if (p.devise === "MAD") assert.ok(p.euros < p.montant / 5, `conversion MAD : ${l.slug}`);
+    // Ruling 11 : la devise suit celle de l'annonce Airbnb.
+    if (l.pays === "FR") assert.equal(p.devise, "EUR", l.slug);
+    else assert.ok(["EUR", "MAD"].includes(p.devise), l.slug);
+    if (p.devise === "EUR") assert.equal(p.euros, p.montant, l.slug);
+    else assert.ok(p.euros >= p.montant / 12 && p.euros <= p.montant / 9, `conversion MAD : ${l.slug}`);
     const a = AVIS[l.slug];
     assert.ok(a, `avis non relevés : ${l.slug}`);
     assert.ok(a.note === null ? a.nbAvis === 0 : a.note > 0 && a.note <= 5 && a.nbAvis > 0, l.slug);
@@ -44,6 +51,8 @@ test("chaque logement a un prix « à partir de » cohérent et une note relevé
     if (n) assert.ok(n.note >= 4.8 && n.avis > 0, l.slug);
   }
   assert.equal(prixDepuis("inconnu"), undefined);
+  assert.equal(prixDepuis("studio-gueliz-marrakech").devise, "EUR", "le studio Guéliz est tarifé en euros sur Airbnb");
+  assert.equal(prixDepuis("menara-garden-marrakech").devise, "MAD", "Menara Garden est tarifé en dirhams sur Airbnb");
 });
 
 test("avisCites : seulement les avis à 5 signés d'un prénom seul", () => {

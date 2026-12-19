@@ -41,7 +41,10 @@ export function avisCites(slug: string, donnees: Record<string, AvisLogement> = 
   );
 }
 
+/** Vrai si le relevé date d'au plus 21 jours calendaires (UTC) : le 21e jour compte en entier. */
 export function prixAJour(releveLe: string, aujourdHui: Date): boolean {
-  const jours = (aujourdHui.getTime() - new Date(`${releveLe}T00:00:00Z`).getTime()) / 86_400_000;
-  return jours <= PRIX_VALIDE_JOURS;
+  const releve = new Date(`${releveLe}T00:00:00Z`).getTime();
+  const jour = Date.UTC(aujourdHui.getUTCFullYear(), aujourdHui.getUTCMonth(), aujourdHui.getUTCDate());
+  const jours = Math.round((jour - releve) / 86_400_000);
+  return Number.isFinite(jours) && jours <= PRIX_VALIDE_JOURS;
 }
