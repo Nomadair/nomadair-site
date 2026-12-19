@@ -1,0 +1,116 @@
+// JSON-LD schema.org des logements de l'espace « Séjourner ».
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { LOGEMENTS, logement } from "../lib/logements.ts";
+import { jsonLdLogement, jsonLdSejourner } from "../lib/schema-logement.ts";
+
+const casita = logement("la-casita-saint-ouen");
+const menara = logement("menara-garden-marrakech");
+const avisDonnees = (note, nbAvis, cites = []) => ({
+  [casita.slug]: { note, nbAvis, releveLe: "2026-12-20", cites },
+});
+const cite = { prenom: "Claire", mois: { fr: "novembre 2026", en: "November 2026" }, texte: { fr: "Très bien", en: "Great" }, note: 5 };
+
+test("jsonLdLogement renvoie VacationRental, BreadcrumbList, FAQPage", () => {
+  const [a, b, c] = jsonLdLogement(casita, "fr");
+  assert.equal(a["@type"], "VacationRental");
+  assert.equal(b["@type"], "BreadcrumbList");
+  assert.equal(c["@type"], "FAQPage");
+  for (const o of [a, b, c]) assert.equal(o["@context"], "https://schema.org");
+});
+
+test("VacationRental : url canonique FR et EN", () => {
+  assert.equal(jsonLdLogement(casita, "fr")[0].url, "https://nomadair.co/sejourner/la-casita-saint-ouen");
+  assert.equal(jsonLdLogement(casita, "en")[0].url, "https://nomadair.co/en/stay/la-casita-saint-ouen");
+});
+
+test("VacationRental : nom, description, images absolues, adresse sans rue, geo", () => {
+  const r = jsonLdLogement(casita, "en")[0];
+  assert.equal(r.name, casita.titre.en);
+  assert.equal(r.description, casita.description.en);
+  assert.ok(r.image.length >= 3);
+  for (const u of r.image) assert.match(u, /^https:\/\/nomadair\.co\/sejourner\//);
+  assert.equal(r.address["@type"], "PostalAddress");
+  assert.equal(r.address.addressLocality, casita.ville.en);
+  assert.equal(r.address.addressCountry, "FR");
+  assert.equal(r.address.addressRegion, "Île-de-France");
+  assert.ok(!("streetAddress" in r.address) && !("postalCode" in r.address));
+  assert.deepEqual(r.geo, { "@type": "GeoCoordinates", latitude: casita.geo.lat, longitude: casita.geo.lng });
+  assert.equal(jsonLdLogement(menara, "fr")[0].address.addressRegion, "Marrakech-Safi");
+  assert.equal(jsonLdLogement(menara, "fr")[0].address.addressCountry, "MA");
+});
+
+test("containsPlace : Accommodation avec capacité, chambres, équipements", () => {
+  const p = jsonLdLogement(casita, "fr")[0].containsPlace;
+  assert.equal(p["@type"], "Accommodation");
+  assert.equal(p.occupancy.value, casita.capacite.voyageurs);
+  assert.equal(p.numberOfBedrooms, casita.capacite.chambres);
+  assert.ok(p.amenityFeature.length > 0);
+  assert.equal(p.amenityFeature[0]["@type"], "LocationFeatureSpecification");
+  assert.equal(p.amenityFeature[0].value, true);
+});
+
+test("offre : prix et devise réels, url Airbnb", () => {
+  const o = jsonLdLogement(casita, "fr")[0].offers;
+  assert.equal(o.url, casita.airbnbUrl);
+  assert.equal(o.priceSpecification.minPrice, 204);
+  assert.equal(o.priceSpecification.priceCurrency, "EUR");
+  assert.equal(jsonLdLogement(menara, "fr")[0].offers.priceSpecification.priceCurrency, "MAD");
+  assert.equal(jsonLdLogement(menara, "fr")[0].offers.priceSpecification.minPrice, 700);
+});
+
+test("brand NomadAir avec téléphone", () => {
+  assert.deepEqual(jsonLdLogement(casita, "fr")[0].brand, {
+    "@type": "Organization", name: "NomadAir", url: "https://nomadair.co", telephone: "+33756914143",
+  });
+});
+
+test("aggregateRating absent sous 4,8, présent à partir de 4,8", () => {
+  assert.ok(!("aggregateRating" in jsonLdLogement(casita, "fr", avisDonnees(4.79, 30))[0]));
+  assert.ok(!("aggregateRating" in jsonLdLogement(casita, "fr", avisDonnees(null, 0))[0]));
+  const r = jsonLdLogement(casita, "fr", avisDonnees(4.9, 30))[0];
+  assert.deepEqual(r.aggregateRating, { "@type": "AggregateRating", ratingValue: 4.9, reviewCount: 30, bestRating: 5 });
+  // Valeurs réelles d'aujourd'hui : Guéliz (5, 7) oui, Saint-Ouen (4,73) non.
+  assert.ok("aggregateRating" in jsonLdLogement(logement("studio-gueliz-marrakech"), "fr")[0]);
+  assert.ok(!("aggregateRating" in jsonLdLogement(casita, "fr")[0]));
+});
+
+test("review = avis cités, absent quand il n'y en a pas", () => {
+  assert.ok(!("review" in jsonLdLogement(casita, "fr")[0]));
+  const r = jsonLdLogement(casita, "en", avisDonnees(4.9, 30, [cite]))[0];
+  assert.equal(r.review.length, 1);
+  assert.equal(r.review[0]["@type"], "Review");
+  assert.equal(r.review[0].author.name, "Claire");
+  assert.equal(r.review[0].reviewBody, "Great");
+  assert.equal(r.review[0].reviewRating.ratingValue, 5);
+});
+
+test("FAQPage : questions dans la langue demandée", () => {
+  for (const lang of ["fr", "en"]) {
+    const f = jsonLdLogement(casita, lang)[2];
+    assert.equal(f.mainEntity.length, casita.faq.length);
+    assert.equal(f.mainEntity[0]["@type"], "Question");
+    assert.equal(f.mainEntity[0].name, casita.faq[0].q[lang]);
+    assert.equal(f.mainEntity[0].acceptedAnswer["@type"], "Answer");
+    assert.equal(f.mainEntity[0].acceptedAnswer.text, casita.faq[0].r[lang]);
+  }
+});
+
+test("BreadcrumbList : accueil > hub > logement, URL de la langue", () => {
+  const b = jsonLdLogement(casita, "en")[1].itemListElement;
+  assert.deepEqual(b.map((x) => x.position), [1, 2, 3]);
+  assert.equal(b[1].item, "https://nomadair.co/en/stay");
+  assert.equal(b[2].item, "https://nomadair.co/en/stay/la-casita-saint-ouen");
+  assert.equal(jsonLdLogement(casita, "fr")[1].itemListElement[1].item, "https://nomadair.co/sejourner");
+});
+
+test("jsonLdSejourner : ItemList de 4 logements + BreadcrumbList", () => {
+  const [liste, fil] = jsonLdSejourner("fr");
+  assert.equal(liste["@type"], "ItemList");
+  assert.equal(liste.itemListElement.length, LOGEMENTS.length);
+  assert.equal(liste.itemListElement.length, 4);
+  assert.equal(liste.itemListElement[0].position, 1);
+  assert.equal(liste.itemListElement[0].url, `https://nomadair.co/sejourner/${LOGEMENTS[0].slug}`);
+  assert.equal(jsonLdSejourner("en")[0].itemListElement[0].url, `https://nomadair.co/en/stay/${LOGEMENTS[0].slug}`);
+  assert.equal(fil["@type"], "BreadcrumbList");
+});
