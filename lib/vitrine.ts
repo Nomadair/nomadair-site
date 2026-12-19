@@ -33,6 +33,12 @@ export function noteAffichable(
   return { note: a.note, avis: a.nbAvis };
 }
 
+/** Nombre de commentaires lus sur l'annonce, s'il y en a : affiché seul quand la note est sous 4,8. */
+export function nombreAvis(slug: string, donnees: Record<string, AvisLogement> = AVIS): number | undefined {
+  const n = donnees[slug]?.nbAvis;
+  return n && n > 0 ? n : undefined;
+}
+
 export function avisCites(slug: string, donnees: Record<string, AvisLogement> = AVIS): AvisCite[] {
   const a = donnees[slug];
   if (!a) return [];

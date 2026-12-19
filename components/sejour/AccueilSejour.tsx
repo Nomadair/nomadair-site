@@ -3,9 +3,9 @@ import Navbar from "../Navbar";
 import Footer from "../Footer";
 import WhatsAppButton from "../WhatsAppButton";
 import { LOGEMENTS } from "@/lib/logements";
-import { prixDepuis, prixAJour } from "@/lib/vitrine";
+import { prixDepuis, prixAJour, noteAffichable, nombreAvis } from "@/lib/vitrine";
 import { jsonLdSejourner } from "@/lib/schema-logement";
-import { TEXTES, logementChemin, type Lang } from "./textes";
+import { TEXTES, logementChemin, jsonLdSur, type Lang } from "./textes";
 
 // Accueil voyageurs : les 4 logements en cartes, chacune mène à sa page.
 export default function AccueilSejour({ lang }: { lang: Lang }) {
@@ -14,7 +14,7 @@ export default function AccueilSejour({ lang }: { lang: Lang }) {
 
   return (
     <div className="min-h-svh bg-white">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdSejourner(lang)) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdSur(jsonLdSejourner(lang)) }} />
       <Navbar />
       <main lang={lang}>
         <section className="bg-nomad-black text-white pt-[140px] pb-20 md:pb-28">
@@ -36,13 +36,16 @@ export default function AccueilSejour({ lang }: { lang: Lang }) {
             {LOGEMENTS.map((l, i) => {
               const prix = prixDepuis(l.slug);
               const photo = l.photos[0];
+              const note = noteAffichable(l.slug);
+              const nbAvis = note ? undefined : nombreAvis(l.slug);
               return (
                 <li key={l.slug}>
                   <Link href={logementChemin(l.slug, lang)} className="group block">
                     <img
                       src={photo.src}
                       alt={photo.alt[lang]}
-                      loading={i < 2 ? undefined : "lazy"}
+                      loading={i === 0 ? undefined : "lazy"}
+                      fetchPriority={i === 0 ? "high" : undefined}
                       className="w-full aspect-[4/3] object-cover rounded-2xl"
                     />
                     <p className="mt-5 text-sm text-nomad-black/60">
@@ -55,6 +58,8 @@ export default function AccueilSejour({ lang }: { lang: Lang }) {
                     {prix && prixAJour(prix.releveLe, maintenant) && (
                       <p className="mt-1 text-nomad-black">{t.prix(prix)}</p>
                     )}
+                    {note && <p className="mt-1 text-nomad-black/75">{t.note(note)}</p>}
+                    {nbAvis && <p className="mt-1 text-nomad-black/75">{t.nombreAvis(nbAvis)}</p>}
                     <span className="mt-4 inline-block text-nomad-black underline underline-offset-4">{t.hub.voir}</span>
                   </Link>
                 </li>

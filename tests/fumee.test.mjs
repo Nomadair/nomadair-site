@@ -383,3 +383,60 @@ test("Séjourner : textes publiés sans tiret long, sans point d'exclamation ni 
     }
   }
 });
+
+// ---- Séjourner, correction 1 ----
+const AVIS_JSON = JSON.parse(readFileSync(new URL("../lib/avis.json", import.meta.url), "utf8"));
+const nbAvisAttendu = (slug) => {
+  const a = AVIS_JSON[slug];
+  const noteOk = a.note !== null && a.note >= 4.8 && a.nbAvis > 0;
+  return !noteOk && a.nbAvis > 0 ? a.nbAvis : undefined;
+};
+
+test("Séjourner : « Audit gratuit » mène au formulaire de l'accueil, pas à une ancre absente", () => {
+  const html = pageDe("sejourner");
+  assert.ok(!html.includes('href="#simulateur"'), "lien #simulateur mort encore présent");
+  assert.ok(html.includes('href="/#simulateur"'), "lien /#simulateur absent");
+});
+
+test("Séjourner : sous 4,8, le nombre d'avis s'affiche sans la note (page logement et carte de l'accueil)", () => {
+  const accueil = texteVisible(pageDe("sejourner"));
+  for (const l of LOGEMENTS) {
+    const texte = texteVisible(pageDe(`sejourner/${l.slug}`));
+    const n = nbAvisAttendu(l.slug);
+    if (n !== undefined) {
+      assert.ok(texte.includes(`${n} avis sur Airbnb`), `${l.slug} : « ${n} avis sur Airbnb » absent`);
+      assert.ok(!texte.includes("★"), `${l.slug} : note affichée sous 4,8`);
+      assert.ok(accueil.includes(`${n} avis sur Airbnb`), `accueil : nombre d'avis de ${l.slug} absent`);
+    } else {
+      assert.ok(!texte.includes("avis sur Airbnb"), `${l.slug} : nombre d'avis affiché à tort`);
+    }
+  }
+  assert.ok(nbAvisAttendu("blanc-mesnil") !== undefined, "Blanc-Mesnil doit être couvert par ce test");
+});
+
+test("Séjourner : l'accueil a sa propre carte de partage et une seule image chargée tout de suite", () => {
+  const html = pageDe("sejourner");
+  assert.ok(html.includes('name="twitter:card" content="summary_large_image"'), "twitter:card absent");
+  assert.ok(html.includes('name="twitter:image" content="https://nomadair.co/sejourner/'), "twitter:image absente");
+  assert.ok(!html.includes('name="twitter:image" content="https://nomadair.co/og-image.png"'), "carte de l'accueil propriétaires héritée");
+  assert.ok(html.includes('property="og:image:alt"'), "alt de l'image Open Graph absent");
+  const imgs = [...html.matchAll(/<img [^>]*>/g)].map((m) => m[0]).filter((i) => i.includes('src="/sejourner/'));
+  assert.equal(imgs.length, LOGEMENTS.length);
+  imgs.forEach((img, i) => assert.equal(img.includes('loading="lazy"'), i > 0, `carte ${i + 1} : chargement`));
+  assert.ok(imgs[0].includes('fetchPriority="high"') || imgs[0].includes('fetchpriority="high"'), "première image sans priorité");
+});
+
+test("Séjourner : listes défilantes nommées, données JSON-LD sans « < » brut", () => {
+  for (const chemin of ["sejourner", ...LOGEMENTS.map((l) => `sejourner/${l.slug}`)]) {
+    const html = pageDe(chemin);
+    for (const [, corps] of html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) {
+      assert.ok(!corps.includes("<"), `${chemin} : « < » brut dans le JSON-LD`);
+    }
+  }
+  for (const l of LOGEMENTS) {
+    const html = pageDe(`sejourner/${l.slug}`).replace(/&#x27;/g, "'");
+    assert.ok(html.includes('<ul aria-label="Où manger"'), `${l.slug} : liste restaurants sans nom`);
+    assert.ok(html.includes('<ul aria-label="À voir autour"'), `${l.slug} : liste balades sans nom`);
+    assert.ok(!html.includes("snap-mandatory"), `${l.slug} : défilement encore forcé`);
+  }
+});

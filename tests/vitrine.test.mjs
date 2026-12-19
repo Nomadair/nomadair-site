@@ -2,7 +2,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { LOGEMENTS } from "../lib/logements.ts";
-import { prixDepuis, noteAffichable, avisCites, prixAJour } from "../lib/vitrine.ts";
+import { prixDepuis, noteAffichable, avisCites, prixAJour, nombreAvis } from "../lib/vitrine.ts";
 import AVIS from "../lib/avis.json" with { type: "json" };
 
 const avis = (note, nbAvis, cites = []) => ({ x: { note, nbAvis, releveLe: "2026-12-20", cites } });
@@ -71,4 +71,15 @@ test("avisCites : seulement les avis à 5 signés d'un prénom seul", () => {
 
 test("les citations restent vides tant que Kenny ne les a pas validées", () => {
   for (const l of LOGEMENTS) assert.deepEqual(avisCites(l.slug), [], l.slug);
+});
+
+test("nombreAvis : le nombre de commentaires quand il y en a, sinon rien", () => {
+  assert.equal(nombreAvis("x", avis(4.68, 47)), 47);
+  assert.equal(nombreAvis("x", avis(5, 7)), 7);
+  assert.equal(nombreAvis("x", avis(null, 0)), undefined);
+  assert.equal(nombreAvis("inconnu", avis(5, 3)), undefined);
+  for (const l of LOGEMENTS) {
+    const a = AVIS[l.slug];
+    assert.equal(nombreAvis(l.slug), a.nbAvis > 0 ? a.nbAvis : undefined, l.slug);
+  }
 });

@@ -3,14 +3,14 @@ import Navbar from "../Navbar";
 import Footer from "../Footer";
 import WhatsAppButton from "../WhatsAppButton";
 import { LOGEMENTS, type Logement } from "@/lib/logements";
-import { prixDepuis, prixAJour, noteAffichable, avisCites } from "@/lib/vitrine";
+import { prixDepuis, prixAJour, noteAffichable, nombreAvis, avisCites } from "@/lib/vitrine";
 import { jsonLdLogement } from "@/lib/schema-logement";
-import { TEXTES, hubChemin, logementChemin, nomCourt, type Lang } from "./textes";
+import { TEXTES, hubChemin, logementChemin, nomCourt, jsonLdSur, type Lang } from "./textes";
 
 const titreSection = "font-medium text-[2rem] md:text-5xl tracking-[-0.035em] leading-[1] text-nomad-black";
 // Sur téléphone, les adresses défilent de côté (la carte suivante dépasse) ; en grille à partir de md.
 const listeCartes =
-  "mt-8 -mx-6 px-6 scroll-px-6 flex gap-3 overflow-x-auto snap-x snap-mandatory pb-2 md:mx-0 md:px-0 md:pb-0 md:grid md:grid-cols-2 lg:grid-cols-3 md:gap-4 md:overflow-visible";
+  "mt-8 -mx-6 px-6 scroll-px-6 flex gap-3 overflow-x-auto snap-x snap-proximity pb-2 md:mx-0 md:px-0 md:pb-0 md:grid md:grid-cols-2 lg:grid-cols-3 md:gap-4 md:overflow-visible";
 const carte = "shrink-0 w-[82%] snap-start md:w-auto rounded-2xl bg-white p-6 flex flex-col";
 
 // Page publique d'un logement : envie d'abord (photos, angle), puis le prix et le bouton Airbnb,
@@ -20,12 +20,14 @@ export default function PageLogement({ l, lang }: { l: Logement; lang: Lang }) {
   const prix = prixDepuis(l.slug);
   const prixVisible = prix && prixAJour(prix.releveLe, new Date()) ? prix : undefined;
   const note = noteAffichable(l.slug);
+  // Sous 4,8 : le nombre d'avis seul, jamais la note.
+  const nbAvis = note ? undefined : nombreAvis(l.slug);
   const avis = avisCites(l.slug);
   const autres = LOGEMENTS.filter((x) => x.slug !== l.slug);
 
   return (
     <div className="min-h-svh bg-white">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdLogement(l, lang)) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdSur(jsonLdLogement(l, lang)) }} />
       <Navbar />
       <main lang={lang}>
         <section className="bg-nomad-black text-white pt-[140px] pb-16 md:pb-24">
@@ -78,11 +80,12 @@ export default function PageLogement({ l, lang }: { l: Logement; lang: Lang }) {
                 </>
               )}
               {note && <p className={`${prixVisible ? "mt-4" : ""} text-nomad-black`}>{t.note(note)}</p>}
+              {nbAvis && <p className={`${prixVisible ? "mt-4" : ""} text-nomad-black`}>{t.nombreAvis(nbAvis)}</p>}
               <a
                 href={l.airbnbUrl}
                 target="_blank"
                 rel="noopener"
-                className={`${prixVisible || note ? "mt-6" : ""} inline-block w-full text-center px-4 py-4 bg-nomad-blue text-nomad-black font-medium rounded-full hover:bg-nomad-black hover:text-white transition-colors`}
+                className={`${prixVisible || note || nbAvis ? "mt-6" : ""} inline-block w-full text-center px-4 py-4 bg-nomad-blue text-nomad-black font-medium rounded-full hover:bg-nomad-black hover:text-white transition-colors`}
               >
                 {t.bouton}
               </a>
@@ -110,7 +113,7 @@ export default function PageLogement({ l, lang }: { l: Logement; lang: Lang }) {
             <p className="mt-8 text-lg md:text-xl text-nomad-black/75 max-w-3xl leading-relaxed">{l.intro[lang]}</p>
 
             <h3 className="mt-16 text-2xl md:text-3xl font-medium tracking-[-0.02em] text-nomad-black">{t.restos}</h3>
-            <ul className={listeCartes}>
+            <ul aria-label={t.restos} className={listeCartes}>
               {l.restos.map((r) => (
                 <li key={r.nom} className={carte}>
                   <p className="text-sm text-nomad-black/60">{r.type[lang]}</p>
@@ -129,7 +132,7 @@ export default function PageLogement({ l, lang }: { l: Logement; lang: Lang }) {
             </ul>
 
             <h3 className="mt-16 text-2xl md:text-3xl font-medium tracking-[-0.02em] text-nomad-black">{t.balades}</h3>
-            <ul className={listeCartes}>
+            <ul aria-label={t.balades} className={listeCartes}>
               {l.balades.map((b) => (
                 <li key={b.nom.fr} className={carte}>
                   <p className="text-sm text-nomad-black/60">{b.temps[lang]}</p>

@@ -45,7 +45,7 @@ const Navbar = () => {
             </a>
           ))}
           <a
-            href="#simulateur"
+            href="/#simulateur"
             className="px-5 py-2.5 bg-nomad-blue text-nomad-black text-[15px] font-medium rounded-full hover:bg-white hover:text-nomad-black transition-colors"
           >
             Audit gratuit
@@ -76,7 +76,7 @@ const Navbar = () => {
               </a>
             ))}
             <a
-              href="#simulateur"
+              href="/#simulateur"
               onClick={() => setIsMobileOpen(false)}
               className="mt-3 px-6 py-3.5 bg-nomad-blue text-nomad-black text-center font-medium rounded-full"
             >

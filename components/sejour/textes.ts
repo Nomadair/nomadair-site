@@ -18,6 +18,9 @@ const NOMS: Record<string, { fr: string; en: string }> = {
 };
 export const nomCourt = (l: Logement, lang: Lang) => NOMS[l.slug]?.[lang] ?? l.ville[lang];
 
+/** JSON-LD prêt pour une balise <script> : aucun « < » brut ne peut fermer la balise. */
+export const jsonLdSur = (donnees: object[]) => JSON.stringify(donnees).replace(/</g, "\\u003c");
+
 const pluriel = (n: number, un: string, plusieurs: string) => `${n} ${n > 1 ? plusieurs : un}`;
 
 /** « 20/12/2026 » en français, « 20 December 2026 » en anglais, sans passer par un fuseau. */
@@ -55,6 +58,7 @@ export const TEXTES = {
     releve: (iso: string) => `Prix relevé sur Airbnb le ${dateReleve(iso, "fr")}`,
     bouton: "Voir les disponibilités sur Airbnb",
     note: (n: { note: number; avis: number }) => `★ ${n.note.toFixed(1).replace(".", ",")} · ${n.avis} avis`,
+    nombreAvis: (n: number) => `${n} avis sur Airbnb`,
     capacite: (c: Logement["capacite"]) =>
       [
         pluriel(c.voyageurs, "voyageur", "voyageurs"),
@@ -98,6 +102,7 @@ export const TEXTES = {
     releve: (iso: string) => `Price checked on Airbnb on ${dateReleve(iso, "en")}`,
     bouton: "Check availability on Airbnb",
     note: (n: { note: number; avis: number }) => `★ ${n.note.toFixed(1)} · ${pluriel(n.avis, "review", "reviews")}`,
+    nombreAvis: (n: number) => `${pluriel(n, "review", "reviews")} on Airbnb`,
     capacite: (c: Logement["capacite"]) =>
       [
         pluriel(c.voyageurs, "guest", "guests"),

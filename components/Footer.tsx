@@ -12,7 +12,7 @@ const liens = [
   { href: "/#questions", label: "Questions" },
   { href: "/tarifs", label: "Tarifs" },
   { href: "/blog", label: "Blog" },
-  { href: "#simulateur", label: "Audit gratuit" },
+  { href: "/#simulateur", label: "Audit gratuit" },
 ];
 
 const conciergeries = PAGES_LOCALES.map((p) => ({
@@ -97,7 +97,7 @@ const Footer = () => {
               </a>
             </li>
             <li>
-              <a href="#simulateur" className="text-nomad-blue hover:text-white transition-colors">
+              <a href="/#simulateur" className="text-nomad-blue hover:text-white transition-colors">
                 Demander l'audit gratuit
               </a>
             </li>
