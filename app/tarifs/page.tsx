@@ -5,6 +5,7 @@ import Simulateur from "@/components/Simulateur";
 import Footer from "@/components/Footer";
 import WhatsAppButton from "@/components/WhatsAppButton";
 import { PAGES_LOCALES } from "@/lib/villes";
+import { jsonLdSur } from "@/components/sejour/textes";
 
 const titre = "Tarif conciergerie Airbnb : 20 % tout compris · NomadAir";
 const description =
@@ -56,10 +57,20 @@ const donnees = {
   mainEntity: faq.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.r } })),
 };
 
+const filAriane = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Accueil", item: "https://nomadair.co/" },
+    { "@type": "ListItem", position: 2, name: "Tarifs", item: "https://nomadair.co/tarifs" },
+  ],
+};
+
 export default function Tarifs() {
   return (
     <div className="min-h-svh bg-white">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(donnees) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdSur([filAriane]) }} />
       <Navbar />
       <main>
         <section className="bg-nomad-black text-white pt-[140px] pb-20 md:pb-28">

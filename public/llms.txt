@@ -21,6 +21,15 @@
 - Conciergerie Airbnb en Seine-Saint-Denis (93) : https://nomadair.co/conciergerie-airbnb/seine-saint-denis
 - Tarifs (20 % tout compris, exemple chiffré) : https://nomadair.co/tarifs
 
+<!-- sejourner:debut -->
+## Séjourner chez NomadAir
+- Logements gérés par NomadAir, à réserver sur Airbnb : https://nomadair.co/sejourner (English: https://nomadair.co/en/stay)
+- [Appartement avec parking gratuit au Blanc-Mesnil](https://nomadair.co/sejourner/blanc-mesnil) : Le Blanc-Mesnil, Seine-Saint-Denis, près du Bourget, jusqu'à 4 voyageurs. Venez en voiture : une place privée et gratuite vous attend au sous-sol. Le Stade de France est à 15 minutes, les salons du Bourget à 5, Paris Nord Villepinte à 20. Idéal en famille ou entre amis. À partir de 153 € la nuit (relevé le 20/12/2026). English: https://nomadair.co/en/stay/blanc-mesnil
+- [La Casita, appartement à Saint-Ouen, Paris à 5 min](https://nomadair.co/sejourner/la-casita-saint-ouen) : Saint-Ouen-sur-Seine, Quartier des Puces, aux portes de Paris, jusqu'à 4 voyageurs. Paris à 5 minutes à pied, les Puces de Saint-Ouen au coin de la rue, et le métro pour rejoindre le centre. 65 m² pour 4, avec des arches de marbre éclairées et un balcon sur l'avenue. À partir de 204 € la nuit (relevé le 20/12/2026). English: https://nomadair.co/en/stay/la-casita-saint-ouen
+- [Appartement familial avec piscine et parking, Marrakech](https://nomadair.co/sejourner/menara-garden-marrakech) : Marrakech, Ménara, près de M Avenue, jusqu'à 4 voyageurs. Une résidence sécurisée, un parking gratuit et la piscine sous vos fenêtres. Les jardins de la Ménara sont à 20 minutes à pied, la gare à 5 minutes en taxi. Deux chambres et deux salles de bains : en famille, personne n'attend son tour. À partir de 700 DH la nuit (environ 63 €), relevé le 20/12/2026. English: https://nomadair.co/en/stay/menara-garden-marrakech
+- [Studio à Guéliz, Marrakech, pour un couple](https://nomadair.co/sejourner/studio-gueliz-marrakech) : Marrakech, Guéliz, centre moderne, jusqu'à 3 voyageurs. Le centre moderne de Marrakech à vos pieds : cafés, pâtisseries et Carré Eden à quelques minutes, le Jardin Majorelle à 15 minutes à pied. Pensé pour un couple ou un voyageur seul, avec un balcon pour le café du matin. À partir de 62 € la nuit (relevé le 20/12/2026). English: https://nomadair.co/en/stay/studio-gueliz-marrakech
+<!-- sejourner:fin -->
+
 ## Contact
 - Site : https://nomadair.co
 - Demande d'audit : https://nomadair.co/#simulateur

@@ -4,8 +4,9 @@
   "version": "2.0.0",
   "scripts": {
     "dev": "next dev -p 3000",
+    "prebuild": "node scripts/generer-llms.mjs",
     "build": "next build",
-    "test": "node --test tests/fumee.test.mjs tests/whatsapp.test.mjs tests/consentement.test.mjs tests/villes.test.mjs tests/logements.test.mjs tests/vitrine.test.mjs tests/schema-logement.test.mjs"
+    "test": "node --test tests/fumee.test.mjs tests/whatsapp.test.mjs tests/consentement.test.mjs tests/villes.test.mjs tests/logements.test.mjs tests/vitrine.test.mjs tests/schema-logement.test.mjs tests/llms.test.mjs"
   },
   "dependencies": {
     "lucide-react": "^1.64.0",

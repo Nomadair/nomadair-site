@@ -11,6 +11,13 @@ export const donneesAccueil = [
     "description": "Gestion immobilière de location courte durée et conciergerie Airbnb à Paris, en Île-de-France et au Maroc. Études de marché AirDNA, gestion automatisée par l'IA, transparence totale, 20 % de commission.",
     "slogan": "Vous possédez. Nous gérons. Votre bien rapporte.",
     "telephone": "+33756914143",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "5 Chemin de la Baulue",
+      "postalCode": "14760",
+      "addressLocality": "Bretteville-sur-Odon",
+      "addressCountry": "FR"
+    },
     "areaServed": [
       "Paris",
       "Hauts-de-Seine",

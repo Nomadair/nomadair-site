@@ -209,7 +209,8 @@ test("une seule FAQ structurée par page locale (pas celle de l'accueil en plus)
 test("le sitemap liste exactement les pages publiées, datées du jour", () => {
   const xml = readFileSync(join(OUT, "sitemap.xml"), "utf8");
   const urls = [...xml.matchAll(/<loc>([^<]*)<\/loc>/g)].map((m) => m[1]).sort();
-  const attendu = pagesPubliees().map((p) => (p === "index" ? "https://nomadair.co" : `https://nomadair.co/${p}`)).sort();
+  const sejourner = ["sejourner", "en/stay", ...LOGEMENTS.flatMap((l) => [`sejourner/${l.slug}`, `en/stay/${l.slug}`])];
+  const attendu = [...pagesPubliees(), ...sejourner].map((p) => (p === "index" ? "https://nomadair.co" : `https://nomadair.co/${p}`)).sort();
   assert.deepEqual(urls, attendu);
   assert.ok(xml.includes(`<lastmod>${new Date().toISOString().slice(0, 10)}`), "lastmod pas à jour");
 });
@@ -537,4 +538,65 @@ test("Séjourner : lien « English » entre les pages françaises et anglaises, 
   }
   const en = pageDe("en/stay/la-casita-saint-ouen");
   assert.ok(/<a [^>]*href="\/sejourner\/la-casita-saint-ouen"[^>]*>Français<\/a>/.test(en), "EN : lien Français vers la page jumelle");
+});
+
+// ---- Séjourner, tâche 6 : plan du site, robots, llms.txt, fiche entreprise ----
+const SITE = "https://nomadair.co";
+const urlsSejourner = () => [
+  `${SITE}/sejourner`,
+  `${SITE}/en/stay`,
+  ...LOGEMENTS.flatMap((l) => [`${SITE}/sejourner/${l.slug}`, `${SITE}/en/stay/${l.slug}`]),
+];
+
+test("plan du site : les 10 URL Séjourner, sans barre finale, avec hreflang fr, en et x-default", () => {
+  const xml = readFileSync(join(OUT, "sitemap.xml"), "utf8");
+  const locs = [...xml.matchAll(/<loc>([^<]*)<\/loc>/g)].map((m) => m[1]);
+  for (const u of urlsSejourner()) assert.ok(locs.includes(u), `${u} absent du plan du site`);
+  const blocs = [...xml.matchAll(/<url>([\s\S]*?)<\/url>/g)].map((m) => m[1]);
+  const paires = [["/sejourner", "/en/stay"], ...LOGEMENTS.map((l) => [`/sejourner/${l.slug}`, `/en/stay/${l.slug}`])];
+  for (const [fr, en] of paires) {
+    for (const chemin of [fr, en]) {
+      const bloc = blocs.find((b) => b.includes(`<loc>${SITE}${chemin}</loc>`));
+      assert.ok(bloc, `${chemin} : bloc absent`);
+      assert.ok(bloc.includes(`hreflang="fr" href="${SITE}${fr}"`), `${chemin} : hreflang fr`);
+      assert.ok(bloc.includes(`hreflang="en" href="${SITE}${en}"`), `${chemin} : hreflang en`);
+      assert.ok(bloc.includes(`hreflang="x-default" href="${SITE}${fr}"`), `${chemin} : x-default`);
+    }
+  }
+});
+
+test("robots.txt : un seul bloc User-agent, avec Allow, les deux Disallow et le plan du site", () => {
+  const txt = readFileSync(join(OUT, "robots.txt"), "utf8");
+  assert.equal(txt.split(/user-agent:/i).length - 1, 1, "plus d'un bloc User-agent");
+  for (const ligne of ["User-agent: *", "Allow: /", "Disallow: /ig/", "Disallow: /livret/", "Sitemap: https://nomadair.co/sitemap.xml"]) {
+    assert.ok(txt.split("\n").includes(ligne), `« ${ligne} » absent`);
+  }
+});
+
+test("llms.txt : section Séjourner chez NomadAir avec les 4 logements en français et en anglais", () => {
+  const txt = readFileSync(join(OUT, "llms.txt"), "utf8");
+  assert.ok(txt.includes("## Séjourner chez NomadAir"), "section absente");
+  for (const u of urlsSejourner()) assert.ok(txt.includes(u), `${u} absent de llms.txt`);
+});
+
+test("accueil : le LocalBusiness porte l'adresse du siège, reprise des mentions légales", () => {
+  const html = page();
+  const m = html.match(/"address":(\{[^}]*\})/);
+  assert.ok(m, "address absente");
+  const a = JSON.parse(m[1]);
+  assert.deepEqual(a, {
+    "@type": "PostalAddress",
+    streetAddress: "5 Chemin de la Baulue",
+    postalCode: "14760",
+    addressLocality: "Bretteville-sur-Odon",
+    addressCountry: "FR",
+  });
+  assert.ok(texteVisible(pageDe("mentions-legales")).includes("5 Chemin de la Baulue, 14760 Bretteville-sur-Odon"));
+});
+
+test("Tarifs : fil d'Ariane structuré Accueil puis Tarifs", () => {
+  const html = pageDe("tarifs");
+  assert.ok(html.includes('"@type":"BreadcrumbList"'), "BreadcrumbList absent");
+  assert.ok(html.includes('"name":"Accueil","item":"https://nomadair.co/"'));
+  assert.ok(html.includes('"name":"Tarifs","item":"https://nomadair.co/tarifs"'));
 });

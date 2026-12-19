@@ -1,6 +1,5 @@
 User-agent: *
 Allow: /
-Sitemap: https://nomadair.co/sitemap.xml
-User-agent: *
 Disallow: /ig/
 Disallow: /livret/
+Sitemap: https://nomadair.co/sitemap.xml
