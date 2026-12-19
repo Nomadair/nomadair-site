@@ -629,12 +629,20 @@ function problemesCoffre(html) {
       problemes.push("coffre illisible");
     }
   }
-  const mdp = html.match(/<div class="mdp">([\s\S]*?)<\/div>/);
-  if (!mdp) problemes.push("emplacement du mot de passe absent");
-  else if (!/^<span class="verrou">(<span class="l-(fr|en)">[^<]*<\/span>)+<\/span>$/.test(mdp[1].trim())) {
-    problemes.push("l'emplacement du mot de passe contient autre chose que le cadenas");
+  const verrou =
+    '<span class="verrou"><span class="l-fr">Dans votre message d’arrivée</span><span class="l-en">In your arrival message</span></span>';
+  const emplacements = [...html.matchAll(/<div class="mdp">([\s\S]*?)<\/div>(?!<\/span>)/g)].map((x) => x[0]);
+  if (emplacements.length === 0) problemes.push("emplacement du mot de passe absent");
+  for (const e of emplacements) {
+    if (e !== `<div class="mdp">${verrou}</div>`) problemes.push("l'emplacement du mot de passe n'est pas le cadenas exact");
   }
-  if (!/class="carte wifi" data-copie=""/.test(html)) problemes.push("carte wifi : data-copie pré-rempli ou carte absente");
+  // Règle structurelle : hors du bloc coffre, aucune clé wifi_mdp, et tout data-copie reste vide.
+  const horsCoffre = html.replace(/<script type="application\/json" id="coffre">[\s\S]*?<\/script>/, "");
+  if (/wifi_mdp/i.test(horsCoffre)) problemes.push("clé wifi_mdp présente hors du coffre");
+  for (const x of horsCoffre.matchAll(/data-copie="([^"]*)"/g)) {
+    if (x[1] !== "") problemes.push("data-copie pré-rempli");
+  }
+  if (!/class="carte wifi" data-copie=""/.test(horsCoffre)) problemes.push("carte wifi absente");
   return problemes;
 }
 
@@ -668,6 +676,15 @@ test("garde-fou coffre : un mot de passe en clair est détecté", () => {
     '<script type="application/json" id="coffre">{"iv":"a","ct":"b"}</script>' +
     '<button class="carte wifi" data-copie=""><div class="mdp">motdepasse</div></button>';
   assert.ok(problemesCoffre(faux).length > 0);
+  const base =
+    '<script type="application/json" id="coffre">{"iv":"a","ct":"b"}</script>' +
+    '<button class="carte wifi" data-copie=""><div class="mdp"><span class="verrou"><span class="l-fr">Dans votre message d’arrivée</span><span class="l-en">In your arrival message</span></span></div></button>';
+  assert.deepEqual(problemesCoffre(base), []);
+  // texte quelconque dans le cadenas, wifi_mdp hors coffre, data-copie rempli : détectés
+  assert.ok(problemesCoffre(base.replace("In your arrival message", "abcd1234")).length > 0);
+  assert.ok(problemesCoffre(base + '<i data-x="wifi_mdp"></i>').length > 0);
+  assert.ok(problemesCoffre(base.replace('data-copie=""', 'data-copie="x"')).length > 0);
+  assert.ok(problemesCoffre(base.replace("</button>", '<div class="mdp">secret</div></button>')).length > 0);
 });
 
 test("livrets : les vidéos d'accès chiffrées sont publiées, sans menara-garden", () => {
@@ -677,27 +694,45 @@ test("livrets : les vidéos d'accès chiffrées sont publiées, sans menara-gard
   assert.ok(!existsSync(join(OUT, "livret", "menara-garden", "video-acces.bin")));
 });
 
-test("aucun HTML hors livret/ ne contient un mot de passe wifi des livrets (local, LIVRETS_SOURCES)", (t) => {
+test("aucun fichier publié ne contient un mot de passe wifi des livrets, hors coffre chiffré (local, LIVRETS_SOURCES)", (t) => {
   const src = process.env.LIVRETS_SOURCES;
   if (!src) {
     t.skip("LIVRETS_SOURCES absente (CI) : vérification locale des mots de passe wifi ignorée");
     return;
   }
+  assert.ok(existsSync(src), "LIVRETS_SOURCES pointe vers un dossier introuvable");
+  const dossiers = ["blanc-mesnil", "saint-ouen", "marrakech-menara-garden-2", "marrakech-studio-gueliz-zellaqa"];
   const secrets = [];
-  for (const dossier of ["blanc-mesnil", "saint-ouen", "marrakech-menara-garden-2", "marrakech-studio-gueliz-zellaqa"]) {
-    const f = join(src, dossier, "livret", "livret.json");
-    assert.ok(existsSync(f), `source livret introuvable pour ${dossier}`);
-    const mdp = JSON.parse(readFileSync(f, "utf8"))?.essentiel?.wifi_mdp;
-    if (typeof mdp === "string" && mdp.trim().length >= 4) secrets.push({ dossier, mdp: mdp.trim() });
+  const manquants = [];
+  for (const slug of dossiers) {
+    let mdp;
+    try {
+      mdp = JSON.parse(readFileSync(join(src, slug, "livret", "livret.json"), "utf8"))?.essentiel?.wifi_mdp;
+    } catch {
+      throw new Error(`livret.json illisible pour ${slug}`);
+    }
+    if (typeof mdp !== "string" || mdp.trim().length < 4) {
+      manquants.push(slug);
+      continue;
+    }
+    const v = mdp.trim();
+    const formes = new Set([
+      v,
+      v.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#x27;"),
+      v.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;"),
+      encodeURIComponent(v),
+      encodeURI(v),
+      escape(v),
+    ]);
+    secrets.push({ slug, formes: [...formes] });
   }
-  assert.ok(secrets.length > 0, "aucun mot de passe wifi lu dans LIVRETS_SOURCES (chemin erroné ?)");
-  const horsLivret = listerFichiers(OUT).filter(
-    (f) => /\.(html|txt|xml|json|js|css)$/i.test(f) && !f.startsWith(join(OUT, "livret") + "/") && statSync(f).isFile(),
-  );
+  assert.deepEqual(manquants, [], "mot de passe wifi introuvable ou trop court pour ces biens (valeurs non affichées)");
+  const BINAIRES = /\.(bin|jpe?g|png|webp|avif|gif|ico|woff2?|ttf|otf|mp4|mov|webm|mp3|pdf)$/i;
+  const fichiers = listerFichiers(OUT).filter((f) => statSync(f).isFile() && !BINAIRES.test(f));
   const touches = [];
-  for (const f of horsLivret) {
+  for (const f of fichiers) {
     const contenu = readFileSync(f, "utf8");
-    for (const s of secrets) if (contenu.includes(s.mdp)) touches.push(`${f.replace(OUT, "out/")} (bien ${s.dossier})`);
+    for (const s of secrets) if (s.formes.some((forme) => contenu.includes(forme))) touches.push(`${f.replace(OUT, "out/")} (bien ${s.slug})`);
   }
-  assert.deepEqual(touches, [], "mot de passe wifi présent hors livret/ (valeur non affichée)");
+  assert.deepEqual(touches, [], "mot de passe wifi présent en clair dans out/ (valeur non affichée)");
 });
