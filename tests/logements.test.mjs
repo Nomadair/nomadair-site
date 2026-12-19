@@ -100,3 +100,24 @@ test("6 photos par logement, servies depuis public/sejourner", () => {
     });
   }
 });
+
+test("règles et faits vérifiés : animaux refusés à Paris, aucun halal non sourcé", () => {
+  const faq = (slug) => JSON.stringify(logement(slug).faq);
+  for (const slug of ["blanc-mesnil", "la-casita-saint-ouen"]) {
+    assert.ok(faq(slug).includes("Les animaux ne sont pas acceptés."), `${slug} : FAQ animaux (fr)`);
+    assert.ok(faq(slug).includes("Pets are not allowed."), `${slug} : FAQ animaux (en)`);
+    assert.ok(!/annonce Airbnb ou écrivez-nous/.test(faq(slug)), `${slug} : renvoi à la règle de l'annonce`);
+  }
+  // Aucune source marocaine ne dit « halal » : pas d'affirmation halal sur les logements de Marrakech.
+  for (const l of LOGEMENTS.filter((l) => l.pays === "MA")) {
+    assert.ok(!/halal/i.test(JSON.stringify(l.faq)), `${l.slug} : halal non sourcé dans la FAQ`);
+  }
+  // Un restaurant cité comme exemple halal doit être dit halal dans sa propre fiche.
+  for (const l of LOGEMENTS) {
+    const q = l.faq.find((f) => /halal/i.test(f.q.fr));
+    if (!q) continue;
+    for (const r of l.restos) {
+      if (q.r.fr.includes(r.nom)) assert.match(r.texte.fr, /halal/i, `${l.slug} : ${r.nom} cité halal sans source`);
+    }
+  }
+});

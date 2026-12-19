@@ -15,16 +15,16 @@
       "en": "Flat with free parking in Le Blanc-Mesnil, near Paris"
     },
     "description": {
-      "fr": "Pour 4, avec parking privé gratuit, terrasse et barbecue. Stade de France à 15 min, Le Bourget à 10 min, Villepinte à 20 min en voiture.",
-      "en": "Sleeps 4, with free private parking, a terrace and a barbecue. Stade de France 15 min, Le Bourget 10 min, Villepinte 20 min by car."
+      "fr": "Pour 4, avec parking privé gratuit, terrasse et barbecue. Stade de France à 15 min, Le Bourget à 5 min, Villepinte à 20 min en voiture.",
+      "en": "Sleeps 4, with free private parking, a terrace and a barbecue. Stade de France 15 min, Le Bourget 5 min, Villepinte 20 min by car."
     },
     "h1": {
       "fr": "Un appartement pour 4 avec parking gratuit, au Blanc-Mesnil",
       "en": "A flat for 4 with free parking, in Le Blanc-Mesnil"
     },
     "angle": {
-      "fr": "Venez en voiture : une place privée et gratuite vous attend au sous-sol. Le Stade de France est à 15 minutes, les salons du Bourget à 10, Paris Nord Villepinte à 20. Idéal en famille ou entre amis.",
-      "en": "Come by car: a free private parking space is waiting for you downstairs. Stade de France is 15 minutes away, the Le Bourget trade shows 10, Paris Nord Villepinte 20. Ideal for a family or a group of friends."
+      "fr": "Venez en voiture : une place privée et gratuite vous attend au sous-sol. Le Stade de France est à 15 minutes, les salons du Bourget à 5, Paris Nord Villepinte à 20. Idéal en famille ou entre amis.",
+      "en": "Come by car: a free private parking space is waiting for you downstairs. Stade de France is 15 minutes away, the Le Bourget trade shows 5, Paris Nord Villepinte 20. Ideal for a family or a group of friends."
     },
     "intro": {
       "fr": "Le Blanc-Mesnil est une ville calme de Seine-Saint-Denis, entre Le Bourget et l'aéroport Charles de Gaulle. Un hypermarché ouvert 7 jours sur 7 est à 2 minutes à pied, avec des restaurants et une pharmacie. En voiture, hors bouchons, le centre de Paris est à 25 minutes par l'A1 et l'aéroport à 20. Sans voiture, la gare de Drancy et son RER B sont à 17 minutes à pied : Gare du Nord est ensuite à 13 minutes de train.",
@@ -428,8 +428,8 @@
           "en": "Are parties and pets allowed?"
         },
         "r": {
-          "fr": "Ni fête ni soirée : la résidence est calme. Le logement accueille 4 voyageurs au plus, ceux inscrits sur la réservation. Pour venir avec un animal, regardez la règle indiquée sur l'annonce Airbnb ou écrivez-nous avant de réserver.",
-          "en": "No parties: the residence is quiet. The flat welcomes 4 guests at most, those on the booking. If you would like to bring a pet, check the rule on the Airbnb listing or message us before you book."
+          "fr": "Ni fête ni soirée : la résidence est calme. Les animaux ne sont pas acceptés. Le logement accueille 4 voyageurs au plus, ceux inscrits sur la réservation.",
+          "en": "No parties: the residence is quiet. Pets are not allowed. The flat welcomes 4 guests at most, those on the booking."
         }
       },
       {
@@ -438,8 +438,8 @@
           "en": "Are there halal restaurants nearby?"
         },
         "r": {
-          "fr": "Oui, la plupart de nos adresses autour sont halal. Clam Burger est à 3 minutes en voiture, le grill turc Saf-et à 5 minutes, Uncle Bumpy à 8 minutes.",
-          "en": "Yes, most of our nearby picks are halal. Clam Burger is a 3 minute drive, the Turkish grill Saf-et 5 minutes, Uncle Bumpy 8 minutes."
+          "fr": "Oui, la plupart de nos adresses autour sont halal. Clam Burger est à 3 minutes en voiture, le grill turc Saf-et à 5 minutes, Pizza Time à 7 minutes.",
+          "en": "Yes, most of our nearby picks are halal. Clam Burger is a 3 minute drive, the Turkish grill Saf-et 5 minutes, Pizza Time 7 minutes."
         }
       },
       {
@@ -898,8 +898,8 @@
           "en": "Are parties and pets allowed?"
         },
         "r": {
-          "fr": "Ni fête ni soirée : l'immeuble est calme, et le logement est non fumeur. 4 voyageurs au plus, ceux inscrits sur la réservation. Pour venir avec un animal, regardez la règle indiquée sur l'annonce Airbnb ou écrivez-nous avant de réserver.",
-          "en": "No parties: the building is quiet, and the flat is non-smoking. 4 guests at most, those on the booking. If you would like to bring a pet, check the rule on the Airbnb listing or message us before you book."
+          "fr": "Ni fête ni soirée : l'immeuble est calme, et le logement est non fumeur. Les animaux ne sont pas acceptés. 4 voyageurs au plus, ceux inscrits sur la réservation.",
+          "en": "No parties: the building is quiet, and the flat is non-smoking. Pets are not allowed. 4 guests at most, those on the booking."
         }
       },
       {
@@ -1417,12 +1417,12 @@
       },
       {
         "q": {
-          "fr": "Y a-t-il des restaurants halal à proximité ?",
-          "en": "Are there halal restaurants nearby?"
+          "fr": "Où goûter la cuisine marocaine près du logement ?",
+          "en": "Where can I try Moroccan cooking nearby?"
         },
         "r": {
-          "fr": "Au Maroc, la viande servie dans les restaurants est halal. Amal sert ses tajines du jour et le couscous du vendredi à 10 minutes en petit taxi, et Al Bahriya son poisson grillé, à 10 minutes aussi.",
-          "en": "In Morocco, the meat served in restaurants is halal. Amal serves its daily tagines and Friday couscous 10 minutes away by petit taxi, and Al Bahriya its grilled fish, also 10 minutes away."
+          "fr": "Chez Amal, une association qui forme des femmes à la cuisine : tajines du jour et couscous du vendredi (réservez), le midi du lundi au samedi, à 10 minutes en petit taxi. Pour les douceurs, la Pâtisserie Al Jawda vend près de deux cents pâtisseries marocaines au poids, à 10 minutes aussi.",
+          "en": "At Amal, a charity that trains women as cooks: daily tagines and Friday couscous (book ahead), at lunchtime Monday to Saturday, 10 minutes away by petit taxi. For something sweet, Pâtisserie Al Jawda sells nearly two hundred Moroccan pastries by weight, also 10 minutes away."
         }
       },
       {
@@ -1919,12 +1919,12 @@
       },
       {
         "q": {
-          "fr": "Y a-t-il des restaurants halal à proximité ?",
-          "en": "Are there halal restaurants nearby?"
+          "fr": "Où goûter la cuisine marocaine près du logement ?",
+          "en": "Where can I try Moroccan cooking nearby?"
         },
         "r": {
-          "fr": "Au Maroc, la viande servie dans les restaurants est halal. À Guéliz, Amal sert ses tajines du jour et le couscous du vendredi, et Al Bahriya son poisson grillé, tous deux à pied depuis le studio.",
-          "en": "In Morocco, the meat served in restaurants is halal. In Gueliz, Amal serves its daily tagines and Friday couscous, and Al Bahriya its grilled fish, both within walking distance of the studio."
+          "fr": "Chez Amal, à Guéliz, une association qui forme des femmes à la cuisine : tajines du jour et couscous du vendredi (réservez), le midi du lundi au samedi. Pour les douceurs, la Pâtisserie Al Jawda vend près de deux cents pâtisseries marocaines au poids. Les deux se rejoignent à pied depuis le studio.",
+          "en": "At Amal, in Gueliz, a charity that trains women as cooks: daily tagines and Friday couscous (book ahead), at lunchtime Monday to Saturday. For something sweet, Pâtisserie Al Jawda sells nearly two hundred Moroccan pastries by weight. Both are within walking distance of the studio."
         }
       },
       {
