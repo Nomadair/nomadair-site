@@ -890,3 +890,13 @@ test("avis cités : chaque avis validé est publié en FR et en EN, rien pour un
     }
   }
 });
+
+test("accueil : la section « Nos annonces » montre les 4 logements, chacun avec son lien Airbnb", () => {
+  const html = page();
+  const section = html.match(/<section[^>]*id="annonces"[\s\S]*?<\/section>/)?.[0];
+  assert.ok(section, "section annonces absente");
+  for (const l of LOGEMENTS) {
+    assert.ok(section.includes(`href="${l.airbnbUrl}"`), `${l.slug} : lien Airbnb absent de l'accueil`);
+  }
+  assert.equal((section.match(/airbnb\.fr\/rooms\//g) || []).length, LOGEMENTS.length, "nombre de cartes");
+});

@@ -1,4 +1,4 @@
-// Les deux annonces Airbnb exploitées par NomadAir. Pas de note affichée tant qu'elle est sous 4,8 (règle de Kenny).
+// Les annonces Airbnb gérées par NomadAir (mêmes liens que lib/logements.json, vérifié par tests/fumee). Pas de note affichée tant qu'elle est sous 4,8 (règle de Kenny).
 const annonces = [
   {
     ville: "Saint-Ouen",
@@ -13,6 +13,20 @@ const annonces = [
     detail: "2 chambres · 4 voyageurs",
     image: "/annonces/blanc-mesnil.jpg",
     url: "https://www.airbnb.fr/rooms/1665087588292045763",
+  },
+  {
+    ville: "Marrakech, Ménara",
+    titre: "Piscine et parking, Menara Garden",
+    detail: "2 chambres · 4 voyageurs",
+    image: "/sejourner/menara-garden-marrakech/01.jpg",
+    url: "https://www.airbnb.fr/rooms/1814758787267880430",
+  },
+  {
+    ville: "Marrakech, Guéliz",
+    titre: "Studio au cœur de Guéliz",
+    detail: "1 chambre · 3 voyageurs",
+    image: "/sejourner/studio-gueliz-marrakech/01.jpg",
+    url: "https://www.airbnb.fr/rooms/1763110562056679873",
   },
 ];
 
