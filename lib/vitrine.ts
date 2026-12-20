@@ -64,10 +64,11 @@ export function avisCites(slug: string, donnees: Record<string, AvisLogement> = 
 }
 
 /** Vrai si le relevé date d'au plus 21 jours calendaires (UTC) : le 21e jour compte en entier.
- * Un relevé daté dans le futur (erreur de saisie) n'est jamais à jour. */
+ * Le relevé est daté à l'heure de Paris et le calcul se fait en UTC : un relevé daté du lendemain (UTC)
+ * reste à jour (Ruling 27) ; deux jours d'avance ou plus, c'est une erreur de saisie, jamais à jour. */
 export function prixAJour(releveLe: string, aujourdHui: Date): boolean {
   const releve = new Date(`${releveLe}T00:00:00Z`).getTime();
   const jour = Date.UTC(aujourdHui.getUTCFullYear(), aujourdHui.getUTCMonth(), aujourdHui.getUTCDate());
   const jours = Math.round((jour - releve) / 86_400_000);
-  return Number.isFinite(jours) && jours >= 0 && jours <= PRIX_VALIDE_JOURS;
+  return Number.isFinite(jours) && jours >= -1 && jours <= PRIX_VALIDE_JOURS;
 }

@@ -32,9 +32,12 @@ test("prixAJour : relevé de 21 jours au plus", () => {
   assert.equal(prixAJour("2026-12-02", new Date("invalide")), false);
 });
 
-test("prixAJour : un relevé daté dans le futur n'est jamais à jour", () => {
+// Ruling 27 : le relevé est daté à l'heure de Paris, le calcul en UTC ; un jour d'avance est toléré.
+test("prixAJour : relevé du lendemain (UTC) toléré, deux jours d'avance ou plus refusés", () => {
   assert.equal(prixAJour("2026-12-23", new Date("2026-12-23T08:00:00Z")), true, "relevé du jour");
-  assert.equal(prixAJour("2026-12-24", new Date("2026-12-23T23:59:59Z")), false);
+  assert.equal(prixAJour("2026-12-24", new Date("2026-12-23T23:30:00Z")), true, "Paris déjà le 24, UTC encore le 23");
+  assert.equal(prixAJour("2026-12-24", new Date("2026-12-23T00:00:00Z")), true, "demain (UTC)");
+  assert.equal(prixAJour("2026-12-25", new Date("2026-12-23T23:59:59Z")), false, "dans 2 jours");
   assert.equal(prixAJour("2027-06-01", new Date("2026-12-23")), false);
 });
 
