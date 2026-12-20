@@ -3,6 +3,9 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  # Chaque lundi 6 h UTC : nouveau build, un prix relevé il y a plus de 21 jours disparaît seul (Ruling 22).
+  schedule:
+    - cron: "0 6 * * 1"
 permissions:
   contents: read
   pages: write

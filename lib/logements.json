@@ -12,7 +12,7 @@
     },
     "titre": {
       "fr": "Appartement avec parking gratuit au Blanc-Mesnil",
-      "en": "Flat with free parking in Le Blanc-Mesnil, near Paris"
+      "en": "Apartment with free parking in Le Blanc-Mesnil, near Paris"
     },
     "description": {
       "fr": "Pour 4, avec parking privé gratuit, terrasse et barbecue. Stade de France à 15 min, Le Bourget à 5 min, Villepinte à 20 min en voiture.",
@@ -20,11 +20,11 @@
     },
     "h1": {
       "fr": "Un appartement pour 4 avec parking gratuit, au Blanc-Mesnil",
-      "en": "A flat for 4 with free parking, in Le Blanc-Mesnil"
+      "en": "An apartment for 4 with free parking, in Le Blanc-Mesnil"
     },
     "angle": {
       "fr": "Venez en voiture : une place privée et gratuite vous attend au sous-sol. Le Stade de France est à 15 minutes, les salons du Bourget à 5, Paris Nord Villepinte à 20. Idéal en famille ou entre amis.",
-      "en": "Come by car: a free private parking space is waiting for you downstairs. Stade de France is 15 minutes away, the Le Bourget trade shows 5, Paris Nord Villepinte 20. Ideal for a family or a group of friends."
+      "en": "Come by car: a free private parking space is waiting for you downstairs. Stade de France is 15 minutes away, the Le Bourget exhibition centre 5, Paris Nord Villepinte 20. Ideal for a family or a group of friends."
     },
     "intro": {
       "fr": "Le Blanc-Mesnil est une ville calme de Seine-Saint-Denis, entre Le Bourget et l'aéroport Charles de Gaulle. Un hypermarché ouvert 7 jours sur 7 est à 2 minutes à pied, avec des restaurants et une pharmacie. En voiture, hors bouchons, le centre de Paris est à 25 minutes par l'A1 et l'aéroport à 20. Sans voiture, la gare de Drancy et son RER B sont à 17 minutes à pied : Gare du Nord est ensuite à 13 minutes de train.",
@@ -84,7 +84,7 @@
       },
       {
         "fr": "Logement de plain-pied, aire de jeux à côté de la résidence",
-        "en": "Single-storey flat, playground next to the residence"
+        "en": "Single-storey apartment, playground next to the residence"
       },
       {
         "fr": "Arrivée autonome",
@@ -399,7 +399,7 @@
         },
         "r": {
           "fr": "Oui. Une place privée et gratuite vous attend au sous-sol de la résidence, pour tout le séjour. Vous arrivez en voiture et vous n'y pensez plus.",
-          "en": "Yes. A free private space is waiting for you in the residence's underground car park, for your whole stay. Arrive by car and stop worrying about it."
+          "en": "Yes. A free private space is waiting for you in the residence's underground car park, for your whole stay. Drive in and forget about parking."
         }
       },
       {
@@ -429,7 +429,7 @@
         },
         "r": {
           "fr": "Ni fête ni soirée : la résidence est calme. Les animaux ne sont pas acceptés. Le logement accueille 4 voyageurs au plus, ceux inscrits sur la réservation.",
-          "en": "No parties: the residence is quiet. Pets are not allowed. The flat welcomes 4 guests at most, those on the booking."
+          "en": "No parties: the residence is quiet. Pets are not allowed. The apartment welcomes 4 guests at most, those on the booking."
         }
       },
       {
@@ -471,11 +471,11 @@
     },
     "titre": {
       "fr": "La Casita, appartement à Saint-Ouen, Paris à 5 min",
-      "en": "La Casita, Saint-Ouen flat a 5 min walk from Paris"
+      "en": "La Casita: Saint-Ouen apartment, 5 min walk to Paris"
     },
     "description": {
       "fr": "65 m² rénovés pour 4, à 5 minutes à pied de Paris et des Puces de Saint-Ouen. Métro 4 direct vers Châtelet, parking gratuit au sous-sol.",
-      "en": "A renovated 65 m² flat for 4, a 5 minute walk from Paris and the Saint-Ouen flea market. Metro 4 straight to Châtelet, free parking."
+      "en": "A renovated 65 m² apartment for 4, a 5 minute walk from Paris and the Saint-Ouen flea market. Metro 4 straight to Châtelet, free parking."
     },
     "h1": {
       "fr": "La Casita, à Saint-Ouen, à 5 minutes à pied de Paris",
@@ -611,7 +611,7 @@
         },
         "texte": {
           "fr": "La grande table familiale du quartier : pizzas, pâtes, grillades et bar à sushis, viande halal et jus maison. Tous les jours, midi et soir.",
-          "en": "The neighbourhood’s big family restaurant: pizza, pasta, grills and a sushi bar, halal meat and fresh house juices. Lunch and dinner, every day."
+          "en": "The neighbourhood's big family restaurant: pizza, pasta, grills and a sushi bar, halal meat and fresh house juices. Lunch and dinner, every day."
         },
         "carte": "https://www.google.com/maps/search/?api=1&query=O%27Papa%2C%20Saint-Ouen-sur-Seine"
       },
@@ -707,7 +707,7 @@
         },
         "texte": {
           "fr": "Le café des familles près du parc des Docks : brunch, menu enfant, et le chocolat chaud servi dans une viennoiserie roulée.",
-          "en": "The family café by the Docks park: brunch, a kids’ menu, and hot chocolate served in a rolled pastry."
+          "en": "The family café by the Docks park: brunch, a kids' menu, and hot chocolate served in a rolled pastry."
         },
         "carte": "https://www.google.com/maps/search/?api=1&query=Bloom%20Caf%C3%A9%2C%20Saint-Ouen-sur-Seine"
       },
@@ -732,7 +732,7 @@
         },
         "texte": {
           "fr": "Le plus grand marché d'antiquités au monde : des allées couvertes de meubles anciens, vinyles, mode vintage et objets de curiosité.",
-          "en": "The world’s largest antiques market: covered lanes full of old furniture, vinyl, vintage fashion and curiosities."
+          "en": "The world's largest antiques market: covered lanes full of old furniture, vinyl, vintage fashion and curiosities."
         },
         "temps": {
           "fr": "5 à 10 min à pied",
@@ -899,7 +899,7 @@
         },
         "r": {
           "fr": "Ni fête ni soirée : l'immeuble est calme, et le logement est non fumeur. Les animaux ne sont pas acceptés. 4 voyageurs au plus, ceux inscrits sur la réservation.",
-          "en": "No parties: the building is quiet, and the flat is non-smoking. Pets are not allowed. 4 guests at most, those on the booking."
+          "en": "No parties: the building is quiet, and the apartment is non-smoking. Pets are not allowed. 4 guests at most, those on the booking."
         }
       },
       {
@@ -941,7 +941,7 @@
     },
     "titre": {
       "fr": "Appartement familial avec piscine et parking, Marrakech",
-      "en": "Family flat with pool and free parking in Marrakech"
+      "en": "Family apartment with pool and free parking in Marrakech"
     },
     "description": {
       "fr": "2 chambres et 2 salles de bains pour 4. Résidence sécurisée avec piscine et parking gratuit, près des jardins de la Ménara et de la gare.",
@@ -949,7 +949,7 @@
     },
     "h1": {
       "fr": "Un appartement familial à Menara Garden, Marrakech",
-      "en": "A family flat at Menara Garden, Marrakech"
+      "en": "A family apartment at Menara Garden, Marrakech"
     },
     "angle": {
       "fr": "Une résidence sécurisée, un parking gratuit et la piscine sous vos fenêtres. Les jardins de la Ménara sont à 20 minutes à pied, la gare à 5 minutes en taxi. Deux chambres et deux salles de bains : en famille, personne n'attend son tour.",
@@ -957,7 +957,7 @@
     },
     "intro": {
       "fr": "Menara Garden est une résidence habitée et sécurisée, entre l'aéroport et le centre. M Avenue, ses boutiques et ses cafés sont à 15 minutes à pied, les jardins de la Ménara à 20 minutes. Les petits taxis beiges se prennent à l'entrée de la résidence : la gare est à 5 minutes, Guéliz et la médina à 12 minutes. L'aéroport Marrakech Ménara est à 10 minutes en voiture.",
-      "en": "Menara Garden is a lived-in, gated residence between the airport and the city centre. M Avenue, with its shops and cafés, is a 15 minute walk, the Menara Gardens 20 minutes. Small beige taxis wait at the residence entrance: the train station is 5 minutes away, Gueliz and the medina 12 minutes. Marrakech Menara airport is 10 minutes by car."
+      "en": "Menara Garden is a lived-in, gated residence between the airport and the city centre. M Avenue, with its shops and cafés, is a 15 minute walk, the Menara Gardens 20 minutes. You will find a petit taxi (small beige taxi) at the residence entrance: the train station is 5 minutes away, Guéliz and the medina 12 minutes. Marrakech Menara airport is 10 minutes by car."
     },
     "airbnbUrl": "https://www.airbnb.fr/rooms/1814758787267880430",
     "capacite": {
@@ -969,7 +969,7 @@
     "equipements": [
       {
         "fr": "Piscine de la résidence, visible depuis l'appartement",
-        "en": "Residence pool, visible from the flat"
+        "en": "Residence pool, visible from the apartment"
       },
       {
         "fr": "Parking souterrain gratuit",
@@ -1085,7 +1085,7 @@
         },
         "texte": {
           "fr": "Le café de spécialité de M Avenue : cafés torréfiés sur place, Kyoto latte, laits végétaux. Ouvert jusqu'à tard le soir.",
-          "en": "M Avenue’s specialty coffee: beans roasted on site, Kyoto latte, plant milks. Open until late."
+          "en": "M Avenue's specialty coffee: beans roasted on site, Kyoto latte, plant milks. Open until late."
         },
         "carte": "https://www.google.com/maps/search/?api=1&query=Arabica%20M%20Avenue%2C%20Marrakech"
       },
@@ -1121,7 +1121,7 @@
         },
         "texte": {
           "fr": "Le salon de thé de Guéliz : macarons, mille-feuille et pâtisseries marocaines aux amandes.",
-          "en": "Guéliz’s tea room: macarons, mille-feuille and Moroccan almond pastries."
+          "en": "Guéliz's tea room: macarons, mille-feuille and Moroccan almond pastries."
         },
         "carte": "https://www.google.com/maps/search/?api=1&query=P%C3%A2tisserie%20Amandine%2C%20Marrakech"
       },
@@ -1275,7 +1275,7 @@
         },
         "texte": {
           "fr": "L'œuvre du couturier, des expositions temporaires et une belle librairie, à deux pas de Majorelle.",
-          "en": "The designer’s work, temporary exhibitions and a lovely bookshop, next door to Majorelle."
+          "en": "The designer's work, temporary exhibitions and a lovely bookshop, next door to Majorelle."
         },
         "temps": {
           "fr": "15 min en petit taxi",
@@ -1392,7 +1392,7 @@
         },
         "r": {
           "fr": "Les petits taxis beiges se prennent à l'entrée de la résidence ou dans la rue. Guéliz et la médina sont à 12 minutes, la gare à 5 minutes. M Avenue se rejoint à pied en 15 minutes.",
-          "en": "Small beige taxis can be hailed at the residence entrance or in the street. Gueliz and the medina are 12 minutes away, the train station 5 minutes. M Avenue is a 15 minute walk."
+          "en": "You can hail a petit taxi at the residence entrance or in the street. Guéliz and the medina are 12 minutes away, the train station 5 minutes. M Avenue is a 15 minute walk."
         }
       },
       {
@@ -1412,7 +1412,7 @@
         },
         "r": {
           "fr": "Ni fête, ni événement, ni animaux. La résidence est habitée : calme de 23 h à 7 h. Seuls les voyageurs inscrits sur la réservation entrent dans le logement, 4 au plus.",
-          "en": "No parties, no events, no pets. People live in the residence: quiet hours are from 11 pm to 7 am. Only the guests on the booking may enter the flat, 4 at most."
+          "en": "No parties, no events, no pets. People live in the residence: quiet hours are from 11 pm to 7 am. Only the guests on the booking may enter the apartment, 4 at most."
         }
       },
       {
@@ -1450,19 +1450,19 @@
     "pays": "MA",
     "quartier": {
       "fr": "Guéliz, centre moderne",
-      "en": "Gueliz, the modern centre"
+      "en": "Guéliz, the modern centre"
     },
     "titre": {
       "fr": "Studio à Guéliz, Marrakech, pour un couple",
-      "en": "Studio in Gueliz, Marrakech, for a couple"
+      "en": "Studio in Guéliz, Marrakech, for a couple"
     },
     "description": {
       "fr": "Studio climatisé avec balcon au cœur de Guéliz. Cafés et Carré Eden à pied, Jardin Majorelle à 15 minutes. Pour un couple ou un voyageur seul.",
-      "en": "Air-conditioned studio with a balcony in central Gueliz. Cafés and Carré Eden on foot, Majorelle Garden 15 min away. For a couple or solo trip."
+      "en": "Air-conditioned studio with a balcony in central Guéliz. Cafés and Carré Eden on foot, Majorelle Garden 15 min away. For a couple or a solo traveller."
     },
     "h1": {
       "fr": "Un studio au cœur de Guéliz, à Marrakech",
-      "en": "A studio in the heart of Gueliz, Marrakech"
+      "en": "A studio in the heart of Guéliz, Marrakech"
     },
     "angle": {
       "fr": "Le centre moderne de Marrakech à vos pieds : cafés, pâtisseries et Carré Eden à quelques minutes, le Jardin Majorelle à 15 minutes à pied. Pensé pour un couple ou un voyageur seul, avec un balcon pour le café du matin.",
@@ -1470,7 +1470,7 @@
     },
     "intro": {
       "fr": "Guéliz est le quartier moderne de Marrakech, avec ses cafés, ses boutiques et ses galeries. Carré Eden et son Carrefour Market sont à 5 minutes à pied, la gare à 15 minutes. Le Jardin Majorelle, le musée Yves Saint Laurent et le Cyber Parc se rejoignent à pied en 15 minutes. Pour la médina et Jemaa el-Fna, comptez 10 minutes en petit taxi.",
-      "en": "Gueliz is the modern heart of Marrakech, with its cafés, shops and galleries. Carré Eden and its Carrefour Market are a 5 minute walk, the train station 15 minutes. Majorelle Garden, the Yves Saint Laurent Museum and the Cyber Parc are all a 15 minute walk. For the medina and Jemaa el-Fna, allow 10 minutes by petit taxi."
+      "en": "Guéliz is the modern heart of Marrakech, with its cafés, shops and galleries. Carré Eden and its Carrefour Market are a 5 minute walk, the train station 15 minutes. Majorelle Garden, the Yves Saint Laurent Museum and the Cyber Parc are all a 15 minute walk. For the medina and Jemaa el-Fna, allow 10 minutes by petit taxi (small beige taxi)."
     },
     "airbnbUrl": "https://www.airbnb.fr/rooms/1763110562056679873",
     "capacite": {
@@ -1602,7 +1602,7 @@
         },
         "texte": {
           "fr": "Le salon de thé de Guéliz : macarons, mille-feuille et pâtisseries marocaines aux amandes.",
-          "en": "Guéliz’s tea room: macarons, mille-feuille and Moroccan almond pastries."
+          "en": "Guéliz's tea room: macarons, mille-feuille and Moroccan almond pastries."
         },
         "carte": "https://www.google.com/maps/search/?api=1&query=P%C3%A2tisserie%20Amandine%2C%20Marrakech"
       },
@@ -1762,7 +1762,7 @@
         },
         "texte": {
           "fr": "L'œuvre du couturier, des expositions temporaires et une belle librairie, à deux pas de Majorelle.",
-          "en": "The designer’s work, temporary exhibitions and a lovely bookshop, next door to Majorelle."
+          "en": "The designer's work, temporary exhibitions and a lovely bookshop, next door to Majorelle."
         },
         "temps": {
           "fr": "15 min à pied",
@@ -1894,7 +1894,7 @@
         },
         "r": {
           "fr": "La gare est à 15 minutes à pied. Pour la médina et Jemaa el-Fna, les petits taxis beiges se prennent dans la rue, à quelques pas de l'immeuble : comptez 10 minutes. L'aéroport est à 15 minutes en voiture.",
-          "en": "The train station is a 15 minute walk. For the medina and Jemaa el-Fna, small beige taxis can be hailed in the street, a few steps from the building: allow 10 minutes. The airport is 15 minutes by car."
+          "en": "The train station is a 15 minute walk. For the medina and Jemaa el-Fna, you can hail a petit taxi in the street, a few steps from the building: allow 10 minutes. The airport is 15 minutes by car."
         }
       },
       {
@@ -1914,7 +1914,7 @@
         },
         "r": {
           "fr": "Ni fête, ni événement, ni animaux. L'immeuble est habité : calme à partir de 23 h. Seuls les voyageurs inscrits sur la réservation entrent dans le logement, 3 au plus.",
-          "en": "No parties, no events, no pets. People live in the building: quiet from 11 pm. Only the guests on the booking may enter the flat, 3 at most."
+          "en": "No parties, no events, no pets. People live in the building: quiet from 11 pm. Only the guests on the booking may enter the studio, 3 at most."
         }
       },
       {
@@ -1924,7 +1924,7 @@
         },
         "r": {
           "fr": "Chez Amal, à Guéliz, une association qui forme des femmes à la cuisine : tajines du jour et couscous du vendredi (réservez), le midi du lundi au samedi. Pour les douceurs, la Pâtisserie Al Jawda vend près de deux cents pâtisseries marocaines au poids. Les deux se rejoignent à pied depuis le studio.",
-          "en": "At Amal, in Gueliz, a charity that trains women as cooks: daily tagines and Friday couscous (book ahead), at lunchtime Monday to Saturday. For something sweet, Pâtisserie Al Jawda sells nearly two hundred Moroccan pastries by weight. Both are within walking distance of the studio."
+          "en": "At Amal, in Guéliz, a charity that trains women as cooks: daily tagines and Friday couscous (book ahead), at lunchtime Monday to Saturday. For something sweet, Pâtisserie Al Jawda sells nearly two hundred Moroccan pastries by weight. Both are within walking distance of the studio."
         }
       },
       {

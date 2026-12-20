@@ -17,8 +17,10 @@ const carte = "shrink-0 w-[82%] snap-start md:w-auto rounded-2xl bg-white p-6 fl
 // puis ce que le voyageur cherche (capacité, équipements, quartier, adresses, FAQ).
 export default function PageLogement({ l, lang }: { l: Logement; lang: Lang }) {
   const t = TEXTES[lang];
+  const maintenant = new Date();
   const prix = prixDepuis(l.slug);
-  const prixVisible = prix && prixAJour(prix.releveLe, new Date()) ? prix : undefined;
+  // Prix périmé : ni phrase de prix ni offre dans les données Google (Ruling 22).
+  const prixVisible = prix && prixAJour(prix.releveLe, maintenant) ? prix : undefined;
   const note = noteAffichable(l.slug);
   // Sous 4,8 : le nombre d'avis seul, jamais la note.
   const nbAvis = note ? undefined : nombreAvis(l.slug);
@@ -28,14 +30,19 @@ export default function PageLogement({ l, lang }: { l: Logement; lang: Lang }) {
 
   return (
     <div className="min-h-svh bg-white">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdSur(jsonLdLogement(l, lang)) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdSur(jsonLdLogement(l, lang, undefined, maintenant)) }} />
       <Navbar lienAudit="/#simulateur" lang={lang} autreLangue={autreLangue} />
       <main lang={lang}>
         <section className="bg-nomad-black text-white pt-[140px] pb-16 md:pb-24">
           <div className="container mx-auto px-6">
             <nav aria-label={t.filAriane} className="text-sm text-white/60">
-              <Link href="/" className="hover:text-white transition-colors">{t.accueil}</Link>
-              <span aria-hidden="true"> / </span>
+              {/* EN : le fil part de Stay, l'accueil du site est la page propriétaires en français. */}
+              {lang === "fr" && (
+                <>
+                  <Link href="/" className="hover:text-white transition-colors">{TEXTES.fr.accueil}</Link>
+                  <span aria-hidden="true"> / </span>
+                </>
+              )}
               <Link href={hubChemin(lang)} className="hover:text-white transition-colors">{t.sejourner}</Link>
               <span aria-hidden="true"> / </span>
               <span>{nomCourt(l, lang)}</span>

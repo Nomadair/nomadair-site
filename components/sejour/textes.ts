@@ -14,7 +14,7 @@ const NOMS: Record<string, { fr: string; en: string }> = {
   "blanc-mesnil": { fr: "Le Blanc-Mesnil", en: "Le Blanc-Mesnil" },
   "la-casita-saint-ouen": { fr: "La Casita, Saint-Ouen", en: "La Casita, Saint-Ouen" },
   "menara-garden-marrakech": { fr: "Menara Garden, Marrakech", en: "Menara Garden, Marrakech" },
-  "studio-gueliz-marrakech": { fr: "Studio Guéliz, Marrakech", en: "Gueliz studio, Marrakech" },
+  "studio-gueliz-marrakech": { fr: "Studio Guéliz, Marrakech", en: "Guéliz studio, Marrakech" },
 };
 export const nomCourt = (l: Logement, lang: Lang) => NOMS[l.slug]?.[lang] ?? l.ville[lang];
 
@@ -57,7 +57,7 @@ export const TEXTES = {
         : `À partir de ${p.montant} DH la nuit (environ ${p.euros} €), frais compris`,
     releve: (iso: string) => `Prix relevé sur Airbnb le ${dateReleve(iso, "fr")}`,
     bouton: "Voir les disponibilités sur Airbnb",
-    note: (n: { note: number; avis: number }) => `★ ${n.note.toFixed(1).replace(".", ",")} · ${n.avis} avis`,
+    note: (n: { note: number; avis: number }) => `★ ${n.note.toFixed(1).replace(".", ",")} · ${n.avis} avis sur Airbnb`,
     nombreAvis: (n: number) => `${n} avis sur Airbnb`,
     capacite: (c: Logement["capacite"]) =>
       [
@@ -77,17 +77,16 @@ export const TEXTES = {
     autres: "Nos autres logements",
   },
   en: {
-    accueil: "Home",
     sejourner: "Stay",
     filAriane: "Breadcrumb",
     hub: {
       titre: "Airbnb stays near Paris and in Marrakech · NomadAir",
       description:
-        "Four homes run by NomadAir, to book on Airbnb: Saint-Ouen and Le Blanc-Mesnil near Paris, Gueliz and Menara in Marrakech.",
+        "Four homes run by NomadAir, to book on Airbnb: Saint-Ouen and Le Blanc-Mesnil near Paris, Guéliz and Menara in Marrakech.",
       h1: "Stay with NomadAir",
       intro:
-        "Four homes we run, near Paris and in Marrakech. You book on Airbnb. We stay reachable for your whole stay.",
-      voir: "See the home",
+        "Four homes we run, near Paris and in Marrakech. You book on Airbnb. We are on hand throughout your stay.",
+      voir: "View this home",
       reserverTitre: "How to book",
       reserver: [
         "You pick a home here, then you book on Airbnb.",
@@ -101,7 +100,7 @@ export const TEXTES = {
         : `From ${p.montant} MAD a night (about €${p.euros}), fees included`,
     releve: (iso: string) => `Price checked on Airbnb on ${dateReleve(iso, "en")}`,
     bouton: "Check availability on Airbnb",
-    note: (n: { note: number; avis: number }) => `★ ${n.note.toFixed(1)} · ${pluriel(n.avis, "review", "reviews")}`,
+    note: (n: { note: number; avis: number }) => `★ ${n.note.toFixed(1)} · ${pluriel(n.avis, "review", "reviews")} on Airbnb`,
     nombreAvis: (n: number) => `${pluriel(n, "review", "reviews")} on Airbnb`,
     capacite: (c: Logement["capacite"]) =>
       [
@@ -111,10 +110,10 @@ export const TEXTES = {
         pluriel(c.sdb, "bathroom", "bathrooms"),
       ].join(" · "),
     photos: "Photos of the home",
-    equipements: "In the home",
+    equipements: "Amenities",
     quartier: "The neighbourhood",
     restos: "Where to eat",
-    balades: "Around you",
+    balades: "Things to see nearby",
     carte: "See on the map",
     avis: "What guests say",
     faq: "Your questions",

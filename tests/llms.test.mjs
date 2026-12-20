@@ -1,9 +1,9 @@
 // llms.txt : la section « Séjourner chez NomadAir » est générée depuis les données du site.
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { readFileSync, existsSync, statSync } from "node:fs";
 import { LOGEMENTS } from "../lib/logements.ts";
-import { prixDepuis } from "../lib/vitrine.ts";
+import { prixDepuis, prixAJour } from "../lib/vitrine.ts";
 import prixJson from "../lib/prix.json" with { type: "json" };
 import { sectionSejourner, appliquerSection, versionSuffisante, TITRE } from "../scripts/generer-llms.mjs";
 
@@ -17,6 +17,10 @@ const sectionPublique = () => {
 const dernierReleve = Object.values(prixJson).map((p) => p.releveLe).sort().at(-1);
 const JOUR = new Date(new Date(`${dernierReleve}T00:00:00Z`).getTime() + 86_400_000);
 const LOIN = new Date("2100-01-01T00:00:00Z");
+// Date du build (prebuild écrit llms.txt juste avant) : heure d'écriture de out/, sinon maintenant.
+// Ruling 22 : les tests suivent prixAJour à cette date, un prix périmé ne bloque jamais le déploiement.
+const SORTIE = new URL("../out/index.html", import.meta.url);
+const DATE_BUILD = existsSync(SORTIE) ? statSync(SORTIE).mtime : new Date();
 
 test("la section publiée contient une ligne par logement, FR et EN, plus le hub", () => {
   const s = sectionPublique();
@@ -32,15 +36,19 @@ test("la section publiée contient une ligne par logement, FR et EN, plus le hub
   }
 });
 
-test("les prix publiés sont ceux de lib/prix.json, avec la date du relevé", () => {
+test("les prix publiés sont ceux de lib/prix.json, avec la date du relevé ; périmés, ils sont absents", () => {
   const s = sectionPublique();
   for (const l of LOGEMENTS) {
     const p = prixDepuis(l.slug);
     const ligne = s.split("\n").find((x) => x.includes(`/sejourner/${l.slug})`));
     const [a, m, j] = p.releveLe.split("-");
     const attendu = p.devise === "EUR" ? `À partir de ${p.montant} € la nuit` : `À partir de ${p.montant} DH la nuit (environ ${p.euros} €)`;
-    assert.ok(ligne.includes(attendu), `${l.slug} : prix`);
-    assert.ok(ligne.includes(`relevé le ${j}/${m}/${a}`), `${l.slug} : date`);
+    if (prixAJour(p.releveLe, DATE_BUILD)) {
+      assert.ok(ligne.includes(attendu), `${l.slug} : prix`);
+      assert.ok(ligne.includes(`relevé le ${j}/${m}/${a}`), `${l.slug} : date`);
+    } else {
+      assert.ok(!ligne.includes("À partir de") && !ligne.includes("relevé le"), `${l.slug} : prix périmé publié`);
+    }
   }
 });
 
@@ -70,8 +78,8 @@ test("appliquerSection ne touche que la section, du titre au prochain titre ou �
   assert.throws(() => appliquerSection("sans la section", JOUR), /introuvable/);
 });
 
-test("le fichier publié est celui que la génération produit", () => {
-  assert.equal(appliquerSection(llms, JOUR), llms);
+test("le fichier publié est celui que la génération produit à la date du build", () => {
+  assert.equal(appliquerSection(llms, DATE_BUILD), llms);
   assert.ok(!llms.includes("<!--"), "repère HTML dans llms.txt");
 });
 
@@ -81,4 +89,10 @@ test("versionSuffisante : Node 20 refusé, 22.18 et plus acceptés", () => {
   assert.equal(versionSuffisante("22.18.0"), true);
   assert.equal(versionSuffisante("22.23.4"), true);
   assert.equal(versionSuffisante("24.0.0"), true);
+});
+
+test("publication : build puis tests, et un nouveau build chaque lundi pour retirer les prix périmés", () => {
+  const wf = readFileSync(new URL("../.github/workflows/deploy.yml", import.meta.url), "utf8");
+  assert.match(wf, /\n  schedule:\n    - cron: "0 6 \* \* 1"\n/);
+  assert.ok(wf.indexOf("npm run build") < wf.indexOf("npm test"), "les tests doivent suivre le build");
 });

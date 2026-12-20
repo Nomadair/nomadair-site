@@ -51,15 +51,28 @@ test("containsPlace : Accommodation avec capacité, chambres, équipements", () 
   assert.equal(p.amenityFeature[0].value, true);
 });
 
-test("offre : prix et devise réels, url Airbnb", () => {
+// Dates injectées : le lendemain du relevé (prix à jour) et bien plus tard (prix périmé).
+const lendemain = (l) => new Date(new Date(`${prixDepuis(l.slug).releveLe}T00:00:00Z`).getTime() + 86_400_000);
+const LOIN = new Date("2100-01-01T00:00:00Z");
+
+test("offre : prix et devise réels, url Airbnb (prix à jour)", () => {
   for (const l of LOGEMENTS) {
-    const r = jsonLdLogement(l, "fr")[0];
+    const r = jsonLdLogement(l, "fr", undefined, lendemain(l))[0];
     assert.ok(!("offers" in r) && !("provider" in r));
     assert.equal(r.makesOffer.url, l.airbnbUrl);
     assert.equal(r.makesOffer.priceSpecification.minPrice, prixDepuis(l.slug).montant);
     assert.equal(r.makesOffer.priceSpecification.priceCurrency, prixDepuis(l.slug).devise);
   }
-  assert.ok(["EUR", "MAD"].includes(jsonLdLogement(menara, "fr")[0].makesOffer.priceSpecification.priceCurrency));
+  assert.ok(["EUR", "MAD"].includes(jsonLdLogement(menara, "fr", undefined, lendemain(menara))[0].makesOffer.priceSpecification.priceCurrency));
+});
+
+test("offre : absente quand le prix est périmé ou daté dans le futur (Ruling 22)", () => {
+  for (const l of LOGEMENTS) {
+    for (const lang of ["fr", "en"]) {
+      assert.ok(!("makesOffer" in jsonLdLogement(l, lang, undefined, LOIN)[0]), `${l.slug} ${lang} : offre périmée publiée`);
+      assert.ok(!("makesOffer" in jsonLdLogement(l, lang, undefined, new Date("2000-01-01"))[0]), `${l.slug} ${lang} : relevé futur`);
+    }
+  }
 });
 
 test("identifier = identifiant de l'annonce Airbnb", () => {
@@ -108,12 +121,18 @@ test("FAQPage : questions dans la langue demandée", () => {
   }
 });
 
-test("BreadcrumbList : accueil > hub > logement, URL de la langue", () => {
-  const b = jsonLdLogement(casita, "en")[1].itemListElement;
-  assert.deepEqual(b.map((x) => x.position), [1, 2, 3]);
-  assert.equal(b[1].item, "https://nomadair.co/en/stay");
-  assert.equal(b[2].item, "https://nomadair.co/en/stay/la-casita-saint-ouen");
-  assert.equal(jsonLdLogement(casita, "fr")[1].itemListElement[1].item, "https://nomadair.co/sejourner");
+test("BreadcrumbList : FR accueil > Séjourner > logement ; EN part de Stay (pas d'accueil propriétaires français)", () => {
+  const fr = jsonLdLogement(casita, "fr")[1].itemListElement;
+  assert.deepEqual(fr.map((x) => x.position), [1, 2, 3]);
+  assert.deepEqual(fr.map((x) => x.name), ["Accueil", "Séjourner", casita.titre.fr]);
+  assert.equal(fr[0].item, "https://nomadair.co");
+  assert.equal(fr[1].item, "https://nomadair.co/sejourner");
+  const en = jsonLdLogement(casita, "en")[1].itemListElement;
+  assert.deepEqual(en.map((x) => x.position), [1, 2]);
+  assert.deepEqual(en.map((x) => x.name), ["Stay", casita.titre.en]);
+  assert.equal(en[0].item, "https://nomadair.co/en/stay");
+  assert.equal(en[1].item, "https://nomadair.co/en/stay/la-casita-saint-ouen");
+  assert.ok(!JSON.stringify(en).includes('"Home"'));
 });
 
 test("jsonLdSejourner : ItemList de 4 logements + BreadcrumbList", () => {
@@ -125,4 +144,9 @@ test("jsonLdSejourner : ItemList de 4 logements + BreadcrumbList", () => {
   assert.equal(liste.itemListElement[0].url, `https://nomadair.co/sejourner/${LOGEMENTS[0].slug}`);
   assert.equal(jsonLdSejourner("en")[0].itemListElement[0].url, `https://nomadair.co/en/stay/${LOGEMENTS[0].slug}`);
   assert.equal(fil["@type"], "BreadcrumbList");
+  assert.deepEqual(fil.itemListElement.map((x) => x.name), ["Accueil", "Séjourner"]);
+  // EN : le hub est le début du fil, une liste d'un seul élément n'apporte rien à Google.
+  const en = jsonLdSejourner("en");
+  assert.equal(en.length, 1);
+  assert.equal(en[0]["@type"], "ItemList");
 });

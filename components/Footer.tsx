@@ -87,7 +87,7 @@ const FooterEn = () => (
         <a href="/confidentialite" hrefLang="fr" lang="fr" className="underline underline-offset-4 hover:text-white transition-colors">
           Privacy
         </a>{" "}
-        (in French)
+        (in French) · <GererCookies lang="en" />
       </p>
     </div>
   </footer>

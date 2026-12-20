@@ -21,8 +21,12 @@ export default function AccueilSejour({ lang }: { lang: Lang }) {
         <section className="bg-nomad-black text-white pt-[140px] pb-20 md:pb-28">
           <div className="container mx-auto px-6">
             <nav aria-label={t.filAriane} className="text-sm text-white/60">
-              <Link href="/" className="hover:text-white transition-colors">{t.accueil}</Link>
-              <span aria-hidden="true"> / </span>
+              {lang === "fr" && (
+                <>
+                  <Link href="/" className="hover:text-white transition-colors">{TEXTES.fr.accueil}</Link>
+                  <span aria-hidden="true"> / </span>
+                </>
+              )}
               <span>{t.sejourner}</span>
             </nav>
             <h1 className="mt-6 text-white font-medium text-[2.5rem] md:text-7xl tracking-[-0.04em] leading-[0.95] max-w-4xl">

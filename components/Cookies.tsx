@@ -2,13 +2,16 @@
 
 import { useEffect, useState } from "react";
 import Script from "next/script";
-import { lireConsentement, enregistrerConsentement, type Choix } from "@/lib/consentement";
+import { usePathname } from "next/navigation";
+import { lireConsentement, enregistrerConsentement, textesBandeau, type Choix } from "@/lib/consentement";
 
 export const EVENEMENT_GERER = "nomadair:gerer-cookies";
 const ID_GA = "G-V2Z38545HP";
 
 // Bandeau de consentement : Google Analytics ne se charge qu'après « Tout accepter ».
+// En anglais sur les pages /en (Ruling 24).
 export default function Cookies() {
+  const t = textesBandeau(usePathname());
   const [choix, setChoix] = useState<Choix | null>(null);
   const [visible, setVisible] = useState(false);
 
@@ -56,10 +59,9 @@ export default function Cookies() {
         >
           <div className="mx-auto max-w-4xl rounded-3xl bg-nomad-black text-white p-6 md:p-8 md:flex md:items-center md:gap-10">
             <div className="md:flex-1">
-              <h2 id="cookies-titre" className="text-white text-lg font-medium">Mesure d'audience</h2>
+              <h2 id="cookies-titre" className="text-white text-lg font-medium">{t.titre}</h2>
               <p id="cookies-texte" className="mt-2 text-[15px] leading-relaxed text-white/75 max-w-[60ch]">
-                Avec votre accord, nous utilisons Google Analytics pour savoir combien de personnes visitent ce
-                site. Rien d'autre. Vous pouvez changer d'avis à tout moment en bas de page.
+                {t.texte}
               </p>
             </div>
             <div className="mt-5 md:mt-0 flex flex-col sm:flex-row gap-3 shrink-0">
@@ -68,14 +70,14 @@ export default function Cookies() {
                 onClick={() => decider("refuse")}
                 className="px-6 py-3.5 rounded-full bg-white/[0.12] text-white font-medium hover:bg-white hover:text-nomad-black transition-colors"
               >
-                Tout refuser
+                {t.refuser}
               </button>
               <button
                 type="button"
                 onClick={() => decider("accepte")}
                 className="px-6 py-3.5 rounded-full bg-white/[0.12] text-white font-medium hover:bg-white hover:text-nomad-black transition-colors"
               >
-                Tout accepter
+                {t.accepter}
               </button>
             </div>
           </div>

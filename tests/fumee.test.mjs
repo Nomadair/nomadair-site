@@ -272,17 +272,27 @@ const texteVisible = (html) =>
     .replace(/\s+/g, " ");
 const attribut = (html, motif) => html.match(motif)?.[1]?.replace(/&#x27;/g, "'").replace(/&amp;/g, "&");
 
+// Ruling 22 : le prix suit prixAJour à la date du build (heure d'écriture de out/), il ne bloque jamais le déploiement.
+import { prixAJour } from "../lib/vitrine.ts";
+const PRIX_JSON = JSON.parse(readFileSync(new URL("../lib/prix.json", import.meta.url), "utf8"));
+const DATE_BUILD = statSync(join(OUT, "sejourner.html")).mtime;
+const prixFrais = (slug) => prixAJour(PRIX_JSON[slug].releveLe, DATE_BUILD);
+const phrasePrixFr = (p) =>
+  p.devise === "EUR" ? `À partir de ${p.montant} € la nuit, frais compris` : `À partir de ${p.montant} DH la nuit (environ ${p.euros} €), frais compris`;
+const phrasePrixEn = (p) =>
+  p.devise === "EUR" ? `From €${p.montant} a night, fees included` : `From ${p.montant} MAD a night (about €${p.euros}), fees included`;
+
 test("Séjourner : l'accueil voyageurs et les 4 pages logement sont publiés", () => {
   assert.ok(existsSync(join(OUT, "sejourner.html")), "sejourner.html manquant");
   for (const l of LOGEMENTS) assert.ok(existsSync(join(OUT, "sejourner", `${l.slug}.html`)), `${l.slug} manquant`);
 });
 
-test("Séjourner : chaque page logement a ses données Google, son lien Airbnb, son prix, son hreflang et un seul h1", () => {
+test("Séjourner : chaque page logement a ses données Google, son lien Airbnb, son hreflang et un seul h1", () => {
+  // Le prix est vérifié à la phrase exacte dans le test « prix en euros, en dirhams… ».
   for (const l of LOGEMENTS) {
     const html = pageDe(`sejourner/${l.slug}`);
     assert.ok(html.includes('"@type":"VacationRental"'), `${l.slug} : VacationRental absent`);
     assert.ok(html.includes(`href="${l.airbnbUrl}"`), `${l.slug} : lien Airbnb absent`);
-    assert.match(texteVisible(html), /à partir de/i, `${l.slug} : « à partir de » absent`);
     // Next écrit « hrefLang » : les noms d'attributs HTML ne tiennent pas compte de la casse.
     assert.match(html, /<link rel="alternate" hreflang="en"/i, `${l.slug} : hreflang en absent`);
     assert.equal(html.split("<h1").length - 1, 1, `${l.slug} : pas exactement un h1`);
@@ -312,16 +322,24 @@ test("Séjourner : canonical, hreflang fr et x-default, titre et description aux
   assert.equal(new Set(titres).size, titres.length, "titres en double");
 });
 
-test("Séjourner : prix en euros, en dirhams avec l'équivalent, date du relevé et bouton Airbnb", () => {
-  const prix = JSON.parse(readFileSync(new URL("../lib/prix.json", import.meta.url), "utf8"));
+test("Séjourner : prix en euros, en dirhams avec l'équivalent, date du relevé et bouton Airbnb (prix périmé : bloc retiré)", () => {
+  const accueil = texteVisible(pageDe("sejourner"));
   for (const l of LOGEMENTS) {
     const html = pageDe(`sejourner/${l.slug}`);
     const texte = texteVisible(html);
-    const p = prix[l.slug];
+    const p = PRIX_JSON[l.slug];
     const [a, m, j] = p.releveLe.split("-");
-    if (p.devise === "EUR") assert.ok(texte.includes(`À partir de ${p.montant} € la nuit, frais compris`), `${l.slug} : prix EUR`);
-    else assert.ok(texte.includes(`À partir de ${p.montant} DH la nuit (environ ${p.euros} €), frais compris`), `${l.slug} : prix MAD`);
-    assert.ok(texte.includes(`Prix relevé sur Airbnb le ${j}/${m}/${a}`), `${l.slug} : date du relevé`);
+    if (prixFrais(l.slug)) {
+      assert.ok(texte.includes(phrasePrixFr(p)), `${l.slug} : prix ${p.devise}`);
+      assert.ok(texte.includes(`Prix relevé sur Airbnb le ${j}/${m}/${a}`), `${l.slug} : date du relevé`);
+      assert.ok(html.includes('"makesOffer"'), `${l.slug} : offre absente des données Google`);
+      assert.ok(accueil.includes(phrasePrixFr(p)), `accueil : prix de ${l.slug} absent`);
+    } else {
+      assert.ok(!texte.includes("À partir de"), `${l.slug} : prix périmé affiché`);
+      assert.ok(!texte.includes("Prix relevé sur Airbnb"), `${l.slug} : date d'un prix périmé affichée`);
+      assert.ok(!html.includes('"makesOffer"'), `${l.slug} : offre périmée dans les données Google`);
+      assert.ok(!accueil.includes(phrasePrixFr(p)), `accueil : prix périmé de ${l.slug} affiché`);
+    }
     assert.ok(texte.includes("Voir les disponibilités sur Airbnb"), `${l.slug} : bouton`);
     assert.match(html, new RegExp(`href="${l.airbnbUrl}" target="_blank" rel="noopener`), `${l.slug} : bouton sans nouvel onglet`);
   }
@@ -333,7 +351,9 @@ test("Séjourner : la note n'apparaît qu'à 4,8 ou plus, la section avis est ma
     const texte = texteVisible(pageDe(`sejourner/${l.slug}`));
     const a = avis[l.slug];
     if (a.note !== null && a.note >= 4.8 && a.nbAvis > 0) {
-      assert.ok(texte.includes(`★ ${a.note.toFixed(1).replace(".", ",")} · ${a.nbAvis} avis`), `${l.slug} : note absente`);
+      assert.ok(texte.includes(`★ ${a.note.toFixed(1).replace(".", ",")} · ${a.nbAvis} avis sur Airbnb`), `${l.slug} : note absente`);
+      const en = texteVisible(pageDe(`en/stay/${l.slug}`));
+      assert.ok(en.includes(`★ ${a.note.toFixed(1)} · ${a.nbAvis} review${a.nbAvis > 1 ? "s" : ""} on Airbnb`), `${l.slug} EN : note absente`);
     } else {
       assert.ok(!texte.includes("★"), `${l.slug} : note affichée sous 4,8`);
       if (a.note !== null) assert.ok(!texte.includes(String(a.note).replace(".", ",")), `${l.slug} : ${a.note} publié`);
@@ -409,7 +429,9 @@ test("Séjourner : sous 4,8, le nombre d'avis s'affiche sans la note (page logem
       assert.ok(!texte.includes("★"), `${l.slug} : note affichée sous 4,8`);
       assert.ok(accueil.includes(`${n} avis sur Airbnb`), `accueil : nombre d'avis de ${l.slug} absent`);
     } else {
-      assert.ok(!texte.includes("avis sur Airbnb"), `${l.slug} : nombre d'avis affiché à tort`);
+      // Avec la note (4,8 et plus), « avis sur Airbnb » suit l'étoile ; sans avis, rien.
+      const horsNote = texte.replace(/★ \d,\d · \d+ avis sur Airbnb/g, "");
+      assert.ok(!horsNote.includes("avis sur Airbnb"), `${l.slug} : nombre d'avis affiché à tort`);
     }
   }
   assert.ok(nbAvisAttendu("blanc-mesnil") !== undefined, "Blanc-Mesnil doit être couvert par ce test");
@@ -472,8 +494,12 @@ test("Stay (EN) : contenu anglais, <main lang=\"en\">, canonical, hreflang fr/en
     const h = hreflangs(html);
     const texte = texteVisible(html);
     assert.ok(html.includes('<main lang="en"'), `${chemin} : <main lang="en"> absent`);
-    assert.match(texte, /From (€\d+|\d+ MAD)/, `${chemin} : « From » absent`);
-    assert.match(texte, /a night/, `${chemin} : « night » absent`);
+    if (prixFrais(l.slug)) assert.ok(texte.includes(phrasePrixEn(PRIX_JSON[l.slug])), `${chemin} : prix absent`);
+    else {
+      assert.ok(!texte.includes("a night"), `${chemin} : prix périmé affiché`);
+      assert.ok(!texte.includes("Price checked on Airbnb"), `${chemin} : date d'un prix périmé affichée`);
+      assert.ok(!html.includes('"makesOffer"'), `${chemin} : offre périmée dans les données Google`);
+    }
     assert.ok(html.includes(`<link rel="canonical" href="https://nomadair.co/${chemin}"`), `${chemin} : canonical`);
     assert.ok(h.includes(`hreflang="fr" href="https://nomadair.co/sejourner/${l.slug}"`), `${chemin} : hreflang fr`);
     assert.ok(h.includes(`hreflang="en" href="https://nomadair.co/${chemin}"`), `${chemin} : hreflang en`);
@@ -735,4 +761,109 @@ test("aucun fichier publié ne contient un mot de passe wifi des livrets, hors c
     for (const s of secrets) if (s.formes.some((forme) => contenu.includes(forme))) touches.push(`${f.replace(OUT, "out/")} (bien ${s.slug})`);
   }
   assert.deepEqual(touches, [], "mot de passe wifi présent en clair dans out/ (valeur non affichée)");
+});
+
+// ---- Revue finale (Rulings 23 à 25) ----
+import vm from "node:vm";
+import { SCRIPT_BARRE_FINALE } from "../lib/barre-finale.ts";
+
+// Exécute le script de la page 404 avec une fausse adresse ; renvoie l'adresse de redirection (ou null).
+function redirection(pathname, search = "", hash = "") {
+  let cible = null;
+  const location = { pathname, search, hash, replace: (u) => (cible = u) };
+  vm.runInNewContext(SCRIPT_BARRE_FINALE, { location });
+  return cible;
+}
+
+test("404 : une adresse à barre finale renvoie vers la même sans barre (Ruling 23)", () => {
+  assert.equal(redirection("/blog/"), "/blog");
+  assert.equal(redirection("/sejourner/la-casita-saint-ouen/", "?a=1", "#faq"), "/sejourner/la-casita-saint-ouen?a=1#faq");
+  assert.equal(redirection("/en/stay//"), "/en/stay");
+  assert.equal(redirection("/"), null, "la racine ne bouge pas");
+  assert.equal(redirection("//"), null, "pas de redirection vers une adresse vide");
+  assert.equal(redirection("/page-inconnue"), null, "une vraie 404 reste une 404");
+});
+
+test("404 : la page publiée porte le script de redirection et garde son message", () => {
+  const html = readFileSync(join(OUT, "404.html"), "utf8");
+  assert.ok(html.includes(SCRIPT_BARRE_FINALE), "script de redirection absent de out/404.html");
+  assert.ok(html.includes("location.replace"));
+  assert.ok(texteVisible(html).includes("Cette page n'existe pas."), "message 404 absent");
+});
+
+const filAriane = (html) => html.match(/<nav aria-label="(?:Breadcrumb|Fil d&#x27;Ariane|Fil d'Ariane)"[^>]*>([\s\S]*?)<\/nav>/)?.[1];
+
+test("fil d'Ariane : FR part de l'accueil, EN part de Stay sans lien vers l'accueil propriétaires (Ruling 25)", () => {
+  for (const l of LOGEMENTS) {
+    const fr = filAriane(pageDe(`sejourner/${l.slug}`));
+    assert.ok(fr && fr.includes('href="/"') && texteVisible(fr).trim().startsWith("Accueil"), `${l.slug} : fil FR`);
+    const en = filAriane(pageDe(`en/stay/${l.slug}`));
+    assert.ok(en, `${l.slug} : fil EN absent`);
+    assert.ok(!en.includes('href="/"'), `${l.slug} : fil EN mène à l'accueil français`);
+    assert.ok(texteVisible(en).trim().startsWith("Stay"), `${l.slug} : fil EN ne part pas de Stay`);
+    assert.ok(!texteVisible(en).includes("Home"), `${l.slug} : « Home » dans le fil EN`);
+  }
+  const hub = filAriane(pageDe("en/stay"));
+  assert.ok(hub && !hub.includes('href="/"') && texteVisible(hub).trim() === "Stay", "hub EN : fil");
+  assert.ok(filAriane(pageDe("sejourner")).includes('href="/"'), "hub FR : fil sans accueil");
+  for (const chemin of ["en/stay", ...LOGEMENTS.map((l) => `en/stay/${l.slug}`)]) {
+    assert.ok(!pageDe(chemin).includes('"name":"Home"'), `${chemin} : « Home » dans le JSON-LD`);
+  }
+});
+
+test("Stay (EN) : libellés relus, « apartment », Guéliz et petit taxi harmonisés (Ruling 25)", () => {
+  const hub = texteVisible(pageDe("en/stay"));
+  assert.ok(hub.includes("We are on hand throughout your stay."), "intro du hub");
+  assert.ok(hub.includes("View this home"), "lien des cartes");
+  assert.ok(!hub.includes("See the home"));
+  for (const l of LOGEMENTS) {
+    const html = pageDe(`en/stay/${l.slug}`);
+    const texte = texteVisible(html);
+    assert.ok(texte.includes("Amenities") && !texte.includes("In the home"), `${l.slug} : titre équipements`);
+    assert.ok(texte.includes("Things to see nearby") && !texte.includes("Around you"), `${l.slug} : titre balades`);
+    for (const t of [texte, titreDe(html)]) {
+      assert.ok(!/\bflats?\b/i.test(t), `${l.slug} : « flat » publié`);
+      assert.ok(!/Gueliz/.test(t), `${l.slug} : « Gueliz » sans accent`);
+      assert.ok(!t.includes("’"), `${l.slug} : apostrophe typographique en anglais`);
+      assert.ok(!/small beige taxis? (can|wait)/i.test(t), `${l.slug} : « small beige taxi » hors première mention`);
+    }
+    const petit = texte.indexOf("petit taxi");
+    if (petit !== -1) {
+      assert.ok(texte.slice(petit).startsWith("petit taxi (small beige taxi)"), `${l.slug} : la première mention de « petit taxi » n'est pas expliquée`);
+      assert.equal(texte.split("(small beige taxi)").length - 1, 1, `${l.slug} : explication répétée`);
+    }
+  }
+  assert.equal(titreDe(pageDe("en/stay/la-casita-saint-ouen")), "La Casita: Saint-Ouen apartment, 5 min walk to Paris");
+  const gueliz = attribut(pageDe("en/stay/studio-gueliz-marrakech"), /<meta name="description" content="([^"]*)"/);
+  assert.ok(gueliz.endsWith("For a couple or a solo traveller."), "description Guéliz");
+  for (const l of LOGEMENTS) {
+    const d = attribut(pageDe(`en/stay/${l.slug}`), /<meta name="description" content="([^"]*)"/);
+    assert.ok(!/\bflats?\b|Gueliz/.test(d), `${l.slug} : description EN`);
+  }
+  const bm = texteVisible(pageDe("en/stay/blanc-mesnil"));
+  assert.ok(bm.includes("the Le Bourget exhibition centre") && !bm.includes("trade shows 5"), "Le Bourget");
+  assert.ok(bm.includes("Drive in and forget about parking."), "FAQ parking");
+});
+
+test("bandeau cookies : textes anglais sur /en, français ailleurs, et lien pour changer d'avis en anglais (Ruling 24)", async () => {
+  const { textesBandeau } = await import("../lib/consentement.ts");
+  const en = textesBandeau("/en/stay/blanc-mesnil");
+  assert.deepEqual(textesBandeau("/en/stay"), en);
+  assert.deepEqual(textesBandeau("/en"), en);
+  const fr = textesBandeau("/sejourner");
+  assert.deepEqual(textesBandeau("/"), fr);
+  assert.deepEqual(textesBandeau(null), fr);
+  assert.deepEqual(textesBandeau("/enfants"), fr, "/enfants n'est pas une page anglaise");
+  assert.equal(fr.accepter, "Tout accepter");
+  assert.equal(fr.refuser, "Tout refuser");
+  assert.equal(en.accepter, "Accept all");
+  assert.equal(en.refuser, "Reject all");
+  assert.match(en.texte, /Google Analytics/);
+  for (const t of Object.values(en)) {
+    assert.ok(!/[—–!]/.test(t), `« ${t} » : ponctuation interdite`);
+    assert.ok(!/[àâçéèêëîïôûù]/i.test(t), `« ${t} » : texte anglais attendu`);
+  }
+  const source = readFileSync(new URL("../components/Cookies.tsx", import.meta.url), "utf8");
+  assert.ok(source.includes("usePathname") && source.includes("textesBandeau"), "le bandeau ne suit pas la langue de la page");
+  for (const l of LOGEMENTS) assert.ok(texteVisible(pageDe(`en/stay/${l.slug}`)).includes("Manage cookies"), `${l.slug} : lien cookies EN absent`);
 });

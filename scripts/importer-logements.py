@@ -56,6 +56,18 @@ def sans_urls(v):
     return v
 
 
+def harmoniser_anglais(v):
+    """Textes anglais d'une seule voix (Ruling 25) : « Guéliz » partout, apostrophes droites.
+    Touche aussi les restaurants et balades venus des fiches quartier/ville, sans modifier ces sources."""
+    if isinstance(v, dict):
+        if set(v) == {"fr", "en"} and isinstance(v["en"], str):
+            return {"fr": v["fr"], "en": v["en"].replace("Gueliz", "Guéliz").replace("’", "'")}
+        return {k: harmoniser_anglais(x) for k, x in v.items()}
+    if isinstance(v, list):
+        return [harmoniser_anglais(x) for x in v]
+    return v
+
+
 def verifier(logements, livrets):
     texte = json.dumps(sans_urls(logements), ensure_ascii=False)
     bas = texte.lower()
@@ -144,6 +156,7 @@ def main():
             "faq": ed["faq"],
             "geo": {"lat": round(ed["geo"]["lat"], 2), "lng": round(ed["geo"]["lng"], 2)},
         })
+    logements = harmoniser_anglais(logements)
     verifier(logements, livrets)
     SORTIE.write_text(json.dumps(logements, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     for slug, fichiers in choix_photos.items():

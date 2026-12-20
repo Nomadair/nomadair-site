@@ -1,7 +1,7 @@
 // Données structurées schema.org (JSON-LD) des logements de l'espace « Séjourner ».
 // Module pur : les pages l'intègrent dans une balise <script type="application/ld+json">.
 import { LOGEMENTS, type Logement } from "./logements.ts";
-import { prixDepuis, noteAffichable, avisCites, type AvisLogement } from "./vitrine.ts";
+import { prixDepuis, prixAJour, noteAffichable, avisCites, type AvisLogement } from "./vitrine.ts";
 
 type Lang = "fr" | "en";
 type Objet = Record<string, unknown>;
@@ -23,9 +23,11 @@ function region(l: Logement): string {
   return l.pays === "MA" ? "Marrakech-Safi" : "Île-de-France";
 }
 
+// FR : Accueil > Séjourner > logement. EN : le fil part de Stay, l'accueil du site est la page
+// propriétaires en français (Ruling 25).
 function filAriane(lang: Lang, fin?: { nom: string; url: string }): Objet {
   const elements = [
-    { nom: lang === "fr" ? "Accueil" : "Home", url: SITE },
+    ...(lang === "fr" ? [{ nom: "Accueil", url: SITE }] : []),
     { nom: lang === "fr" ? "Séjourner" : "Stay", url: hub(lang) },
     ...(fin ? [fin] : []),
   ];
@@ -45,8 +47,11 @@ export function jsonLdLogement(
   l: Logement,
   lang: Lang,
   avisDonnees?: Record<string, AvisLogement>,
+  aujourdHui: Date = new Date(),
 ): object[] {
-  const prix = prixDepuis(l.slug);
+  // Prix périmé (plus de 21 jours) ou daté dans le futur : pas d'offre publiée (Ruling 22).
+  const releve = prixDepuis(l.slug);
+  const prix = releve && prixAJour(releve.releveLe, aujourdHui) ? releve : undefined;
   const note = noteAffichable(l.slug, avisDonnees);
   const cites = avisCites(l.slug, avisDonnees);
 
@@ -132,5 +137,6 @@ export function jsonLdSejourner(lang: Lang): object[] {
       url: url(l.slug, lang),
     })),
   };
-  return [liste, filAriane(lang)];
+  // EN : le fil se réduirait à « Stay », sans intérêt pour Google.
+  return lang === "fr" ? [liste, filAriane(lang)] : [liste];
 }
