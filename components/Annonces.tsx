@@ -50,9 +50,9 @@ const Annonces = () => {
               href={a.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="group flex items-center gap-5 md:gap-7 rounded-3xl bg-[#F5F6F7] p-4 md:p-5 pr-6 hover:bg-nomad-black hover:text-white transition-colors duration-300"
+              className="group flex items-center gap-5 md:gap-6 rounded-3xl bg-nomad-blue text-nomad-black p-4 md:p-5 hover:bg-nomad-black hover:text-white transition-colors duration-300"
             >
-              <div className="h-24 w-24 md:h-32 md:w-32 shrink-0 overflow-hidden rounded-2xl">
+              <div className="h-28 w-28 md:h-36 md:w-36 shrink-0 overflow-hidden rounded-2xl">
                 <img
                   src={a.image}
                   alt={`Annonce Airbnb ${a.titre}, ${a.ville}`}
@@ -63,16 +63,16 @@ const Annonces = () => {
                 />
               </div>
               <div className="min-w-0 flex-1">
-                <p className="text-sm text-nomad-black/65 group-hover:text-white/50">{a.ville}</p>
-                <h3 className="mt-1 text-xl md:text-2xl font-medium tracking-[-0.02em] leading-tight">
+                <p className="text-sm text-nomad-black/70 group-hover:text-white/60">{a.ville}</p>
+                <h3 className="mt-1 text-xl md:text-2xl font-medium tracking-[-0.02em] leading-tight group-hover:text-white">
                   {a.titre}
                 </h3>
-                <p className="mt-2 text-sm md:text-base text-nomad-black/65 group-hover:text-white/50">{a.detail}</p>
+                <p className="mt-1.5 text-sm md:text-base text-nomad-black/70 group-hover:text-white/60">{a.detail}</p>
+                <span className="mt-3 inline-flex items-center gap-2 rounded-full bg-nomad-black text-white px-4 py-2 text-sm font-medium group-hover:bg-white group-hover:text-nomad-black transition-colors duration-300">
+                  <img src="/logos/outils/airbnb.svg" alt="" className="h-4 w-4 brightness-0 invert group-hover:invert-0" />
+                  Voir sur Airbnb
+                </span>
               </div>
-              <span className="hidden sm:inline-flex shrink-0 items-center gap-2 rounded-full bg-[#D70466] text-white px-4 py-2 text-sm font-medium">
-                <img src="/logos/outils/airbnb.svg" alt="" className="h-4 w-4 brightness-0 invert" />
-                Voir sur Airbnb
-              </span>
             </a>
           ))}
         </div>
