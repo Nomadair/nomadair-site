@@ -900,3 +900,16 @@ test("accueil : la section « Nos annonces » montre les 4 logements, chacun ave
   }
   assert.equal((section.match(/airbnb\.fr\/rooms\//g) || []).length, LOGEMENTS.length, "nombre de cartes");
 });
+
+test("accueil : « En France et au Maroc » lie chaque logement géré à sa page, et la fiche JSON-LD les liste", () => {
+  const html = page();
+  const section = html.match(/<section[^>]*id="destinations"[\s\S]*?<\/section>/)?.[0];
+  assert.ok(section, "section destinations absente");
+  for (const l of LOGEMENTS) assert.ok(section.includes(`href="/sejourner/${l.slug}"`), `${l.slug} : pas de lien vers sa page`);
+  for (const zone of ["Paris et Île-de-France", "Marrakech", "Tanger", "Corse"]) assert.ok(section.includes(zone), zone);
+  const blocs = [...html.matchAll(/<script type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)].flatMap((m) => [JSON.parse(m[1])].flat());
+  const liste = blocs.find((b) => b["@type"] === "ItemList");
+  assert.ok(liste, "ItemList des logements gérés absente de l'accueil");
+  const urls = liste.itemListElement.map((e) => e.url);
+  for (const l of LOGEMENTS) assert.ok(urls.includes(`https://nomadair.co/sejourner/${l.slug}`), `${l.slug} absent de l'ItemList`);
+});
