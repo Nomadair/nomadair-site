@@ -270,6 +270,8 @@ const texteVisible = (html) =>
     .replace(/&quot;/g, '"')
     .replace(/&amp;/g, "&")
     .replace(/\s+/g, " ");
+// Les avis cités sont la parole des voyageurs : les règles de style ne s'y appliquent pas (Ruling 28).
+const sansAvis = (html) => html.replace(/<section[^>]*data-avis-voyageurs[\s\S]*?<\/section>/, " ");
 const attribut = (html, motif) => html.match(motif)?.[1]?.replace(/&#x27;/g, "'").replace(/&amp;/g, "&");
 
 // Ruling 22 : le prix suit prixAJour à la date du build (heure d'écriture de out/), il ne bloque jamais le déploiement.
@@ -818,7 +820,7 @@ test("Stay (EN) : libellés relus, « apartment », Guéliz et petit taxi harmon
   assert.ok(!hub.includes("See the home"));
   for (const l of LOGEMENTS) {
     const html = pageDe(`en/stay/${l.slug}`);
-    const texte = texteVisible(html);
+    const texte = texteVisible(sansAvis(html));
     assert.ok(texte.includes("Amenities") && !texte.includes("In the home"), `${l.slug} : titre équipements`);
     assert.ok(texte.includes("Things to see nearby") && !texte.includes("Around you"), `${l.slug} : titre balades`);
     for (const t of [texte, titreDe(html)]) {
@@ -866,4 +868,25 @@ test("bandeau cookies : textes anglais sur /en, français ailleurs, et lien pour
   const source = readFileSync(new URL("../components/Cookies.tsx", import.meta.url), "utf8");
   assert.ok(source.includes("usePathname") && source.includes("textesBandeau"), "le bandeau ne suit pas la langue de la page");
   for (const l of LOGEMENTS) assert.ok(texteVisible(pageDe(`en/stay/${l.slug}`)).includes("Manage cookies"), `${l.slug} : lien cookies EN absent`);
+});
+
+test("avis cités : chaque avis validé est publié en FR et en EN, rien pour un logement sans avis", async () => {
+  const { avisCites } = await import("../lib/vitrine.ts");
+  for (const l of LOGEMENTS) {
+    const cites = avisCites(l.slug);
+    for (const [chemin, lang] of [[`sejourner/${l.slug}`, "fr"], [`en/stay/${l.slug}`, "en"]]) {
+      const html = pageDe(chemin);
+      const section = html.match(/<section[^>]*data-avis-voyageurs[\s\S]*?<\/section>/)?.[0];
+      if (cites.length === 0) {
+        assert.equal(section, undefined, `${chemin} : section avis sans avis`);
+        continue;
+      }
+      assert.ok(section, `${chemin} : section avis absente`);
+      const texte = texteVisible(section);
+      for (const a of cites) {
+        assert.ok(texte.includes(a.prenom) && texte.includes(a.mois[lang]), `${chemin} : ${a.prenom} manquant`);
+        assert.ok(texte.includes(a.texte[lang].slice(0, 30)), `${chemin} : texte de ${a.prenom} manquant`);
+      }
+    }
+  }
 });

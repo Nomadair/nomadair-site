@@ -101,8 +101,18 @@ test("aucune citation de lib/avis.json n'est perdue en route", () => {
   for (const l of LOGEMENTS) assert.equal(avisCites(l.slug).length, AVIS[l.slug].cites.length, l.slug);
 });
 
-test("les citations restent vides dans lib/avis.json tant que Kenny ne les a pas validées", () => {
-  for (const l of LOGEMENTS) assert.deepEqual(AVIS[l.slug].cites, [], l.slug);
+// Avis validés par Kenny le 20/12/2026 (NOMADAIR/08_Strategie/seo/2026-12-20-avis-cites-proposition.md).
+// Toute nouvelle citation passe par son oui avant d'entrer ici.
+test("avis cités : seulement des 5 étoiles validés, au plus 3 par logement, rien sans avis Airbnb", () => {
+  for (const l of LOGEMENTS) {
+    const { cites, nbAvis } = AVIS[l.slug];
+    assert.ok(cites.length <= 3, `${l.slug} : plus de 3 citations`);
+    if (nbAvis === 0) assert.deepEqual(cites, [], `${l.slug} : citation sans avis Airbnb`);
+    for (const c of cites) {
+      assert.equal(c.note, 5, `${l.slug} : ${c.prenom}`);
+      assert.ok(c.mois.fr && c.mois.en && c.texte.fr && c.texte.en, `${l.slug} : ${c.prenom} incomplet`);
+    }
+  }
 });
 
 test("nombreAvis : le nombre de commentaires quand il y en a, sinon rien", () => {

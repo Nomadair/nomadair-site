@@ -1,6 +1,137 @@
 {
-  "blanc-mesnil": { "note": 4.68, "nbAvis": 47, "releveLe": "2026-12-20", "cites": [] },
-  "la-casita-saint-ouen": { "note": 4.73, "nbAvis": 33, "releveLe": "2026-12-20", "cites": [] },
-  "menara-garden-marrakech": { "note": null, "nbAvis": 0, "releveLe": "2026-12-20", "cites": [] },
-  "studio-gueliz-marrakech": { "note": 5, "nbAvis": 7, "releveLe": "2026-12-20", "cites": [] }
+  "blanc-mesnil": {
+    "note": 4.68,
+    "nbAvis": 47,
+    "releveLe": "2026-12-20",
+    "cites": [
+      {
+        "prenom": "Valérie",
+        "mois": {
+          "fr": "novembre 2026",
+          "en": "November 2026"
+        },
+        "texte": {
+          "fr": "Le logement est très propre […] et le parking sécurisé est un vrai plus. L'environnement est très calme et la proximité avec le RER permet de gagner facilement Paris.",
+          "en": "The accommodation is very clean and comfortable, and the secure parking is a real plus. The environment is very quiet, and the proximity to the RER makes it easy to get to Paris."
+        },
+        "note": 5
+      },
+      {
+        "prenom": "Agita",
+        "mois": {
+          "fr": "octobre 2026",
+          "en": "October 2026"
+        },
+        "texte": {
+          "fr": "L'entrée dans les lieux sans hôte est très simple et bien expliquée. Le logement est impeccable et le gros point fort est le parking sur place, ce qui nous a vraiment facilité la vie avec la voiture.",
+          "en": "Check-in without the host is very straightforward and well explained. The accommodation is impeccable, and the big highlight is the on-site parking, which really made life easier for us with the car."
+        },
+        "note": 5
+      },
+      {
+        "prenom": "Chris-Ann",
+        "mois": {
+          "fr": "novembre 2026",
+          "en": "November 2026"
+        },
+        "texte": {
+          "fr": "Kenny a une belle maison propre et nous avons hâte de réserver à nouveau chaque année pour notre voyage annuel à Paris.",
+          "en": "Kenny has a beautiful clean home and we look forward to rebooking each year for our yearly travel to Paris."
+        },
+        "note": 5
+      }
+    ]
+  },
+  "la-casita-saint-ouen": {
+    "note": 4.73,
+    "nbAvis": 33,
+    "releveLe": "2026-12-20",
+    "cites": [
+      {
+        "prenom": "Andrijana",
+        "mois": {
+          "fr": "novembre 2026",
+          "en": "November 2026"
+        },
+        "texte": {
+          "fr": "Le logement est excellent et ressemble exactement aux photos. Il est très propre et dispose de tout ce dont vous pourriez avoir besoin.",
+          "en": "The accommodation is excellent and looks exactly like the pictures. It is very clean and has everything you could possibly need."
+        },
+        "note": 5
+      },
+      {
+        "prenom": "Andrian",
+        "mois": {
+          "fr": "décembre 2026",
+          "en": "December 2026"
+        },
+        "texte": {
+          "fr": "Le logement était comme dans un rêve, magnifique et propre. […] La boulangerie en bas de l'immeuble propose d'excellentes pâtisseries et un très bon café.",
+          "en": "The place was like in a dream, beautiful and clean. […] The bakery downstairs has amazing pastries and coffee."
+        },
+        "note": 5
+      },
+      {
+        "prenom": "Claire",
+        "mois": {
+          "fr": "novembre 2026",
+          "en": "November 2026"
+        },
+        "texte": {
+          "fr": "Logement propre, joliment décoré, nombreux commerces pratiques à proximité.",
+          "en": "Clean, nicely decorated, plenty of handy shops nearby."
+        },
+        "note": 5
+      }
+    ]
+  },
+  "menara-garden-marrakech": {
+    "note": null,
+    "nbAvis": 0,
+    "releveLe": "2026-12-20",
+    "cites": []
+  },
+  "studio-gueliz-marrakech": {
+    "note": 5,
+    "nbAvis": 7,
+    "releveLe": "2026-12-20",
+    "cites": [
+      {
+        "prenom": "Sarah",
+        "mois": {
+          "fr": "septembre 2026",
+          "en": "September 2026"
+        },
+        "texte": {
+          "fr": "L'appartement est magnifique, très bien décoré, avec beaucoup de goût. L'ambiance est chaleureuse et très cozy.",
+          "en": "The apartment is beautiful, very well decorated, with great taste. The atmosphere is warm and very cozy."
+        },
+        "note": 5
+      },
+      {
+        "prenom": "Amina",
+        "mois": {
+          "fr": "septembre 2026",
+          "en": "September 2026"
+        },
+        "texte": {
+          "fr": "Le logement était propre, confortable et exactement conforme à la description. L'emplacement était pratique, à distance de marche de tout.",
+          "en": "The place was clean, comfortable, and exactly as described. The location was convenient, walking distance to everything."
+        },
+        "note": 5
+      },
+      {
+        "prenom": "Soma",
+        "mois": {
+          "fr": "octobre 2026",
+          "en": "October 2026"
+        },
+        "texte": {
+          "fr": "Un très bon emplacement. […] Le prix était très intéressant.",
+          "en": "Very good location. […] Price was very good."
+        },
+        "note": 5
+      }
+    ]
+  }
 }

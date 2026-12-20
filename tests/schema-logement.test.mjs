@@ -101,7 +101,7 @@ test("aggregateRating absent sous 4,8, présent à partir de 4,8", () => {
 });
 
 test("review = avis cités, absent quand il n'y en a pas", () => {
-  assert.ok(!("review" in jsonLdLogement(casita, "fr")[0]));
+  assert.ok(!("review" in jsonLdLogement(casita, "fr", avisDonnees(4.9, 30, []))[0]));
   const r = jsonLdLogement(casita, "en", avisDonnees(4.9, 30, [cite]))[0];
   assert.equal(r.review.length, 1);
   assert.equal(r.review[0]["@type"], "Review");

@@ -161,13 +161,13 @@ export default function PageLogement({ l, lang }: { l: Logement; lang: Lang }) {
         </section>
 
         {avis.length > 0 && (
-          <section className="py-20 md:py-28">
+          <section data-avis-voyageurs className="py-20 md:py-28">
             <div className="container mx-auto px-6">
               <h2 className={titreSection}>{t.avis}</h2>
               <ul className="mt-10 grid md:grid-cols-3 gap-4">
                 {avis.map((a) => (
                   <li key={`${a.prenom}-${a.mois.fr}`} className="rounded-2xl bg-[#F5F5F3] p-6">
-                    <p className="text-nomad-black/80 leading-relaxed">« {a.texte[lang]} »</p>
+                    <p className="text-nomad-black/80 leading-relaxed">{lang === "fr" ? `« ${a.texte.fr} »` : `“${a.texte.en}”`}</p>
                     <p className="mt-4 text-sm text-nomad-black/60">
                       {a.prenom} · {a.mois[lang]}
                     </p>
