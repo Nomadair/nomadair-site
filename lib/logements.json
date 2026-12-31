@@ -15,16 +15,16 @@
       "en": "Apartment with free parking in Le Blanc-Mesnil, near Paris"
     },
     "description": {
-      "fr": "Pour 4, avec parking privé gratuit, terrasse et barbecue. Stade de France à 15 min, Le Bourget à 5 min, Villepinte à 20 min en voiture.",
-      "en": "Sleeps 4, with free private parking, a terrace and a barbecue. Stade de France 15 min, Le Bourget 5 min, Villepinte 20 min by car."
+      "fr": "Pour 4, avec parking privé gratuit, terrasse et barbecue. Stade de France à 15 min, Le Bourget à 10 min, Villepinte à 20 min en voiture.",
+      "en": "Sleeps 4, with free private parking, a terrace and a barbecue. Stade de France 15 min, Le Bourget 10 min, Villepinte 20 min by car."
     },
     "h1": {
       "fr": "Un appartement pour 4 avec parking gratuit, au Blanc-Mesnil",
       "en": "An apartment for 4 with free parking, in Le Blanc-Mesnil"
     },
     "angle": {
-      "fr": "Venez en voiture : une place privée et gratuite vous attend au sous-sol. Le Stade de France est à 15 minutes, les salons du Bourget à 5, Paris Nord Villepinte à 20. Idéal en famille ou entre amis.",
-      "en": "Come by car: a free private parking space is waiting for you downstairs. Stade de France is 15 minutes away, the Le Bourget exhibition centre 5, Paris Nord Villepinte 20. Ideal for a family or a group of friends."
+      "fr": "Venez en voiture : une place privée et gratuite vous attend au sous-sol. Le Stade de France est à 15 minutes, les salons du Bourget à 10, Paris Nord Villepinte à 20. Idéal en famille ou entre amis.",
+      "en": "Come by car: a free private parking space is waiting for you downstairs. Stade de France is 15 minutes away, the Le Bourget exhibition centre 10, Paris Nord Villepinte 20. Ideal for a family or a group of friends."
     },
     "intro": {
       "fr": "Le Blanc-Mesnil est une ville calme de Seine-Saint-Denis, entre Le Bourget et l'aéroport Charles de Gaulle. Un hypermarché ouvert 7 jours sur 7 est à 2 minutes à pied, avec des restaurants et une pharmacie. En voiture, hors bouchons, le centre de Paris est à 25 minutes par l'A1 et l'aéroport à 20. Sans voiture, la gare de Drancy et son RER B sont à 17 minutes à pied : Gare du Nord est ensuite à 13 minutes de train.",
@@ -280,8 +280,8 @@
           "en": "Whole halls of aircraft on the old Le Bourget airfield: two Concordes, a Boeing 747, Ariane rockets and First World War planes."
         },
         "temps": {
-          "fr": "5 min en voiture",
-          "en": "5 min drive"
+          "fr": "10 min en voiture",
+          "en": "10 min drive"
         },
         "carte": "https://www.google.com/maps/search/?api=1&query=Mus%C3%A9e%20de%20l%27Air%20et%20de%20l%27Espace%2C%20Le%20Bourget"
       },

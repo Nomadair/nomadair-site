@@ -137,7 +137,8 @@ test("textes anglais harmonisés : apartment, Guéliz, apostrophes droites, peti
   assert.equal(logement("la-casita-saint-ouen").titre.en, "La Casita: Saint-Ouen apartment, 5 min walk to Paris");
   assert.ok(logement("studio-gueliz-marrakech").description.en.endsWith("For a couple or a solo traveller."));
   const bm = logement("blanc-mesnil");
-  assert.ok(bm.angle.en.includes("the Le Bourget exhibition centre 5"), "Le Bourget");
+  // 9 min mesurées sur Google Maps le 01/12/2026, 10 écrites sur l'annonce Airbnb : le site dit pareil.
+  assert.ok(bm.angle.en.includes("the Le Bourget exhibition centre 10"), "Le Bourget");
   assert.ok(bm.faq.some((f) => f.r.en.includes("Drive in and forget about parking.")), "FAQ parking");
   for (const slug of ["menara-garden-marrakech", "studio-gueliz-marrakech"]) {
     assert.ok(logement(slug).intro.en.includes("petit taxi (small beige taxi)"), `${slug} : première mention du petit taxi`);

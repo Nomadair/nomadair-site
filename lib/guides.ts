@@ -126,19 +126,19 @@ export const GUIDES: Guide[] = [
     nom: t("Salons du Bourget et de Villepinte", "Le Bourget and Villepinte trade shows"),
     titre: t("Où loger pour un salon au Bourget ou à Villepinte", "Where to stay for a show at Le Bourget or Villepinte"),
     description: t(
-      "Salon du Bourget, Paris Nord Villepinte : un appartement pour 4 avec parking gratuit et bureau, à 5 et 20 minutes en voiture. Accès et dates 2027.",
-      "Paris Air Show, Paris Nord Villepinte: an apartment for 4 with free parking and a desk, 5 and 20 minutes away by car. Access and 2027 dates.",
+      "Salon du Bourget, Paris Nord Villepinte : un appartement pour 4 avec parking gratuit et bureau, à 10 et 20 minutes en voiture. Accès et dates 2027.",
+      "Paris Air Show, Paris Nord Villepinte: an apartment for 4 with free parking and a desk, 10 and 20 minutes away by car. Access and 2027 dates.",
     ),
     h1: t("Où loger pour un salon au Bourget ou à Villepinte", "Where to stay for a trade show at Le Bourget or Villepinte"),
     reponse: t(
-      "Le Blanc-Mesnil est entre les deux parcs des expositions : Le Bourget à 5 minutes en voiture, Paris Nord Villepinte à 20 minutes hors bouchons. Notre appartement y accueille 4 personnes dans deux chambres, avec une place de parking privée gratuite, la fibre et un coin bureau à deux postes. En RER B, Le Bourget est à un arrêt de la gare de Drancy.",
-      "Le Blanc-Mesnil sits between the two exhibition centres: Le Bourget is 5 minutes away by car, Paris Nord Villepinte 20 minutes outside rush hour. Our apartment there sleeps 4 in two bedrooms, with a free private parking space, fibre internet and a desk for two. By RER B, Le Bourget is one stop from Drancy station.",
+      "Le Blanc-Mesnil est entre les deux parcs des expositions : Le Bourget à 10 minutes en voiture, Paris Nord Villepinte à 20 minutes hors bouchons. Notre appartement y accueille 4 personnes dans deux chambres, avec une place de parking privée gratuite, la fibre et un coin bureau à deux postes. En RER B, Le Bourget est à un arrêt de la gare de Drancy.",
+      "Le Blanc-Mesnil sits between the two exhibition centres: Le Bourget is 10 minutes away by car, Paris Nord Villepinte 20 minutes outside rush hour. Our apartment there sleeps 4 in two bedrooms, with a free private parking space, fibre internet and a desk for two. By RER B, Le Bourget is one stop from Drancy station.",
     ),
     tableau: {
       titre: t("Les trajets depuis l'appartement", "Travel times from the apartment"),
       entetes: [t("Destination", "Destination"), t("En voiture, hors bouchons", "By car, outside rush hour"), t("En transports", "By public transport")],
       lignes: [
-        [t("Parc des expositions du Bourget", "Le Bourget exhibition centre"), t("5 min", "5 min"), t("RER B, un arrêt depuis Drancy, puis bus 152", "RER B, one stop from Drancy, then bus 152")],
+        [t("Parc des expositions du Bourget", "Le Bourget exhibition centre"), t("10 min", "10 min"), t("RER B, un arrêt depuis Drancy, puis bus 152", "RER B, one stop from Drancy, then bus 152")],
         [t("Paris Nord Villepinte", "Paris Nord Villepinte"), t("20 min", "20 min"), t("RER B jusqu'à Parc des Expositions", "RER B to Parc des Expositions")],
         [t("Aéroport Charles de Gaulle", "Charles de Gaulle airport"), t("20 min", "20 min"), t("RER B", "RER B")],
         [t("Gare du Nord", "Gare du Nord"), t("25 min pour le centre de Paris", "25 min to central Paris"), t("RER B, 13 min depuis Drancy", "RER B, 13 min from Drancy")],
