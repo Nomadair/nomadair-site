@@ -3,10 +3,13 @@ import Navbar from "./Navbar";
 import Simulateur from "./Simulateur";
 import Footer from "./Footer";
 import WhatsAppButton from "./WhatsAppButton";
+import { LOGEMENTS } from "@/lib/logements";
 import { pageLocale, type PageLocale as Donnees } from "@/lib/villes";
 
 // Gabarit d'une page « Conciergerie Airbnb [lieu] » : preuve locale d'abord, puis l'offre, la FAQ et l'audit.
 export default function PageLocale({ page }: { page: Donnees }) {
+  // La page voyageur du même logement : « airbnb blanc mesnil » est tapé par des voyageurs autant que par des propriétaires.
+  const sejour = LOGEMENTS.find((l) => l.airbnbUrl === page.annonce?.url);
   return (
     <div className="min-h-svh bg-white">
       <Navbar />
@@ -70,6 +73,14 @@ export default function PageLocale({ page }: { page: Donnees }) {
                 >
                   Voir l'annonce sur Airbnb
                 </a>
+                {sejour && (
+                  <p className="mt-4 text-nomad-black/70">
+                    Vous cherchez où dormir ?{" "}
+                    <Link href={`/sejourner/${sejour.slug}`} className="underline underline-offset-4 text-nomad-black">
+                      Voir la page du logement
+                    </Link>
+                  </p>
+                )}
               </div>
             </div>
           </section>

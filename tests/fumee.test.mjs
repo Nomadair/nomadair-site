@@ -206,13 +206,13 @@ test("une seule FAQ structurée par page locale (pas celle de l'accueil en plus)
   }
 });
 
-test("le sitemap liste exactement les pages publiées, datées du jour", () => {
+test("le sitemap liste exactement les pages publiées", () => {
   const xml = readFileSync(join(OUT, "sitemap.xml"), "utf8");
   const urls = [...xml.matchAll(/<loc>([^<]*)<\/loc>/g)].map((m) => m[1]).sort();
   const sejourner = ["sejourner", "en/stay", ...LOGEMENTS.flatMap((l) => [`sejourner/${l.slug}`, `en/stay/${l.slug}`])];
-  const attendu = [...pagesPubliees(), ...sejourner].map((p) => (p === "index" ? "https://nomadair.co" : `https://nomadair.co/${p}`)).sort();
+  const guides = GUIDES.flatMap((g) => [`sejourner/guide/${g.slug}`, `en/stay/guide/${g.slug}`]);
+  const attendu = [...pagesPubliees(), ...sejourner, ...guides].map((p) => (p === "index" ? "https://nomadair.co" : `https://nomadair.co/${p}`)).sort();
   assert.deepEqual(urls, attendu);
-  assert.ok(xml.includes(`<lastmod>${new Date().toISOString().slice(0, 10)}`), "lastmod pas à jour");
 });
 
 test("chaque page a un titre unique", () => {
@@ -334,12 +334,12 @@ test("Séjourner : prix en euros, en dirhams avec l'équivalent, date du relevé
     if (prixFrais(l.slug)) {
       assert.ok(texte.includes(phrasePrixFr(p)), `${l.slug} : prix ${p.devise}`);
       assert.ok(texte.includes(`Prix relevé sur Airbnb le ${j}/${m}/${a}`), `${l.slug} : date du relevé`);
-      assert.ok(html.includes('"makesOffer"'), `${l.slug} : offre absente des données Google`);
+      assert.ok(html.includes('"priceRange":"À partir de'), `${l.slug} : offre absente des données Google`);
       assert.ok(accueil.includes(phrasePrixFr(p)), `accueil : prix de ${l.slug} absent`);
     } else {
       assert.ok(!texte.includes("À partir de"), `${l.slug} : prix périmé affiché`);
       assert.ok(!texte.includes("Prix relevé sur Airbnb"), `${l.slug} : date d'un prix périmé affichée`);
-      assert.ok(!html.includes('"makesOffer"'), `${l.slug} : offre périmée dans les données Google`);
+      assert.ok(!html.includes('"priceRange":"À partir de'), `${l.slug} : offre périmée dans les données Google`);
       assert.ok(!accueil.includes(phrasePrixFr(p)), `accueil : prix périmé de ${l.slug} affiché`);
     }
     assert.ok(texte.includes("Voir les disponibilités sur Airbnb"), `${l.slug} : bouton`);
@@ -500,7 +500,7 @@ test("Stay (EN) : contenu anglais, <main lang=\"en\">, canonical, hreflang fr/en
     else {
       assert.ok(!texte.includes("a night"), `${chemin} : prix périmé affiché`);
       assert.ok(!texte.includes("Price checked on Airbnb"), `${chemin} : date d'un prix périmé affichée`);
-      assert.ok(!html.includes('"makesOffer"'), `${chemin} : offre périmée dans les données Google`);
+      assert.ok(!html.includes('"priceRange"'), `${chemin} : offre périmée dans les données Google`);
     }
     assert.ok(html.includes(`<link rel="canonical" href="https://nomadair.co/${chemin}"`), `${chemin} : canonical`);
     assert.ok(h.includes(`hreflang="fr" href="https://nomadair.co/sejourner/${l.slug}"`), `${chemin} : hreflang fr`);
@@ -525,7 +525,7 @@ test("Stay (EN) : le hub est en anglais, lié aux 4 logements, avec canonical et
   assert.ok(h.includes('hreflang="en" href="https://nomadair.co/en/stay"'), "hub : hreflang en");
   assert.ok(h.includes('hreflang="x-default" href="https://nomadair.co/sejourner"'), "hub : x-default");
   assert.equal(html.split("<h1").length - 1, 1, "hub : pas exactement un h1");
-  assert.match(texteVisible(html), /Stay with NomadAir/);
+  assert.match(texteVisible(html), /Our Airbnb homes, near Paris and in Marrakech/);
   for (const l of LOGEMENTS) assert.ok(html.includes(`href="/en/stay/${l.slug}"`), `hub : lien ${l.slug}`);
   assert.ok(html.includes("https://nomadair.co/en/stay"), "hub : JSON-LD EN");
 });
@@ -912,4 +912,59 @@ test("accueil : « En France et au Maroc » lie chaque logement géré à sa pag
   assert.ok(liste, "ItemList des logements gérés absente de l'accueil");
   const urls = liste.itemListElement.map((e) => e.url);
   for (const l of LOGEMENTS) assert.ok(urls.includes(`https://nomadair.co/sejourner/${l.slug}`), `${l.slug} absent de l'ItemList`);
+});
+
+// ---- Audit SEO et IA du 31/12/2026 ----
+import { GUIDES } from "../lib/guides.ts";
+
+test("langue : les pages anglaises se déclarent en anglais dès la balise html, les françaises en français", () => {
+  for (const c of ["en/stay", ...LOGEMENTS.map((l) => `en/stay/${l.slug}`), ...GUIDES.map((g) => `en/stay/guide/${g.slug}`)])
+    assert.match(pageDe(c), /<html lang="en"/, c);
+  for (const c of ["index", "sejourner", "tarifs", ...GUIDES.map((g) => `sejourner/guide/${g.slug}`)])
+    assert.match(pageDe(c), /<html lang="fr"/, c);
+});
+
+test("guides : publiés dans les deux langues, avec canonical, hreflang, réponse en tête et logement relié", () => {
+  for (const g of GUIDES) for (const [lang, base] of [["fr", "sejourner"], ["en", "en/stay"]]) {
+    const chemin = `${base}/guide/${g.slug}`;
+    const html = pageDe(chemin);
+    const h = html.replace(/hrefLang=/g, "hreflang=");
+    assert.ok(html.includes(`<link rel="canonical" href="https://nomadair.co/${chemin}"`), `${chemin} : canonical`);
+    assert.ok(h.includes(`hreflang="fr" href="https://nomadair.co/sejourner/guide/${g.slug}"`), `${chemin} : hreflang fr`);
+    assert.ok(h.includes(`hreflang="en" href="https://nomadair.co/en/stay/guide/${g.slug}"`), `${chemin} : hreflang en`);
+    assert.equal(html.split("<h1").length - 1, 1, `${chemin} : h1`);
+    assert.ok(texteVisible(html).includes(g.reponse[lang]), `${chemin} : réponse courte absente`);
+    for (const s of g.logements) assert.ok(html.includes(`href="/${base}/${s}"`), `${chemin} → ${s}`);
+  }
+});
+
+test("maillage : l'accueil voyageurs et les pages logement mènent aux guides, les pages conciergerie au logement", () => {
+  for (const g of GUIDES) {
+    assert.ok(pageDe("sejourner").includes(`href="/sejourner/guide/${g.slug}"`), `hub → ${g.slug}`);
+    assert.ok(pageDe("en/stay").includes(`href="/en/stay/guide/${g.slug}"`), `hub EN → ${g.slug}`);
+    for (const s of g.logements) assert.ok(pageDe(`sejourner/${s}`).includes(`href="/sejourner/guide/${g.slug}"`), `${s} → ${g.slug}`);
+  }
+  assert.ok(pageDe("conciergerie-airbnb/le-blanc-mesnil").includes('Voir la page du logement'), "Blanc-Mesnil : lien voyageur");
+  assert.ok(pageDe("conciergerie-airbnb/saint-ouen").includes('Voir la page du logement'), "Saint-Ouen : lien voyageur");
+});
+
+test("plan du site : guides présents, et des dates de mise à jour vraies plutôt que la date du build", () => {
+  const xml = readFileSync(join(OUT, "sitemap.xml"), "utf8");
+  const date = (chemin) => xml.split("<url>").find((b) => b.includes(`<loc>https://nomadair.co${chemin}</loc>`))?.match(/<lastmod>([^<]*)/)?.[1];
+  for (const g of GUIDES) assert.equal(date(`/sejourner/guide/${g.slug}`), g.majLe);
+  assert.equal(date("/blog/prix-conciergerie-airbnb"), "2026-11-02");
+  assert.equal(date("/mentions-legales"), "2026-10-29");
+});
+
+test("l'entreprise se présente sans ambiguïté : gestion pour les propriétaires et logements pour les voyageurs", () => {
+  const html = page();
+  assert.ok(html.includes('"sameAs":["https://www.instagram.com/nomadair.co/"]'), "sameAs absent");
+  assert.ok(html.includes('"@type":"WebSite"'), "WebSite absent");
+  const llms = readFileSync(join(OUT, "llms.txt"), "utf8");
+  for (const g of GUIDES) assert.ok(llms.includes(`https://nomadair.co/sejourner/guide/${g.slug}`), `llms.txt : ${g.slug}`);
+});
+
+test("IndexNow : la clé publiée est celle du script", async () => {
+  const { CLE } = await import("../scripts/indexnow.mjs");
+  assert.equal(readFileSync(join(OUT, `${CLE}.txt`), "utf8").trim(), CLE);
 });

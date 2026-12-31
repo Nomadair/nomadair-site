@@ -32,3 +32,7 @@ jobs:
         with:
           path: out
       - uses: actions/deploy-pages@v4
+      # Signale les pages à Bing après une vraie mise à jour ; un échec ne bloque pas la mise en ligne.
+      - if: github.event_name == 'push'
+        continue-on-error: true
+        run: node scripts/indexnow.mjs

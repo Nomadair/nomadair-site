@@ -5,6 +5,8 @@ import WhatsAppButton from "../WhatsAppButton";
 import { LOGEMENTS } from "@/lib/logements";
 import { prixDepuis, prixAJour, noteAffichable, nombreAvis } from "@/lib/vitrine";
 import { jsonLdSejourner } from "@/lib/schema-logement";
+import { GUIDES } from "@/lib/guides";
+import { ListeGuides } from "./PageGuide";
 import { TEXTES, hubChemin, logementChemin, jsonLdSur, type Lang } from "./textes";
 
 // Accueil voyageurs : les 4 logements en cartes, chacune mène à sa page.
@@ -71,6 +73,15 @@ export default function AccueilSejour({ lang }: { lang: Lang }) {
               );
             })}
           </ul>
+        </section>
+
+        <section className="pb-16 md:pb-24">
+          <div className="container mx-auto px-6">
+            <h2 className="font-medium text-[2rem] md:text-5xl tracking-[-0.035em] leading-[1] text-nomad-black">{t.guides}</h2>
+            <div className="mt-8">
+              <ListeGuides guides={GUIDES} lang={lang} />
+            </div>
+          </div>
         </section>
 
         <section className="pb-20 md:pb-28">

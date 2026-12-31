@@ -5,6 +5,8 @@ import WhatsAppButton from "../WhatsAppButton";
 import { LOGEMENTS, type Logement } from "@/lib/logements";
 import { prixDepuis, prixAJour, noteAffichable, nombreAvis, avisCites } from "@/lib/vitrine";
 import { jsonLdLogement } from "@/lib/schema-logement";
+import { guidesDuLogement } from "@/lib/guides";
+import { ListeGuides } from "./PageGuide";
 import { TEXTES, hubChemin, logementChemin, nomCourt, jsonLdSur, type Lang } from "./textes";
 
 const titreSection = "font-medium text-[2rem] md:text-5xl tracking-[-0.035em] leading-[1] text-nomad-black";
@@ -30,7 +32,7 @@ export default function PageLogement({ l, lang }: { l: Logement; lang: Lang }) {
 
   return (
     <div className="min-h-svh bg-white">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdSur(jsonLdLogement(l, lang, undefined, maintenant)) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdSur(jsonLdLogement(l, lang, maintenant)) }} />
       <Navbar lienAudit="/#simulateur" lang={lang} autreLangue={autreLangue} />
       <main lang={lang}>
         <section className="bg-nomad-black text-white pt-[140px] pb-16 md:pb-24">
@@ -205,7 +207,9 @@ export default function PageLogement({ l, lang }: { l: Logement; lang: Lang }) {
 
         <section className="pb-20 md:pb-28">
           <div className="container mx-auto px-6">
-            <h2 className="text-sm text-nomad-black/60">{t.autres}</h2>
+            <h2 className="text-sm text-nomad-black/60">{t.guides}</h2>
+            <ListeGuides guides={guidesDuLogement(l.slug)} lang={lang} />
+            <h2 className="mt-12 text-sm text-nomad-black/60">{t.autres}</h2>
             <ul className="mt-4 flex flex-wrap gap-3">
               {autres.map((a) => (
                 <li key={a.slug}>

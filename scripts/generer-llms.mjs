@@ -24,6 +24,7 @@ if (!versionSuffisante(process.versions.node)) {
 
 const { LOGEMENTS } = await import("../lib/logements.ts");
 const { prixDepuis, prixAJour } = await import("../lib/vitrine.ts");
+const { GUIDES, guideChemin } = await import("../lib/guides.ts");
 const { hubChemin, logementChemin } = await import("../components/sejour/textes.ts");
 
 export const TITRE = "## Séjourner chez NomadAir";
@@ -47,6 +48,7 @@ export function sectionSejourner(aujourdHui = new Date()) {
     TITRE,
     `- Logements gérés par NomadAir, à réserver sur Airbnb : ${SITE}${hubChemin("fr")} (English: ${SITE}${hubChemin("en")})`,
     ...lignes,
+    ...GUIDES.map((g) => `- Guide, [${g.titre.fr}](${SITE}${guideChemin(g.slug, "fr")}) : ${g.reponse.fr} English: ${SITE}${guideChemin(g.slug, "en")}`),
   ].join("\n");
 }
 

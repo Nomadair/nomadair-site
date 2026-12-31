@@ -2,15 +2,11 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { LOGEMENTS, logement } from "../lib/logements.ts";
-import { prixDepuis, noteAffichable } from "../lib/vitrine.ts";
+import { prixDepuis } from "../lib/vitrine.ts";
 import { jsonLdLogement, jsonLdSejourner } from "../lib/schema-logement.ts";
 
 const casita = logement("la-casita-saint-ouen");
 const menara = logement("menara-garden-marrakech");
-const avisDonnees = (note, nbAvis, cites = []) => ({
-  [casita.slug]: { note, nbAvis, releveLe: "2026-12-20", cites },
-});
-const cite = { prenom: "Claire", mois: { fr: "novembre 2026", en: "November 2026" }, texte: { fr: "Très bien", en: "Great" }, note: 5 };
 
 test("jsonLdLogement renvoie VacationRental, BreadcrumbList, FAQPage", () => {
   const [a, b, c] = jsonLdLogement(casita, "fr");
@@ -35,7 +31,7 @@ test("VacationRental : nom, description, images absolues, adresse sans rue, geo"
   assert.equal(r.address.addressLocality, casita.ville.en);
   assert.equal(r.address.addressCountry, "FR");
   assert.equal(r.address.addressRegion, "Île-de-France");
-  assert.ok(!("streetAddress" in r.address) && !("postalCode" in r.address));
+  assert.ok(!("streetAddress" in r.address) );
   assert.deepEqual(r.geo, { "@type": "GeoCoordinates", latitude: casita.geo.lat, longitude: casita.geo.lng });
   assert.equal(jsonLdLogement(menara, "fr")[0].address.addressRegion, "Marrakech-Safi");
   assert.equal(jsonLdLogement(menara, "fr")[0].address.addressCountry, "MA");
@@ -55,24 +51,48 @@ test("containsPlace : Accommodation avec capacité, chambres, équipements", () 
 const lendemain = (l) => new Date(new Date(`${prixDepuis(l.slug).releveLe}T00:00:00Z`).getTime() + 86_400_000);
 const LOIN = new Date("2100-01-01T00:00:00Z");
 
-test("offre : prix et devise réels, url Airbnb (prix à jour)", () => {
+// Search Console, 30/12/2026 : « makesOffer » sans dates de séjour rend les 4 fiches non valides.
+test("prix : en toutes lettres dans priceRange, jamais dans une offre sans dates", () => {
   for (const l of LOGEMENTS) {
-    const r = jsonLdLogement(l, "fr", undefined, lendemain(l))[0];
-    assert.ok(!("offers" in r) && !("provider" in r));
-    assert.equal(r.makesOffer.url, l.airbnbUrl);
-    assert.equal(r.makesOffer.priceSpecification.minPrice, prixDepuis(l.slug).montant);
-    assert.equal(r.makesOffer.priceSpecification.priceCurrency, prixDepuis(l.slug).devise);
+    const p = prixDepuis(l.slug);
+    const r = jsonLdLogement(l, "fr", lendemain(l))[0];
+    for (const absent of ["makesOffer", "offers"]) assert.ok(!(absent in r), `${l.slug} : ${absent}`);
+    assert.ok(r.priceRange.includes(String(p.montant)), `${l.slug} : montant`);
+    assert.ok(jsonLdLogement(l, "en", lendemain(l))[0].priceRange.startsWith("From "), `${l.slug} : anglais`);
   }
-  assert.ok(["EUR", "MAD"].includes(jsonLdLogement(menara, "fr", undefined, lendemain(menara))[0].makesOffer.priceSpecification.priceCurrency));
 });
 
-test("offre : absente quand le prix est périmé ou daté dans le futur (Ruling 22)", () => {
+test("prix : absent quand le relevé est périmé ou daté dans le futur (Ruling 22)", () => {
   for (const l of LOGEMENTS) {
     for (const lang of ["fr", "en"]) {
-      assert.ok(!("makesOffer" in jsonLdLogement(l, lang, undefined, LOIN)[0]), `${l.slug} ${lang} : offre périmée publiée`);
-      assert.ok(!("makesOffer" in jsonLdLogement(l, lang, undefined, new Date("2000-01-01"))[0]), `${l.slug} ${lang} : relevé futur`);
+      assert.ok(!("priceRange" in jsonLdLogement(l, lang, LOIN)[0]), `${l.slug} ${lang} : prix périmé publié`);
+      assert.ok(!("priceRange" in jsonLdLogement(l, lang, new Date("2000-01-01"))[0]), `${l.slug} ${lang} : relevé futur`);
     }
   }
+});
+
+test("champs attendus par Google : horaires, type, lits, code postal, équipements en anglais", () => {
+  const r = jsonLdLogement(casita, "fr")[0];
+  assert.equal(r.additionalType, "Apartment");
+  assert.equal(r.checkinTime, "15:00:00");
+  assert.equal(r.checkoutTime, "11:00:00");
+  assert.equal(r.address.postalCode, "93400");
+  assert.deepEqual(r.sameAs, [casita.airbnbUrl]);
+  assert.equal(r.containsPlace.additionalType, "EntirePlace");
+  assert.deepEqual(r.containsPlace.floorSize, { "@type": "QuantitativeValue", value: 65, unitCode: "MTK" });
+  assert.equal(jsonLdLogement(logement("studio-gueliz-marrakech"), "fr")[0].checkinTime, "16:00:00");
+  for (const l of LOGEMENTS) {
+    const p = jsonLdLogement(l, "fr")[0].containsPlace;
+    assert.equal(p.bed.reduce((n, b) => n + b.numberOfBeds, 0), l.capacite.lits, `${l.slug} : nombre de lits`);
+    for (const b of p.bed) assert.ok(b.typeOfBed, `${l.slug} : type de lit`);
+    assert.ok(p.amenityFeature.some((a) => a.name === "wifi" && a.value === true), `${l.slug} : wifi`);
+    assert.deepEqual(p.amenityFeature, jsonLdLogement(l, "en")[0].containsPlace.amenityFeature, `${l.slug} : mêmes équipements dans les deux langues`);
+  }
+  const equip = (slug) => jsonLdLogement(logement(slug), "fr")[0].containsPlace.amenityFeature;
+  for (const slug of ["blanc-mesnil", "la-casita-saint-ouen", "menara-garden-marrakech"])
+    assert.ok(equip(slug).some((a) => a.name === "parkingType" && a.value === "Free"), `${slug} : parking gratuit`);
+  assert.ok(!equip("studio-gueliz-marrakech").some((a) => a.name === "parkingType" && a.value === "Free"), "Guéliz n'a pas de parking gratuit");
+  assert.ok(equip("menara-garden-marrakech").some((a) => a.name === "pool" && a.value === true));
 });
 
 test("identifier = identifiant de l'annonce Airbnb", () => {
@@ -89,25 +109,12 @@ test("brand NomadAir avec téléphone", () => {
   });
 });
 
-test("aggregateRating absent sous 4,8, présent à partir de 4,8", () => {
-  assert.ok(!("aggregateRating" in jsonLdLogement(casita, "fr", avisDonnees(4.79, 30))[0]));
-  assert.ok(!("aggregateRating" in jsonLdLogement(casita, "fr", avisDonnees(null, 0))[0]));
-  const r = jsonLdLogement(casita, "fr", avisDonnees(4.9, 30))[0];
-  assert.deepEqual(r.aggregateRating, { "@type": "AggregateRating", ratingValue: 4.9, reviewCount: 30, bestRating: 5 });
-  // Avec les vraies données : présent si et seulement si noteAffichable le permet.
-  for (const l of LOGEMENTS) {
-    assert.equal("aggregateRating" in jsonLdLogement(l, "fr")[0], noteAffichable(l.slug) !== undefined);
+// Règle Google : ne pas baliser des avis ou des notes repris d'un autre site. Ils restent lisibles dans la page.
+test("ni note ni avis Airbnb dans les données Google", () => {
+  for (const l of LOGEMENTS) for (const lang of ["fr", "en"]) {
+    const r = jsonLdLogement(l, lang)[0];
+    assert.ok(!("aggregateRating" in r) && !("review" in r), `${l.slug} ${lang}`);
   }
-});
-
-test("review = avis cités, absent quand il n'y en a pas", () => {
-  assert.ok(!("review" in jsonLdLogement(casita, "fr", avisDonnees(4.9, 30, []))[0]));
-  const r = jsonLdLogement(casita, "en", avisDonnees(4.9, 30, [cite]))[0];
-  assert.equal(r.review.length, 1);
-  assert.equal(r.review[0]["@type"], "Review");
-  assert.equal(r.review[0].author.name, "Claire");
-  assert.equal(r.review[0].reviewBody, "Great");
-  assert.equal(r.review[0].reviewRating.ratingValue, 5);
 });
 
 test("FAQPage : questions dans la langue demandée", () => {

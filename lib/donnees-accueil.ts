@@ -2,13 +2,23 @@
 export const donneesAccueil = [
   {
     "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": "https://nomadair.co/#site",
+    "name": "NomadAir",
+    "url": "https://nomadair.co",
+    "inLanguage": ["fr", "en"],
+    "publisher": { "@id": "https://nomadair.co/#entreprise" }
+  },
+  {
+    "@context": "https://schema.org",
     "@type": "LocalBusiness",
     "@id": "https://nomadair.co/#entreprise",
     "name": "NomadAir",
     "url": "https://nomadair.co",
     "logo": "https://nomadair.co/favicon.png",
     "image": "https://nomadair.co/og-image.png",
-    "description": "Gestion immobilière de location courte durée et conciergerie Airbnb à Paris, en Île-de-France et au Maroc. Études de marché AirDNA, gestion automatisée par l'IA, transparence totale, 20 % de commission.",
+    "sameAs": ["https://www.instagram.com/nomadair.co/"],
+    "description": "Gestion immobilière de location courte durée et conciergerie Airbnb à Paris, en Île-de-France et au Maroc. Études de marché AirDNA, gestion automatisée par l'IA, transparence totale, 20 % de commission. Côté voyageurs : des logements à Saint-Ouen, au Blanc-Mesnil et à Marrakech, à réserver sur Airbnb.",
     "slogan": "Vous possédez. Nous gérons. Votre bien rapporte.",
     "telephone": "+33756914143",
     "address": {

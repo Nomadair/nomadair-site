@@ -24,7 +24,7 @@ export const jsonLdSur = (donnees: object[]) => JSON.stringify(donnees).replace(
 const pluriel = (n: number, un: string, plusieurs: string) => `${n} ${n > 1 ? plusieurs : un}`;
 
 /** « 20/12/2026 » en français, « 20 December 2026 » en anglais, sans passer par un fuseau. */
-function dateReleve(iso: string, lang: Lang): string {
+export function dateLisible(iso: string, lang: Lang): string {
   const [a, m, j] = iso.split("-");
   if (lang === "fr") return `${j}/${m}/${a}`;
   const mois = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
@@ -40,7 +40,7 @@ export const TEXTES = {
       titre: "Logements Airbnb près de Paris et à Marrakech · NomadAir",
       description:
         "Quatre logements gérés par NomadAir, à réserver sur Airbnb : Saint-Ouen et Le Blanc-Mesnil près de Paris, Guéliz et la Ménara à Marrakech.",
-      h1: "Séjourner chez NomadAir",
+      h1: "Nos logements Airbnb, près de Paris et à Marrakech",
       intro:
         "Quatre logements que nous gérons, près de Paris et à Marrakech. Vous réservez sur Airbnb. Nous restons joignables pendant tout votre séjour.",
       voir: "Voir le logement",
@@ -55,7 +55,7 @@ export const TEXTES = {
       p.devise === "EUR"
         ? `À partir de ${p.montant} € la nuit, frais compris`
         : `À partir de ${p.montant} DH la nuit (environ ${p.euros} €), frais compris`,
-    releve: (iso: string) => `Prix relevé sur Airbnb le ${dateReleve(iso, "fr")}`,
+    releve: (iso: string) => `Prix relevé sur Airbnb le ${dateLisible(iso, "fr")}`,
     bouton: "Voir les disponibilités sur Airbnb",
     note: (n: { note: number; avis: number }) => `★ ${n.note.toFixed(1).replace(".", ",")} · ${n.avis} avis sur Airbnb`,
     nombreAvis: (n: number) => `${n} avis sur Airbnb`,
@@ -75,6 +75,9 @@ export const TEXTES = {
     avis: "Ce que disent les voyageurs",
     faq: "Vos questions",
     autres: "Nos autres logements",
+    guides: "Où dormir, selon votre séjour",
+    guideMaj: (date: string) => `Guide écrit par NomadAir, qui gère ces logements. Vérifié le ${date}.`,
+    sources: "Sources :",
   },
   en: {
     sejourner: "Stay",
@@ -83,7 +86,7 @@ export const TEXTES = {
       titre: "Airbnb stays near Paris and in Marrakech · NomadAir",
       description:
         "Four homes run by NomadAir, to book on Airbnb: Saint-Ouen and Le Blanc-Mesnil near Paris, Guéliz and Menara in Marrakech.",
-      h1: "Stay with NomadAir",
+      h1: "Our Airbnb homes, near Paris and in Marrakech",
       intro:
         "Four homes we run, near Paris and in Marrakech. You book on Airbnb. We are on hand throughout your stay.",
       voir: "View this home",
@@ -98,7 +101,7 @@ export const TEXTES = {
       p.devise === "EUR"
         ? `From €${p.montant} a night, fees included`
         : `From ${p.montant} MAD a night (about €${p.euros}), fees included`,
-    releve: (iso: string) => `Price checked on Airbnb on ${dateReleve(iso, "en")}`,
+    releve: (iso: string) => `Price checked on Airbnb on ${dateLisible(iso, "en")}`,
     bouton: "Check availability on Airbnb",
     note: (n: { note: number; avis: number }) => `★ ${n.note.toFixed(1)} · ${pluriel(n.avis, "review", "reviews")} on Airbnb`,
     nombreAvis: (n: number) => `${pluriel(n, "review", "reviews")} on Airbnb`,
@@ -118,5 +121,8 @@ export const TEXTES = {
     avis: "What guests say",
     faq: "Your questions",
     autres: "Our other homes",
+    guides: "Where to stay, depending on your trip",
+    guideMaj: (date: string) => `Written by NomadAir, who run these homes. Checked on ${date}.`,
+    sources: "Sources:",
   },
 } as const;
